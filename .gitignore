@@ -1,0 +1,16 @@
+# Course slides, guides, and loose root assets
+931837404_1667151754849916_8749781752828921144_n.png
+Chapitre1.pptx
+Chapitre2_Donnees_et_problemes_reels_dans_les_systemes (1).pptx .pptx
+Chapitre3_Partie6_Mesure_equilibree.pptx
+Chapitre3_Performance_des_systemes_orientee_usage_final.pdf
+Chapitre4_Dysfonctionnements_et_limites_des_SI.pptx
+ESEN_Chapitre6_Amelioration_Optimisation_SI.pptx
+Guide_execution_projet_BI_TunisPack_FR.txt
+guide_projets_esen2026-1.pdf
+
+# Python / OS
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
