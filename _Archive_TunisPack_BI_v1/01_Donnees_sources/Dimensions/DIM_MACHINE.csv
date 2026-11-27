@@ -1,0 +1,9 @@
+MachineID,LibelléMachine,LigneID,TypeMachine,DateMiseEnService
+M01,Extrudeuse E1,L1,Extrusion feuille,2019-03-15
+M02,Thermoformeuse T1,L1,Thermoformage,2020-06-10
+M03,Thermoformeuse T2,L1,Thermoformage,2021-11-05
+M04,Souffleuse S1 (ancienne),L2,Soufflage PET/HDPE,2016-02-20
+M05,Souffleuse S2,L2,Soufflage PET/HDPE,2022-04-12
+M06,Presse Injection Préformes I1,L2,Injection,2020-09-01
+M07,Presse Bouchons B1,L3,Injection rapide,2021-01-18
+M08,Empileuse & Contrôle C1,L3,Finition,2023-05-22

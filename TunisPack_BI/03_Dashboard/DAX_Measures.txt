@@ -1,0 +1,231 @@
+// ============================================================================
+// MESURES DAX — TUNISPACK INDUSTRIES (CAS FICTIF — DONNÉES SIMULÉES 2025)
+// Tous les taux sont stockés en décimal et formatés en 0,00 % dans Power BI.
+// Les dénominateurs nuls renvoient BLANK() via DIVIDE().
+// ============================================================================
+
+// --- 0. MÉTADONNÉES ---
+Mention Simulation = "Cas fictif — Données simulées à des fins pédagogiques — Exercice 2025"
+Date Derniere Actualisation = DATE(2025, 12, 31)
+
+// --- 1. PRODUCTION ---
+Quantité planifiée = SUM(FAIT_PRODUCTION[QuantitéPlanifiée])
+Quantité fabriquée = SUM(FAIT_PRODUCTION[QuantitéFabriquée])
+Quantité rebutée = SUM(FAIT_PRODUCTION[QuantitéRebut])
+Heures fonctionnement = SUM(FAIT_PRODUCTION[HeuresFonctionnement])
+Nombre ordres fabrication = DISTINCTCOUNT(FAIT_PRODUCTION[ProductionID])
+
+Taux de réalisation =
+DIVIDE([Quantité fabriquée], [Quantité planifiée], BLANK())
+
+Productivité (pièces/h) =
+DIVIDE([Quantité fabriquée], [Heures fonctionnement], BLANK())
+
+Taux de rebut =
+DIVIDE([Quantité rebutée], [Quantité fabriquée], BLANK())
+
+Écart plan vs réalisé = [Quantité fabriquée] - [Quantité planifiée]
+
+// --- 2. QUALITÉ ---
+Quantité inspectée = SUM(FAIT_QUALITÉ[QuantitéContrôlée])
+Quantité défectueuse = SUM(FAIT_QUALITÉ[QuantitéDéfectueuse])
+Nombre contrôles lot = DISTINCTCOUNT(FAIT_QUALITÉ[ControleID])
+
+Taux de défauts =
+DIVIDE([Quantité défectueuse], [Quantité inspectée], BLANK())
+
+Taux de conformité =
+DIVIDE([Quantité inspectée] - [Quantité défectueuse], [Quantité inspectée], BLANK())
+
+// --- 3. MAINTENANCE & MACHINES ---
+Heures ouverture planifiées = SUM(FAIT_OUVERTURE_MACHINE[HeuresPlanifiéesOuverture])
+
+Nombre de pannes =
+CALCULATE(
+    DISTINCTCOUNT(FAIT_MAINTENANCE[InterventionID]),
+    FAIT_MAINTENANCE[TypeIntervention] = "Corrective"
+)
+
+Temps d'arrêt total (h) =
+CALCULATE(
+    SUM(FAIT_MAINTENANCE[HeuresArrêt]),
+    FAIT_MAINTENANCE[TypeIntervention] = "Corrective"
+)
+
+Disponibilité machines =
+DIVIDE(
+    [Heures ouverture planifiées] - [Temps d'arrêt total (h)],
+    [Heures ouverture planifiées],
+    BLANK()
+)
+
+Nb pannes clôturées =
+CALCULATE(
+    DISTINCTCOUNT(FAIT_MAINTENANCE[InterventionID]),
+    FAIT_MAINTENANCE[TypeIntervention] = "Corrective",
+    FAIT_MAINTENANCE[Statut] = "Clôturée",
+    FAIT_MAINTENANCE[HeuresRéparation] > 0
+)
+
+Nb interventions en cours =
+CALCULATE(
+    DISTINCTCOUNT(FAIT_MAINTENANCE[InterventionID]),
+    FAIT_MAINTENANCE[Statut] = "En cours"
+)
+
+MTTR (heures) =
+DIVIDE(
+    CALCULATE(
+        SUM(FAIT_MAINTENANCE[HeuresRéparation]),
+        FAIT_MAINTENANCE[TypeIntervention] = "Corrective",
+        FAIT_MAINTENANCE[Statut] = "Clôturée",
+        FAIT_MAINTENANCE[HeuresRéparation] > 0
+    ),
+    [Nb pannes clôturées],
+    BLANK()
+)
+
+Coûts de maintenance (TND) = SUM(FAIT_MAINTENANCE[CoûtTND])
+
+// --- 4. STOCKS ---
+Stock disponible =
+VAR MaxDateISO = FORMAT(MAX(DIM_DATE[Date]), "yyyy-mm-dd")
+VAR StockInit = SUM(DIM_ARTICLE[StockInitial])
+VAR MvtCumul =
+    CALCULATE(
+        SUM(FAIT_STOCK_MOUVEMENT[QuantitéSignée]),
+        FILTER(ALL(DIM_DATE), DIM_DATE[DateID] <= MaxDateISO)
+    )
+RETURN
+IF(HASONEVALUE(DIM_ARTICLE[ArticleID]), StockInit + MvtCumul, BLANK())
+
+Valeur stock disponible (TND) =
+VAR MaxDateISO = FORMAT(MAX(DIM_DATE[Date]), "yyyy-mm-dd")
+RETURN
+SUMX(
+    DIM_ARTICLE,
+    VAR Aid = DIM_ARTICLE[ArticleID]
+    VAR SInit = DIM_ARTICLE[StockInitial]
+    VAR PU = DIM_ARTICLE[CoûtUnitaireMoyenTND]
+    VAR Mvt = CALCULATE(
+        SUM(FAIT_STOCK_MOUVEMENT[QuantitéSignée]),
+        FILTER(ALL(DIM_DATE), DIM_DATE[DateID] <= MaxDateISO),
+        FAIT_STOCK_MOUVEMENT[ArticleID] = Aid
+    )
+    RETURN (SInit + Mvt) * PU
+)
+
+Nb articles sous seuil =
+VAR MaxDateISO = FORMAT(MAX(DIM_DATE[Date]), "yyyy-mm-dd")
+RETURN
+COUNTROWS(
+    FILTER(
+        FILTER(DIM_ARTICLE, DIM_ARTICLE[StatutArticle] = "Actif" && DIM_ARTICLE[SeuilRéapprovisionnement] > 0),
+        VAR Aid = DIM_ARTICLE[ArticleID]
+        VAR SInit = DIM_ARTICLE[StockInitial]
+        VAR Mvt = CALCULATE(
+            SUM(FAIT_STOCK_MOUVEMENT[QuantitéSignée]),
+            FILTER(ALL(DIM_DATE), DIM_DATE[DateID] <= MaxDateISO),
+            FAIT_STOCK_MOUVEMENT[ArticleID] = Aid
+        )
+        RETURN (SInit + Mvt) < DIM_ARTICLE[SeuilRéapprovisionnement]
+    )
+)
+
+Incidents de rupture =
+VAR MaxDateISO = FORMAT(MAX(DIM_DATE[Date]), "yyyy-mm-dd")
+RETURN
+COUNTROWS(
+    FILTER(
+        FILTER(DIM_ARTICLE, DIM_ARTICLE[StatutArticle] = "Actif"),
+        VAR Aid = DIM_ARTICLE[ArticleID]
+        VAR SInit = DIM_ARTICLE[StockInitial]
+        VAR Mvt = CALCULATE(
+            SUM(FAIT_STOCK_MOUVEMENT[QuantitéSignée]),
+            FILTER(ALL(DIM_DATE), DIM_DATE[DateID] <= MaxDateISO),
+            FAIT_STOCK_MOUVEMENT[ArticleID] = Aid
+        )
+        RETURN (SInit + Mvt) <= 0
+    )
+)
+
+Consommation annuelle (TND) =
+SUMX(
+    DIM_ARTICLE,
+    VAR Aid = DIM_ARTICLE[ArticleID]
+    VAR PU = DIM_ARTICLE[CoûtUnitaireMoyenTND]
+    VAR QteOut = CALCULATE(
+        SUM(FAIT_STOCK_MOUVEMENT[Quantité]),
+        FAIT_STOCK_MOUVEMENT[ArticleID] = Aid,
+        FAIT_STOCK_MOUVEMENT[TypeMouvement] = "Sortie"
+    )
+    RETURN QteOut * PU
+)
+
+Stock moyen mensuel (TND) =
+VAR Mois2025 = FILTER(VALUES(DIM_DATE[AnnéeMois]), LEFT(DIM_DATE[AnnéeMois], 4) = "2025")
+RETURN
+AVERAGEX(
+    Mois2025,
+    VAR FinMoisISO = FORMAT(CALCULATE(MAX(DIM_DATE[Date])), "yyyy-mm-dd")
+    RETURN
+    SUMX(
+        DIM_ARTICLE,
+        VAR Aid = DIM_ARTICLE[ArticleID]
+        VAR SInit = DIM_ARTICLE[StockInitial]
+        VAR PU = DIM_ARTICLE[CoûtUnitaireMoyenTND]
+        VAR Mvt = CALCULATE(
+            SUM(FAIT_STOCK_MOUVEMENT[QuantitéSignée]),
+            FILTER(ALL(DIM_DATE), DIM_DATE[DateID] <= FinMoisISO),
+            FAIT_STOCK_MOUVEMENT[ArticleID] = Aid
+        )
+        RETURN (SInit + Mvt) * PU
+    )
+)
+
+Rotation des stocks (valeur) =
+DIVIDE([Consommation annuelle (TND)], [Stock moyen mensuel (TND)], BLANK())
+
+// --- 5. FOURNISSEURS ---
+Lignes échues non annulées =
+CALCULATE(
+    DISTINCTCOUNT(FAIT_COMMANDE[LigneCommandeID]),
+    FAIT_COMMANDE[Statut] <> "Annulée",
+    FAIT_COMMANDE[DatePromesseID] <= "2025-12-31"
+)
+
+Lignes échues réceptionnées =
+CALCULATE(
+    DISTINCTCOUNT(FAIT_COMMANDE[LigneCommandeID]),
+    FAIT_COMMANDE[Statut] IN {"Reçue", "Partielle"},
+    FAIT_COMMANDE[DatePromesseID] <= "2025-12-31"
+)
+
+Lignes complètes à temps =
+CALCULATE(
+    DISTINCTCOUNT(FAIT_COMMANDE[LigneCommandeID]),
+    FAIT_COMMANDE[Statut] = "Reçue",
+    FAIT_COMMANDE[DatePromesseID] <= "2025-12-31",
+    FAIT_COMMANDE[DateRéceptionID] <> "",
+    FAIT_COMMANDE[DateRéceptionID] <= FAIT_COMMANDE[DatePromesseID]
+)
+
+Taux de livraison à temps =
+DIVIDE([Lignes complètes à temps], [Lignes échues réceptionnées], BLANK())
+
+Taux de service fournisseur (OTIF) =
+DIVIDE([Lignes complètes à temps], [Lignes échues non annulées], BLANK())
+
+Taux de satisfaction quantités =
+DIVIDE(
+    CALCULATE(SUM(FAIT_COMMANDE[QuantitéReçue]), FAIT_COMMANDE[Statut] <> "Annulée", FAIT_COMMANDE[DatePromesseID] <= "2025-12-31"),
+    CALCULATE(SUM(FAIT_COMMANDE[QuantitéCommandée]), FAIT_COMMANDE[Statut] <> "Annulée", FAIT_COMMANDE[DatePromesseID] <= "2025-12-31"),
+    BLANK()
+)
+
+// --- 6. QUALITÉ DES DONNÉES ---
+Total enregistrements bruts = SUM('SYNTHÈSE_QUALITÉ_DONNÉES'[LignesBrutes])
+Erreurs bloquantes avant nettoyage = SUM('SYNTHÈSE_QUALITÉ_DONNÉES'[LignesBloquantesExclues])
+Taux qualité des données avant =
+DIVIDE([Total enregistrements bruts] - [Erreurs bloquantes avant nettoyage], [Total enregistrements bruts], BLANK())
+Erreurs après nettoyage = 0

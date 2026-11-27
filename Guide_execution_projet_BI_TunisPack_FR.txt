@@ -1,0 +1,506 @@
+GUIDE D’EXÉCUTION DU PROJET FINAL
+BI INDUSTRIELLE — TUNISPACK INDUSTRIES
+Année universitaire 2026–2027 — ESEN
+
+VERSION DESTINÉE À UN AGENT DE RÉALISATION
+
+======================================================================
+0. INSTRUCTIONS IMPÉRATIVES À L’AGENT
+======================================================================
+
+Réaliser un projet académique complet d’analyse d’un système d’information et de pilotage de la performance industrielle pour une entreprise tunisienne fictive nommée TunisPack Industries. L’outil de restitution est Microsoft Power BI Desktop. Le périmètre convenu est académique et simulé.
+
+LANGUE OBLIGATOIRE : TOUT LE PROJET ET TOUS SES LIVRABLES DOIVENT ÊTRE RÉDIGÉS EN FRANÇAIS. Cela comprend le rapport, le tableau de bord (pages, titres, axes, filtres, boutons, info-bulles), les noms et définitions des KPI, le dictionnaire de données, les fichiers Excel/CSV et leur documentation, les commentaires d’analyse, les recommandations, la documentation technique et les diapositives. L’oral doit être en français, sauf instruction contraire explicite de l’enseignante. Utiliser des accents français, une terminologie cohérente et des formats adaptés (dates jj/mm/aaaa; montants en TND; séparateur décimal cohérent).
+
+Ne pas présenter des données simulées comme des données observées dans une vraie entreprise. Étiqueter les hypothèses et les exemples comme « données simulées » ou « hypothèse pédagogique » dans le rapport, le tableau de bord et les annexes.
+
+Rester dans le périmètre : fichiers Excel/CSV, préparation dans Power Query, modèle et mesures dans Power BI Desktop. Ne pas introduire SQL Server, Flask, Angular, application Web ni apprentissage automatique prédictif. Les fonctions Excel servent au stockage des tables, pas à remplacer la démonstration Power BI.
+
+Produire des livrables utilisables, cohérents entre eux et vérifiables. Les calculs, formules, unités, grains et dénominateurs doivent être explicites. Toute recommandation doit être soutenue par un constat analytique.
+
+======================================================================
+1. EXIGENCES DU CAHIER DES CHARGES ET CHOIX PROPOSÉS
+======================================================================
+
+1.1 Exigences explicitement présentes dans le PDF ESEN
+
+Le cahier des charges ESEN 2026–2027 indique que :
+- Le projet concerne l’analyse d’un système d’information dans une organisation réelle ou simulée.
+- Un groupe est composé de quatre étudiants. Tous participent à l’analyse, au rapport et à la présentation; les rôles et contributions doivent être renseignés.
+- Les livrables sont : rapport de 15 à 20 pages; support de présentation synthétique; tableau de bord, reporting ou maquette; données utilisées ou extrait représentatif lorsque possible; liste des indicateurs et formules; recommandations finales.
+- Le rapport doit inclure les rubriques indiquées à la section 11 ci-dessous. Le corps compte 15–20 pages hors page de garde, sommaire et annexes.
+- Le travail passe par la compréhension du sujet, l’analyse du SI et des flux, l’analyse des données et de leur qualité, la définition/calcul des KPI, le reporting, l’interprétation et les recommandations.
+- Pour une organisation fictive, les hypothèses sont déclarées. Pour des données simulées, la méthode de construction et leur caractère non réel sont décrits. Les variables, unités, période, source/mode de collecte, traitements et limites sont présentés. Ne pas publier des informations personnelles/confidentielles sans autorisation.
+- Chaque KPI est documenté par son nom, sa définition, son objectif, sa formule, les données nécessaires, sa fréquence, la valeur obtenue et son interprétation.
+- Le tableau de bord contient des KPI lisibles, des graphiques adaptés, des comparaisons à objectifs ou références justifiées, les anomalies/tendances et des commentaires utiles à la décision. Un graphique doit répondre à une question analytique.
+- Les recommandations sont concrètes et reliées aux résultats; préciser problème, action, acteurs, ressources, bénéfices, risques/contraintes et KPI de suivi. Coûts/ROI sont facultatifs si hypothèses explicites.
+- L’oral dure 15 minutes, réparties équitablement; le support est clair, les graphiques légendés, les KPI expliqués, le temps respecté et chaque membre maîtrise l’ensemble du projet.
+- Le calendrier exact de remise et de présentation dépend des informations de l’enseignante avant les examens finaux.
+
+Pondération officielle sur 100 :
+  Compréhension du sujet et problématique                         10
+  Analyse du SI et des flux                                      15
+  Qualité des données et méthodologie                            10
+  Pertinence et exactitude des KPI                               15
+  Qualité du reporting et du tableau de bord                     20
+  Interprétation et aide à la décision                           10
+  Pertinence et faisabilité des recommandations                  10
+  Qualité du rapport et des références                            5
+  Présentation orale et réponses aux questions                    5
+  TOTAL                                                         100
+La note sur 20 s’obtient en divisant le total par 5.
+
+1.2 Choix de conception proposés dans ce guide (ils ne sont pas des exigences PDF)
+
+- Nom fictif : TunisPack Industries; activité : emballages plastiques pour agroalimentaire et boissons; implantation fictive en Tunisie.
+- Période d’observation simulée : 1er janvier–31 décembre 2025; devise : dinar tunisien (TND).
+- Périmètre métier : production, qualité, maintenance, stocks et fournisseurs.
+- Chaîne d’outils : Excel/CSV -> Power Query -> modèle en étoile dans Power BI Desktop -> mesures DAX -> tableau de bord.
+- Données entièrement synthétiques et reproductibles, conçues pour illustrer des problèmes plausibles; aucun chiffre ne décrit une vraie entreprise.
+- Les objectifs chiffrés des KPI ci-après sont des seuils pédagogiques proposés, à valider comme hypothèses, pas des normes sectorielles officielles.
+- Répartition en quatre rôles, feuille de route de quatre semaines, proposition de cinq pages de tableau de bord et liste de dix KPI.
+- L’oral en français est une consigne de ce mandat de réalisation; le PDF ne fixe pas de langue d’oral.
+
+======================================================================
+2. CONTEXTE, PROBLÉMATIQUE ET OBJECTIFS
+======================================================================
+
+2.1 Présentation fictive
+
+TunisPack Industries est une entreprise industrielle fictive de taille moyenne qui transforme des matières plastiques en emballages destinés à des clients de l’agroalimentaire et des boissons. Le scénario comporte trois lignes de production, huit machines, six produits finis, quinze références de matières premières, dix fournisseurs et environ 80 employés. Ces nombres sont des hypothèses de cadrage; les adapter de façon cohérente dans l’ensemble des fichiers. Ils ne sont ni observés ni attribués à une société réelle.
+
+Les services concernés sont :
+1. Production : ordres, lignes, produits, quantités planifiées et fabriquées, rebuts, temps de fonctionnement.
+2. Qualité : contrôles de lots, quantités contrôlées, non-conformités et causes.
+3. Maintenance : incidents machines, temps d’arrêt, réparations et coûts simulés.
+4. Stocks : mouvements et niveaux de matières premières/produits, seuils, ruptures.
+5. Fournisseurs : commandes, lignes de commande, quantités demandées/reçues, dates promises et dates de réception.
+
+2.2 Problématique proposée
+
+« Comment un système de pilotage décisionnel fondé sur des données cohérentes peut-il aider TunisPack Industries à suivre sa production, la qualité, la disponibilité des machines, les stocks et la fiabilité des fournisseurs, à repérer les écarts opérationnels et à prioriser des actions d’amélioration ? »
+
+Le problème informationnel du scénario est la dispersion des enregistrements entre fichiers de service, la saisie manuelle, les définitions d’indicateurs non harmonisées et la difficulté à produire rapidement une vue commune. Présenter ces dysfonctionnements comme hypothèses du cas simulé, pas comme résultats d’un audit d’une véritable société.
+
+2.3 Objectif général
+
+Concevoir et démontrer une démarche académique de BI industrielle qui transforme des données simulées multi-services en indicateurs et visualisations cohérents pour éclairer des décisions de gestion.
+
+2.4 Objectifs spécifiques
+
+- Décrire le contexte, les acteurs, les processus et le SI simulé.
+- Cartographier les flux d’information, les saisies, consolidations, contrôles, destinataires et décisions.
+- Construire des jeux de données documentés et contrôlés.
+- Préparer les données avec Power Query et modéliser des faits et dimensions.
+- Définir, calculer et interpréter dix KPI avec unités, fréquences, cibles et dénominateurs explicites.
+- Créer un tableau de bord Power BI de cinq pages, navigable et filtrable.
+- Formuler des recommandations mesurables, hiérarchisées et proportionnées au cas.
+- Expliquer les limites d’une simulation et ce qu’il faudrait valider avec une entreprise réelle.
+
+2.5 Questions de gestion à traiter
+
+- Les volumes planifiés sont-ils atteints? Quels produits, lignes ou périodes expliquent les écarts?
+- Quelle part des quantités fabriquées est rejetée, et pour quelles causes?
+- Quelles machines cumulent le plus d’arrêts et quelle est la durée moyenne de réparation?
+- Quels articles sont sous leur seuil de réapprovisionnement ou en rupture?
+- Quelle part des lignes de commande fournisseur est reçue à temps et intégralement?
+- Quelles actions, responsables, délais et indicateurs de suivi sont adaptés aux principaux constats?
+
+======================================================================
+3. ANALYSE DU SYSTÈME D’INFORMATION ET DES FLUX
+======================================================================
+
+Décrire le SI comme un scénario pédagogique composé de feuilles Excel/CSV séparées par service, consolidées périodiquement par un responsable de pilotage. Il ne faut pas laisser croire que ces applications ou procédures existent réellement.
+
+Acteurs et information :
+- Opérateur / chef de ligne : saisit ordre, date, ligne, produit, quantités et temps de production.
+- Contrôleur qualité : saisit lot contrôlé, quantité contrôlée, défauts, statut et cause.
+- Technicien maintenance : ouvre/clôture l’intervention, note machine, type de panne, durée d’arrêt et coût simulé.
+- Magasinier : saisit réception, sortie, inventaire et seuil d’alerte des références.
+- Acheteur : saisit fournisseur, commande, quantité, date promise et réception effective.
+- Responsable de service : vérifie les données et explique les écarts.
+- Direction : consulte les KPI et arbitre les priorités.
+- Analyste BI : importe les fichiers, documente les contrôles, prépare le modèle et actualise le rapport Power BI.
+
+Flux à représenter dans un schéma avec flèches et fréquence :
+1. Activité terrain -> fichier métier de service (à chaque opération / poste).
+2. Fichiers des cinq services -> dossier de collecte partagé (consolidation quotidienne ou hebdomadaire simulée).
+3. Analyste BI -> contrôles, nettoyage, normalisation et journal des anomalies dans Power Query.
+4. Tables préparées -> modèle de données Power BI (actualisation périodique).
+5. Modèle -> KPI, pages de reporting et commentaires (hebdomadaire/mensuel selon l’indicateur).
+6. Reporting -> responsables et direction -> décision/action -> nouveau suivi.
+
+Pour chaque flux, préciser : émetteur, destinataire, contenu, support, fréquence, contrôle et risque. Identifier risques du scénario : identifiants incohérents, unités mal saisies, doublons, dates manquantes, retards, valeurs impossibles, agrégation incompatible, absence de propriétaire de KPI, reporting insuffisant. Montrer le flux de retour décision -> action -> mesure.
+
+======================================================================
+4. DONNÉES, GRAINS, SCHÉMAS ET TRANSPARENCE
+======================================================================
+
+4.1 Principes de simulation
+
+Inclure un fichier LISEZ_MOI_DONNEES.txt (en français) indiquant explicitement : toutes les données sont synthétiques, générées pour l’exercice; aucune donnée réelle ou personnelle; période; méthode; règles aléatoires ou scénarios déterministes utilisés; unités; version; date de génération; limites. Utiliser une graine fixe si le générateur le permet, afin que les résultats puissent être reproduits. Garder des relations logiques (ex. défauts <= quantité contrôlée; date réception >= date commande; durées >= 0; unités compatibles). Inclure à la fois des valeurs ordinaires et quelques anomalies voulues, puis les documenter avant/après correction ou mise en quarantaine.
+
+4.2 Tables proposées
+
+Créer des fichiers CSV UTF-8 ou des tables de classeur Excel, avec noms de colonnes lisibles et documentés en français. Les noms techniques sans accents sont permis dans le modèle si les libellés présentés à l’utilisateur sont français.
+
+DIM_DATE
+- Date (clé unique, une ligne par jour), Année, Trimestre, MoisNo, Mois, AnnéeMois, Semaine, Jour.
+- Grain : une date civile; couvrir toute la période analysée et les dates pertinentes de commandes/réceptions.
+
+DIM_PRODUIT
+- ProduitID (clé), Référence, LibelléProduit, Catégorie, Unité (ex. pièce ou kg), SeuilQualité (hypothèse si utilisé).
+- Une ligne par produit fini; ne pas mélanger les unités sans conversion.
+
+DIM_LIGNE
+- LigneID, LibelléLigne, Site (un seul site fictif), CapacitéThéoriqueParHeure (hypothèse documentée).
+- Une ligne par ligne de production.
+
+DIM_MACHINE
+- MachineID, LibelléMachine, LigneID, TypeMachine, DateMiseEnService (simulée).
+- Une ligne par machine; décider si LigneID est porté dans cette dimension ou dans les faits, et documenter la règle.
+
+DIM_ARTICLE
+- ArticleID, RéférenceArticle, LibelléArticle, Famille, UnitéStock, SeuilRéapprovisionnement, StockCible.
+- Une ligne par matière ou article stocké. Si articles de types différents sont réunis, les distinguer par Famille.
+
+DIM_FOURNISSEUR
+- FournisseurID, NomFournisseurFictif, Région (facultative), CatégorieAchat.
+- Noms inventés; préciser que toute identité est fictive.
+
+FAIT_PRODUCTION — grain : une ligne par ordre de fabrication, date, poste/équipe et ligne (ou une ligne par ordre si les dimensions ne varient pas).
+- ProductionID, DateID, ProduitID, LigneID, QuantitéPlanifiée, QuantitéFabriquée, QuantitéRebut, HeuresPlanifiées, HeuresFonctionnement.
+- Ne pas créer plusieurs lignes identiques du même grain. QuantitéRebut est un sous-ensemble des quantités fabriquées.
+
+FAIT_QUALITÉ — grain : une ligne par contrôle de lot (ou ordre + contrôle si plusieurs contrôles existent).
+- ControleID, DateID, ProductionID, ProduitID, QuantitéContrôlée, QuantitéDéfectueuse, CauseDéfaut, RésultatContrôle.
+- Éviter de compter la même quantité rejetée dans plusieurs contrôles. Distinguer défauts détectés et rebuts finaux si les définitions diffèrent.
+
+FAIT_MAINTENANCE — grain : une ligne par intervention/incident.
+- InterventionID, DateOuvertureID, DateClotureID, MachineID, TypeIntervention, CausePanne, HeuresArrêt, HeuresRéparation, CoûtTND, Statut.
+- Une intervention ouverte sans clôture est permise uniquement si le statut le justifie; ne pas confondre durée d’arrêt et durée de réparation.
+
+FAIT_STOCK_MOUVEMENT — grain : une ligne par mouvement d’article.
+- MouvementID, DateID, ArticleID, TypeMouvement (Entrée/Sortie/Ajustement), Quantité, Sens (règle signée explicite), RéférenceSource.
+- Si l’on choisit des instantanés au lieu de mouvements, créer une table dédiée à grain ArticleID-Mois et ne pas additionner des soldes successifs comme des flux. Pour garder le modèle simple, privilégier mouvements et calculer le stock de clôture de manière documentée, ou fournir des instantanés mensuels cohérents.
+
+FAIT_COMMANDE — grain : une ligne par ligne de commande fournisseur.
+- LigneCommandeID, CommandeID, FournisseurID, ArticleID, DateCommandeID, DatePromesseID, DateRéceptionID, QuantitéCommandée, QuantitéReçue, PrixUnitaireTND, Statut.
+- Plusieurs réceptions partielles exigent plusieurs événements de réception ou une table de réception au grain réception; sinon documenter que le scénario simplifie à une réception finale par ligne.
+
+TABLE_CIBLES_KPI (facultative, mais recommandée) : KPI, Période ou catégorie pertinente, ValeurCible, Unité, Justification. Distinguer les cibles pédagogiques du résultat mesuré.
+
+4.3 Dictionnaire de données
+
+Pour chaque champ : nom, table, définition, type, unité, clé/règle de nullabilité, valeurs autorisées, origine simulée, transformation, exemple. Définir identifiants et relation; bannir les clés vides ou dupliquées dans les dimensions. Le dictionnaire sera livré en annexe XLSX ou CSV en français.
+
+4.4 Contrôles de qualité et journal
+
+Contrôler et rapporter, par table, nombre de lignes avant/après, clés nulles/dupliquées, valeurs manquantes, dates hors période, unités incohérentes, catégories invalides, valeurs négatives, relations orphelines, règles métier et doublons exacts. Garder un journal des anomalies avec anomalie, table/champ, nombre, traitement (corrigée, exclue, conservée avec justification), impact et limite résiduelle. Ne jamais modifier silencieusement une valeur substantielle. Contrôles minimaux :
+- QuantitéPlanifiée > 0; QuantitéFabriquée >= 0; 0 <= QuantitéRebut <= QuantitéFabriquée.
+- 0 <= QuantitéDéfectueuse <= QuantitéContrôlée; quantité contrôlée positive.
+- Heures et coûts >= 0; dates de clôture cohérentes avec ouverture.
+- Quantité commandée > 0; quantité reçue >= 0; dates de commande, promesse et réception cohérentes; retards autorisés et signalés.
+- Une clé de dimension unique; toutes les clés étrangères doivent retrouver une dimension, sauf ligne « Inconnu » explicitement gérée.
+- Unités d’un même calcul homogènes.
+
+======================================================================
+5. MODÈLE EN ÉTOILE ET PRÉPARATION POWER QUERY
+======================================================================
+
+5.1 Modèle
+
+Créer un modèle en étoile avec dimensions partagées (Date, Produit, Ligne, Machine, Article, Fournisseur) et tables de faits séparées. Relations plusieurs-à-un de chaque fait vers dimension, filtre à sens unique de dimension vers fait, clés uniques côté dimension. Masquer les clés techniques dans la vue rapport si elles n’aident pas l’utilisateur. Marquer DIM_DATE comme table de dates. Éviter les relations plusieurs-à-plusieurs et les chemins de filtre ambigus.
+
+Les tables de faits ont des grains distincts : ne pas fusionner les faits de production, qualité, maintenance, stock et commandes dans une table plate qui dupliquerait les sommes. Les KPI transverses utilisent les dimensions communes et des mesures propres à chaque fait. Documenter le schéma relationnel et la justification du grain.
+
+5.2 Étapes Power Query
+
+1. Importer les CSV UTF-8/Excel depuis un dossier clairement identifié; utiliser des requêtes source distinctes.
+2. Renommer et décrire les requêtes en français; définir explicitement types (Date, entier, décimal, texte, devise).
+3. Uniformiser casse/espaces des identifiants, libellés, unités, statuts et catégories avec tables de correspondance.
+4. Détecter les doublons selon la clé métier et le grain, ne pas supprimer sans vérifier.
+5. Traiter les nulls selon une règle expliquée : corriger depuis source simulée, conserver « Non renseigné », exclure avec justification ou rejeter la ligne; journaliser.
+6. Valider relations, plages, règles métier, unités, dates et valeurs impossibles.
+7. Séparer faits et dimensions; produire dimensions dédupliquées et clés cohérentes.
+8. Ajouter colonnes calculées simples uniquement si cela améliore le modèle; préférer les mesures DAX pour les agrégats dépendant des filtres.
+9. Garder une requête de contrôle/qualité ou un tableau de synthèse du nombre de lignes et anomalies; nommer les étapes proprement.
+10. Désactiver le chargement pour les requêtes intermédiaires inutiles; actualiser et vérifier que les totaux sources et modèle concordent.
+
+======================================================================
+6. DIX KPI AVEC DÉFINITIONS ET RÈGLES DE DÉNOMINATEUR
+======================================================================
+
+Les cibles indiquées ci-dessous sont des exemples pédagogiques à confirmer avec le récit des données. Les valeurs obtenues doivent être calculées à partir des fichiers réellement livrés, jamais inventées séparément. Pour chaque KPI dans le rapport et le dictionnaire : objectif, formule, unité, grain source, exclusions, fréquence, cible, valeur calculée, tendance et interprétation.
+
+KPI 1 — Taux d’atteinte du plan de production (%)
+Formule : somme QuantitéFabriquée / somme QuantitéPlanifiée * 100.
+Dénominateur : uniquement les lignes d’ordres ayant un plan strictement positif; exclure ou corriger les plans nuls/négatifs et les signaler. Présenter les quantités dans une unité comparable; ne pas agréger pièces et kg sans conversion. Cible pédagogique : >= 95 %. Fréquence : jour/semaine/mois.
+
+KPI 2 — Taux de rebut (%)
+Formule : somme QuantitéRebut / somme QuantitéFabriquée * 100.
+Dénominateur : quantités fabriquées positives; si somme fabriquée = 0, afficher BLANK/« N.D. », pas 0 %. La quantité rebutée doit être un sous-ensemble fabriqué et ne doit pas être additionnée aux défauts de contrôle si déjà comptée. Cible pédagogique : <= 3 %.
+
+KPI 3 — Taux de non-conformité au contrôle (%)
+Formule : somme QuantitéDéfectueuse / somme QuantitéContrôlée * 100.
+Dénominateur : quantités effectivement contrôlées positives, pas production totale si toute la production n’a pas été contrôlée. Un contrôle ne doit pas recompter des pièces. Cible pédagogique : <= 2,5 %.
+
+KPI 4 — Disponibilité opérationnelle des machines (%)
+Formule proposée : (heures planifiées d’ouverture - heures d’arrêt non planifiées) / heures planifiées d’ouverture * 100.
+Les heures planifiées d’ouverture doivent être fournies par jour/machine dans une table de calendrier opérationnel ou des heures de service de référence. Si cette base n’est pas disponible, ne pas substituer arbitrairement les heures de fonctionnement comme dénominateur : afficher plutôt le KPI 5, et présenter la disponibilité comme non calculable. Dénominateur : heures planifiées positives pour les machines/périodes du périmètre. Cible pédagogique : >= 90 %.
+
+KPI 5 — Durée moyenne de réparation (MTTR, heures)
+Formule : somme HeuresRéparation des interventions clôturées / nombre d’interventions clôturées éligibles.
+Dénominateur : nombre d’interventions clôturées avec durée de réparation valide; incidents encore ouverts exclus et reportés séparément. Cible indicative à définir depuis scénario, sans prétendre à une norme.
+
+KPI 6 — Couverture sous seuil de réapprovisionnement (%)
+Formule à une date de référence : nombre de références actives dont stock disponible < seuil de réapprovisionnement / nombre de références actives avec seuil positif * 100.
+Le stock disponible = stock initial + entrées - sorties +/- ajustements, à partir d’un solde initial explicite et de mouvements signés. Dénominateur : articles actifs disposant d’un seuil renseigné et positif. Présenter aussi le nombre d’articles et les ruptures (stock <= 0). Cible : minimiser, seuil pédagogique 0 % en rupture; tout seuil doit être justifié.
+
+KPI 7 — Rotation du stock (taux annuel simplifié)
+Formule de base : consommation annuelle en quantité / stock moyen en quantité, seulement pour une référence et une unité homogène; stock moyen = moyenne des soldes de clôture mensuels. Pour portefeuille multi-articles, ne pas sommer unités incompatibles; présenter par article/famille ou calculer en valeur avec coût moyen cohérent. Dénominateur : stock moyen > 0; sinon N.D. Cible : aucune cible arbitraire; interpréter avec précaution, car la rotation élevée peut accroître le risque de rupture.
+
+KPI 8 — Taux de lignes de commande reçues à temps (%)
+Formule : nombre de lignes de commande entièrement reçues avec DateRéception <= DatePromesse / nombre de lignes de commande dues et reçues (selon la règle retenue) * 100.
+Pour éviter de retirer les retards du calcul, définir le dénominateur principal comme lignes dont la date promise est échue à la date d’analyse; inclure commandes non encore reçues comme « en retard » si date d’analyse > date promesse. Exclure lignes annulées; indiquer le traitement des réceptions partielles. Mesurer soit ponctualité complète par ligne, soit ponctualité de réception, sans les confondre. Cible pédagogique : >= 95 %.
+
+KPI 9 — Taux de service fournisseur complet et à temps (%)
+Formule : nombre de lignes échues reçues intégralement à temps / nombre de lignes de commande échues non annulées * 100.
+C’est une mesure combinée de ponctualité et complétude; les commandes partielles ou tardives échouent au numérateur mais restent au dénominateur une fois échues. Les commandes pas encore échues n’entrent pas au dénominateur. Cible pédagogique : >= 90 %. Ne pas additionner au KPI 8 comme s’il s’agissait de mesures indépendantes.
+
+KPI 10 — Taux d’erreurs de données détectées (%)
+Formule : nombre de lignes ayant au moins une erreur bloquante détectée / nombre de lignes évaluées * 100, pour une table et une règle clairement identifiées. Une ligne ne compte qu’une fois au numérateur, même si plusieurs erreurs y sont détectées; les erreurs par type peuvent être présentées séparément. Dénominateur : lignes évaluées par le contrôle défini, en excluant explicitement les enregistrements hors périmètre. Cible pédagogique : tendre vers 0 %; distinguer anomalies détectées avant et après nettoyage.
+
+6.1 Spécifications DAX (adapter aux noms réellement créés)
+
+Mesures de base :
+Quantité fabriquée := SUM(FAIT_PRODUCTION[QuantitéFabriquée])
+Quantité planifiée := SUM(FAIT_PRODUCTION[QuantitéPlanifiée])
+Taux d’atteinte du plan := DIVIDE([Quantité fabriquée], [Quantité planifiée])
+Quantité rebutée := SUM(FAIT_PRODUCTION[QuantitéRebut])
+Taux de rebut := DIVIDE([Quantité rebutée], [Quantité fabriquée])
+Quantité contrôlée := SUM(FAIT_QUALITÉ[QuantitéContrôlée])
+Quantité défectueuse := SUM(FAIT_QUALITÉ[QuantitéDéfectueuse])
+Taux de non-conformité := DIVIDE([Quantité défectueuse], [Quantité contrôlée])
+Nombre interventions clôturées := CALCULATE(DISTINCTCOUNT(FAIT_MAINTENANCE[InterventionID]), FAIT_MAINTENANCE[Statut] = "Clôturée")
+MTTR heures := DIVIDE(CALCULATE(SUM(FAIT_MAINTENANCE[HeuresRéparation]), FAIT_MAINTENANCE[Statut] = "Clôturée"), [Nombre interventions clôturées])
+
+Utiliser DIVIDE(numérateur, dénominateur) pour gérer les dénominateurs nuls. Les mesures de taux peuvent être stockées comme décimales puis formatées en pourcentage. Écrire et valider les expressions DAX selon les noms de tables, filtres de date et règles de grain réellement implémentés. Ne jamais présenter un code de spécification comme mesure vérifiée si le modèle réel diffère. Ajouter les autres KPI avec des filtres d’échéance, d’annulation et de stock documentés.
+
+======================================================================
+7. TABLEAU DE BORD POWER BI : CINQ PAGES PROPOSÉES
+======================================================================
+
+Chaque page doit inclure une question de gestion, des visuels qui y répondent, des titres explicites, unités, période, source/grain, cible et commentaires. Prévoir segments cohérents (année/mois, produit, ligne, machine, fournisseur selon page), bouton effacer filtres et navigation. Afficher la mention « Cas fictif — données simulées » sur toutes les pages ou dans un bandeau permanent.
+
+PAGE 1 — SYNTHÈSE DIRECTION
+- Cartes KPI : atteinte du plan, rebut, disponibilité si calculable, articles sous seuil, service fournisseur à temps.
+- Courbe mensuelle planifié vs fabriqué; graphique d’évolution des rebuts; tableau des alertes et écarts prioritaires.
+- Commentaire automatisé ou rédigé manuellement, vérifié à partir des résultats réels. Résumer 2–3 constats, pas de texte générique.
+
+PAGE 2 — PRODUCTION ET QUALITÉ
+- Planifié vs fabriqué par mois, produit et ligne.
+- Taux de rebut et taux de non-conformité par produit/ligne/évolution temporelle.
+- Répartition des causes de défaut; table des produits/lignes avec écarts et volumes.
+- Distinguer le taux de rebut du taux de défaut au contrôle dans les titres et définitions.
+
+PAGE 3 — MAINTENANCE ET MACHINES
+- Nombre d’incidents, heures d’arrêt, coûts simulés, MTTR.
+- Classement des machines par arrêts ou durée de réparation; tendance mensuelle.
+- Distinguer interventions planifiées/correctives si les données permettent; expliciter que coûts sont hypothétiques.
+- N’afficher disponibilité que si les heures planifiées de référence sont modélisées correctement.
+
+PAGE 4 — STOCKS ET APPROVISIONNEMENT
+- Articles sous seuil, références en rupture, stock de clôture vs seuil/cible.
+- Vue des commandes échues, retards et lignes partiellement reçues.
+- KPI fournisseur de ponctualité et service complet-à-temps, avec dénominateurs clairement rappelés en info-bulle.
+- Filtrer par article, famille, fournisseur, mois; ne pas agréger les quantités d’unités incompatibles.
+
+PAGE 5 — QUALITÉ DES DONNÉES ET AIDE À LA DÉCISION
+- Taux d’erreurs avant nettoyage par table/type, nombre de lignes contrôlées, règles et traitements.
+- Tableau de recommandations : constat, action, responsable, priorité, échéance, KPI de suivi, bénéfice attendu, risque/hypothèse.
+- Zone « limites et hypothèses » et date d’actualisation.
+- Si la page est trop dense, conserver les contrôles qualité dans un onglet dédié et présenter une matrice synthétique de décisions.
+
+Conception : palette sobre, contraste accessible, typographie lisible, nombres et unités formatés, couleurs cohérentes (vert cible atteinte, orange vigilance, rouge écart) sans se reposer uniquement sur la couleur. Chaque graphique a titre, axes et légende; éviter les camemberts nombreux, les effets décoratifs et les visuels sans question. Vérifier les interactions de filtres et les totaux croisés entre pages.
+
+======================================================================
+8. ANALYSE ET RECOMMANDATIONS
+======================================================================
+
+Rédiger les résultats seulement après calcul. Pour chaque constat, donner période, périmètre/filtre, valeur, cible/référence, évolution et source. Distinguer corrélation, hypothèse de cause et cause démontrée. Les données synthétiques ne permettent pas d’affirmer qu’une action produirait réellement un gain dans une entreprise.
+
+Construire une matrice de recommandations avec colonnes : priorité; constat mesuré; action; service responsable; contributeurs; délai; ressources; bénéfice attendu; risque/contrainte; KPI et cible de suivi; hypothèse de coût si estimée. Exemples à confirmer avec résultats :
+- Si le rebut dépasse la cible sur une ligne/produit : analyse de cause avec qualité et production, contrôle renforcé temporaire, standard de réglage; suivi mensuel du taux de rebut.
+- Si arrêts concentrés sur une machine : revue des historiques et plan préventif ciblé; suivi des heures d’arrêt et MTTR.
+- Si articles critiques passent sous seuil : recalibrer seuil/stock de sécurité avec consommation et délai fournisseur simulés; suivi ruptures et couverture.
+- Si service fournisseur faible : revue des délais promis et suivi hebdomadaire des commandes échues; suivi complet-à-temps.
+- Si erreurs de saisie récurrentes : dictionnaire partagé, listes contrôlées, responsable par champ et contrôle de validation; suivi erreurs de données.
+
+Ne présenter ces pistes comme recommandations finales qu’après les avoir reliées à un résultat effectivement observé dans les jeux simulés. Hiérarchiser selon impact, faisabilité, coût/effort et risque.
+
+======================================================================
+9. RÉPARTITION DU TRAVAIL — GROUPE DE QUATRE
+======================================================================
+
+Les rôles sont des propositions; inscrire les vrais noms des membres et ajuster la répartition. Tous les membres doivent contribuer à l’analyse, relire le rapport, comprendre le tableau de bord et parler à l’oral.
+
+Membre 1 — Coordination, contexte et SI : cadrage, problématique, description entreprise/processus/acteurs, schéma de flux, coordination de version et vérification des exigences.
+Membre 2 — Données et qualité : schémas, simulation, dictionnaire, contrôles, journal des anomalies, sources/hypothèses et annexes de données.
+Membre 3 — Modèle et KPI : Power Query, modèle en étoile, DAX, définition/formules/dénominateurs, réconciliation des calculs.
+Membre 4 — Reporting et restitution : pages Power BI, choix des visuels, lisibilité, commentaires fondés sur les résultats, diapositives et répétition de l’oral.
+
+Livrables co-écrits : résultats, recommandations, conclusion, relecture linguistique et répétition. Chacun sait expliquer la problématique, la circulation de l’information, les données simulées, le modèle, les principaux KPI, les limites et les recommandations.
+
+======================================================================
+10. FEUILLE DE ROUTE PROPOSÉE SUR QUATRE SEMAINES
+======================================================================
+
+Semaine 1 — Cadrage et conception
+- Confirmer sujet attribué, noms des quatre membres, calendrier enseignant et règles éventuelles de remise.
+- Valider problématique, contexte fictif, périmètre, décisions à soutenir et hypothèses.
+- Cartographier processus/acteurs/flux; définir KPI, grains, schémas et dictionnaire initial.
+- Établir plan du rapport et responsabilités; obtenir revue interne du cadrage.
+Jalon : problématique + diagramme SI + plan données/KPI approuvés par le groupe.
+
+Semaine 2 — Construction et qualité des données
+- Générer les données fictives cohérentes, période entière, identifiants et cibles.
+- Documenter la simulation et livrer le dictionnaire.
+- Importer les sources, appliquer Power Query, contrôler clés, valeurs, relations et unités.
+- Produire journal qualité et vérifier les cas limites.
+Jalon : fichiers sources, transformations documentées, anomalies quantifiées et données prêtes.
+
+Semaine 3 — Modèle, calculs et tableau de bord
+- Construire schéma en étoile, relations et table de dates.
+- Implémenter puis rapprocher les mesures DAX avec calculs témoins/échantillons.
+- Construire cinq pages, filtres et navigation; vérifier chaque interaction et format.
+- Écrire résultats interprétés à partir des chiffres du modèle.
+Jalon : PBIX fonctionnel et KPI rapprochés aux sources.
+
+Semaine 4 — Recommandations, rédaction et soutenance
+- Formuler recommandations reliées aux constats, limites et indicateurs de suivi.
+- Finaliser rapport de 15–20 pages de contenu, références, annexes et contrôle de langue.
+- Produire diapositives synthétiques et démonstration du rapport.
+- Répéter à 15 minutes, répartir équitablement la parole, préparer questions/réponses.
+- Vérifier les fichiers finaux, chemins relatifs, actualisation, sauvegarde et calendrier ESEN.
+Jalon : paquet de remise complet, testé, en français, prêt avant la date communiquée par l’enseignante.
+
+======================================================================
+11. STRUCTURE DU RAPPORT FINAL (15–20 PAGES DE CONTENU)
+======================================================================
+
+La page de garde, le sommaire et les annexes ne comptent pas dans les 15–20 pages. Respecter cette longueur de contenu sans déplacer l’analyse essentielle dans les annexes.
+
+Page de garde (hors pagination de contenu) : ESEN, Information and Digital Systems Management, année universitaire 2026–2027, titre, sujet attribué exact, nom de groupe, quatre membres, enseignante, date.
+Sommaire (hors contenu).
+Résumé exécutif : problème, démarche, principaux chiffres issus du modèle, décisions/recommandations.
+Introduction : contexte, intérêt, problématique, objectif, périmètre, méthode et organisation du rapport.
+Chapitre 1 — Contexte et problème : entreprise fictive et hypothèses; activité/processus; cinq services; problème; enjeux/décisions.
+Chapitre 2 — Analyse du système d’information : acteurs; sources/outils fictifs; collecte, traitements, stockage, diffusion; schéma de flux; dysfonctionnements hypothétiques; besoins décisionnels.
+Chapitre 3 — Données et méthodologie : caractère simulé, génération, période, variables, unités, grains, dictionnaire résumé; qualité et limites; contrôles/traitements Power Query; modèle étoile; définitions et formules KPI; méthodes d’analyse.
+Chapitre 4 — Résultats et reporting : pages du tableau de bord; résultats calculés; comparaisons justifiées; tendances/anomalies; captures lisibles; interprétations appuyées par les chiffres.
+Chapitre 5 — Recommandations : actions priorisées; responsables, délais, ressources, risques, bénéfices attendus et KPI de suivi; ROI uniquement si hypothèses défendables.
+Conclusion générale : réponse à la problématique, contribution du SI à la décision, limites, pistes futures.
+Références bibliographiques : sources réellement consultées, présentation cohérente.
+Annexes (hors volume) : dictionnaire détaillé, schémas, formules complètes, exemple de données ou extrait représentatif, contrôles qualité, captures supplémentaires, contributions, éléments techniques nécessaires à la vérification.
+
+Répartition indicative pour atteindre 15–20 pages : résumé exécutif 1; introduction 1; chapitre 1 2–3; chapitre 2 3–4; chapitre 3 3–4; chapitre 4 4–5; chapitre 5 2–3; conclusion 1. Total indicatif 17–22; ajuster pour rester strictement entre 15 et 20 pages hors éléments exclus. Ne pas compter deux fois tableaux/figures; s’aligner sur les consignes de mise en page données en classe.
+
+======================================================================
+12. PRÉSENTATION ORALE DE 15 MINUTES
+======================================================================
+
+Présenter en français, sauf indication contraire de l’enseignante. Répartir le temps équitablement; proposition pour quatre personnes : environ 3 min 30 s chacune et 1 min 30 s de transitions/démonstration, à adapter pour totaliser exactement 15 minutes.
+
+Découpage proposé :
+0:00–1:00 — Sujet, contexte et problématique.
+1:00–3:30 — Entreprise fictive, processus, acteurs et flux SI.
+3:30–5:30 — Données simulées, génération, qualité et limites.
+5:30–8:00 — Modèle, méthode Power Query, KPI et dénominateurs importants.
+8:00–11:30 — Démonstration des pages Power BI et résultats significatifs.
+11:30–14:00 — Interprétation et recommandations prioritaires.
+14:00–15:00 — Conclusion; garder la période de questions si elle est hors temps selon consigne de l’enseignante.
+
+Diapositives courtes, lisibles, graphiques légendés; éviter les longs paragraphes. Expliquer les indicateurs et la décision qu’ils éclairent. Montrer seulement des résultats réels issus du PBIX et rappeler le caractère simulé. Préparer une démonstration de secours par captures si Power BI n’est pas disponible. Chaque membre doit pouvoir répondre aux questions sur l’ensemble du projet.
+
+======================================================================
+13. STRUCTURE DE DOSSIERS PROPOSÉE
+======================================================================
+
+TunisPack_BI/
+  00_Cadrage/
+    Cahier_des_charges_ESEN.pdf (copie de référence si sa redistribution est autorisée)
+    Hypotheses_et_perimetre.txt
+  01_Donnees_sources/
+    LISEZ_MOI_DONNEES.txt
+    Production.csv
+    Qualite.csv
+    Maintenance.csv
+    Mouvements_Stock.csv
+    Commandes_Fournisseurs.csv
+    Dimensions/ (CSV/XLSX)
+  02_Preparation/
+    Journal_qualite_donnees.xlsx
+    Dictionnaire_donnees.xlsx
+  03_PowerBI/
+    TunisPack_Pilotage_Industriel.pbix
+    Captures/ (si utiles)
+  04_Rapport/
+    Rapport_TunisPack_BI.docx ou .pdf
+  05_Presentation/
+    Soutenance_TunisPack.pptx ou .pdf
+  06_Livrables_annexes/
+    Liste_KPI_et_formules.xlsx
+    Schema_flux_SI.png ou .pdf
+    Contributions_membres.txt
+
+Ne pas livrer les fichiers temporaires, doublons de versions ou dépendances manquantes. Utiliser des noms français sans ambiguïté et conserver une version finale clairement identifiée.
+
+======================================================================
+14. CHECKLIST DE VALIDATION AVANT REMISE
+======================================================================
+
+EXIGENCES ESEN
+[ ] Sujet et problématique définis et cohérents.
+[ ] Organisation et contexte présentés; hypothèses explicites si fictifs.
+[ ] SI, acteurs, sources, traitements, destinataires, décisions et flux analysés.
+[ ] Dysfonctionnements et besoins d’information identifiés.
+[ ] Variables, unités, période, mode de collecte, traitements et limites documentés.
+[ ] Simulation décrite et clairement déclarée non réelle.
+[ ] Dictionnaire / données ou extrait représentatif livré lorsque possible.
+[ ] Chaque KPI a nom, définition, objectif, formule, données, fréquence, valeur et interprétation.
+[ ] Calculs vérifiés et dénominateurs/valeurs manquantes explicités.
+[ ] Reporting/tableau de bord intégré; graphiques adaptés, lisibles et légendés.
+[ ] Résultats interprétés et comparaisons à des références justifiées.
+[ ] Recommandations concrètes, réalisables et reliées aux résultats.
+[ ] Rapport de 15 à 20 pages de contenu hors garde, sommaire et annexes.
+[ ] Références présentes et vérifiables.
+[ ] Noms des quatre membres et contributions indiqués; participation équilibrée.
+[ ] Présentation synthétique prête; oral planifié pour 15 minutes.
+
+CHOIX DE RÉALISATION
+[ ] Tous les fichiers et libellés visibles sont en français.
+[ ] Mention « données simulées » sur rapport, fichiers, tableau de bord et oral.
+[ ] Aucun fait fictif n’est attribué à une entreprise réelle.
+[ ] Modèle en étoile, relations sans ambiguïté et grains respectés.
+[ ] Totaux sources, transformations et mesures Power BI rapprochés.
+[ ] Dénominateurs zéro affichés comme N.D. / vide, jamais comme taux trompeur.
+[ ] Unités homogènes pour sommes, rotations et taux.
+[ ] Les dates, filtres, interactions, cibles et formats sont vérifiés.
+[ ] Recommandations finales fondées sur les valeurs effectivement calculées.
+[ ] Fichier PBIX s’ouvre et s’actualise depuis les sources fournies.
+[ ] Rapport et diapositives concordent avec la dernière version des données.
+[ ] Tous les membres savent expliquer l’ensemble et ont répété l’oral.
+[ ] Date de remise et consignes finales confirmées en classe avec l’enseignante.
+
+======================================================================
+15. INSTRUCTIONS FINALES À L’AGENT
+======================================================================
+
+Avant de commencer, inspecter les documents et fichiers fournis par l’utilisateur, confirmer le sujet ESEN exact et conserver ses exigences mot pour mot quand nécessaire. Ne pas inventer de consignes non présentes dans le PDF. Marquer clairement les propositions de ce guide comme choix pédagogiques.
+
+Produire le projet par étapes, tenir un journal de décisions, documenter hypothèses et transformations, puis vérifier la cohérence entre fichiers, mesures, rapport, tableau de bord et diapositives. Si une donnée nécessaire au calcul fiable d’un KPI manque, soit la simuler et l’ajouter avec justification, soit déclarer le KPI non calculable; ne pas dissimuler le manque.
+
+Ne fabriquer aucun résultat final à l’avance. Générer les données, calculer les mesures, vérifier les chiffres, puis rédiger l’analyse et les recommandations à partir des résultats réellement produits. Préserver l’exigence de langue française partout. Demander au groupe uniquement les éléments impossibles à déduire (noms des membres, calendrier exact communiqué en classe, consignes additionnelles de l’enseignante); poursuivre les autres travaux de façon autonome.
+
+FIN DU GUIDE

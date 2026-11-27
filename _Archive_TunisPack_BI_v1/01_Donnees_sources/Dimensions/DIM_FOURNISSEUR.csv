@@ -1,0 +1,11 @@
+FournisseurID,NomFournisseurFictif,Région,CatégorieAchat,DélaiContractuelJours
+F01,PolyMaghreb Distribution (fictif),Grand Tunis,Résines,7
+F02,Carthage Polymères SARL (fictif),Ben Arous,Résines,6
+F03,Tunisie Plasturgie Négoce (fictif),Nabeul,Résines,8
+F04,Sfax Résines & Dérivés (fictif),Sfax,Résines,9
+F05,Bizerte Chimie Industrielle (fictif),Bizerte,Additifs & Colorants,7
+F06,Sahel Pigments & Maîtres (fictif),Sousse,Additifs & Colorants,8
+F07,Méditerranée Additifs (fictif),Grand Tunis,Additifs & Colorants,10
+F08,Atlas Conditionnement Pro (fictif),Ariana,Consommables & Emballage,5
+F09,Cap Bon Emballage & Papier (fictif),Nabeul,Consommables & Emballage,6
+F10,MecaPlast Pièces Techniques (fictif),Ben Arous,Consommables & Emballage,7

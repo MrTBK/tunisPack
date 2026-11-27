@@ -1,0 +1,42 @@
+LISEZ-MOI — JEUX DE DONNÉES SIMULÉS TUNISPACK INDUSTRIES
+=======================================================================
+MENTION OBLIGATOIRE : TOUTES LES DONNÉES DE CE DOSSIER SONT ENTIÈREMENT
+SYNTHÉTIQUES ET GÉNÉRÉES À DES FINS PÉDAGOGIQUES (CAS FICTIF).
+AUCUNE DONNÉE RÉELLE D'ENTREPRISE OU DONNÉE PERSONNELLE N'EST UTILISÉE.
+=======================================================================
+
+1. Méthode et reproductibilité
+- Générateur : 02_Preparation/generer_donnees.py
+- Graine aléatoire fixe : seed = 20250101 (bibliothèques Python random & numpy)
+- Version du jeu de données : v1.0 (génération déterministe reproductible)
+- Période simulée : 01/01/2025 au 31/12/2025 (plus dates de commandes fin 2024 pour couverture des réceptions début 2025, et dates promises début 2026 pour test des commandes non échues).
+- Date de référence de l'analyse : 31/12/2025.
+- Encodage et séparateurs : CSV UTF-8 (avec BOM ou UTF-8 standard lisible par Power Query code page 65001), séparateur virgule (,), séparateur décimal point (.) dans les fichiers bruts pour compatibilité universelle.
+
+2. Structure des fichiers (01_Donnees_sources/)
+Dimensions (sous-dossier Dimensions/) :
+- DIM_DATE.csv : calendrier journalier du 01/11/2024 au 31/01/2026.
+- DIM_PRODUIT.csv : 6 produits finis (unité homogène : pièce).
+- DIM_LIGNE.csv : 3 lignes de production (L1, L2, L3).
+- DIM_MACHINE.csv : 8 machines (M01 à M08) rattachées aux lignes.
+- DIM_ARTICLE.csv : 15 articles de matières premières, additifs et consommables (avec StockInitial au 01/01/2025, SeuilRéapprovisionnement, StockCible et CoûtUnitaireMoyenTND).
+- DIM_FOURNISSEUR.csv : 10 fournisseurs fictifs (noms inventés).
+
+Faits et références (01_Donnees_sources/) :
+- Production.csv : ordres de fabrication journaliers par poste et ligne.
+- Qualite.csv : contrôles qualité de lots liés aux ordres de fabrication.
+- Maintenance.csv : interventions correctives et préventives sur machines.
+- Calendrier_Ouverture_Machines.csv : heures planifiées d'ouverture par machine et par mois (base de calcul officielle du KPI 4 Disponibilité).
+- Mouvements_Stock.csv : mouvements signés (Entrée, Sortie, Ajustement) par article et date.
+- Commandes_Fournisseurs.csv : lignes de commandes fournisseurs (dates commande, promesse, réception, quantités, prix TND, statut).
+- Cibles_KPI.csv : seuils pédagogiques proposés pour les 10 KPI.
+
+3. Règles logiques et anomalies volontaires
+- Les données simulent un comportement industriel plausible : dérive estivale sur la ligne L2 et la machine M04 (pannes hydrauliques/surchauffe), défauts de bavure/épaisseur en T2-T3, retards récurrents sur deux fournisseurs (F04, F07) provoquant des tensions de stock sur certains articles.
+- Des anomalies réalistes volontaires (~2 % à 3 % des lignes) ont été injectées dans les fichiers sources bruts (doublons exacts, espaces superflus, casses mixtes, valeurs manquantes, et quelques erreurs bloquantes de règles métier : rebut > fabriqué, défauts > contrôlée, heures négatives, date réception < date commande, clé étrangère orpheline).
+- Aucune donnée n'est corrigée silencieusement : toutes les règles de nettoyage, quarantaine et déduplication sont tracées dans 02_Preparation/Journal_qualite_donnees.xlsx et reproduites à l'identique dans 03_PowerBI/Requetes_PowerQuery.m.
+
+4. Limites du jeu simulé
+- Les coûts de maintenance, prix unitaires, cibles KPI et relations causes-effets sont des hypothèses pédagogiques simplifiées.
+- Une seule réception finale par ligne de commande est modélisée (les lignes partielles conservent QuantitéReçue < QuantitéCommandée).
+- Ces données ne permettent pas de prouver un ROI réel sans audit terrain sur des données d'entreprise authentiques.

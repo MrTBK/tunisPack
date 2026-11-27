@@ -1,0 +1,29 @@
+HYPOTHÈSES DE CADRAGE ET PÉRIMÈTRE — TUNISPACK INDUSTRIES
+Projet final ESEN 2026–2027 — Information and Digital Systems Management
+STATUT : CAS FICTIF — DONNÉES ENTIÈREMENT SIMULÉES À VISÉE PÉDAGOGIQUE
+
+1. IDENTIFICATION DU PROJET
+- Établissement : École Supérieure d'Économie Numérique (ESEN Manouba)
+- Enseignante : Ibtihel Jlassi
+- Groupe : Groupe TunisPack (3 membres)
+- Membres : Med Aziz Tabakh, Wissal Jaafer, Ikbel Matmati
+- Sujet attribué : Système d'information pour le pilotage d'une entreprise industrielle — Auditer les systèmes de production, qualité, maintenance, stocks et fournisseurs. Identifier les dysfonctionnements et proposer une solution de reporting avec des KPI de production, qualité, maintenance et performance.
+- Date de remise / soutenance : [À définir selon calendrier communiqué en classe]
+
+2. HYPOTHÈSES ORGANISATIONNELLES (FICTIVES)
+- Raison sociale fictive : TunisPack Industries (entreprise industrielle tunisienne fictive de taille moyenne, ~80 employés, implantation fictive en zone industrielle de Ben Arous).
+- Activité simulée : transformation de matières plastiques (PET, HDPE, PP, PS, PEHD) en emballages pour l'agroalimentaire et les boissons.
+- Ressources industrielles simulées : 3 lignes de production (L1 Extrusion/Thermoformage, L2 Injection/Soufflage, L3 Conditionnement/Bouchonnerie), 8 machines (M01 à M08), 6 produits finis (mesurés en pièces), 15 références d'articles stockés (résines, colorants, consommables), 10 fournisseurs fictifs.
+- Période d'observation simulée : du 01/01/2025 au 31/12/2025 (date de référence d'analyse : 31/12/2025).
+- Devise et formats : Dinar Tunisien (TND) ; dates affichées au format jj/mm/aaaa dans les restitutions (format ISO AAAA-MM-JJ dans les fichiers sources CSV pour fiabilité d'import).
+- Régime horaire de référence : 2 postes de 8 heures par jour ouvré (lundi à vendredi, hors jours fériés tunisiens retenus et arrêt technique annuel partiel d'août), documenté dans Calendrier_Ouverture_Machines.csv.
+
+3. HYPOTHÈSES SUR LE SYSTÈME D'INFORMATION AVANT PROJET (SIMULÉ)
+- Aucun ERP intégré en place dans le scénario de départ : cinq fichiers bureautiques (Excel/CSV) isolés par service (Production, Qualité, Maintenance, Stocks, Achats), saisis manuellement sans référentiel maître partagé.
+- Consolidation hebdomadaire/mensuelle manuelle par copier-coller générant des doubles saisies, des fichiers parallèles (shadow IT), des écarts d'unités/casses, des anomalies non tracées et des délais de remontée d'information vers la direction.
+
+4. PÉRIMÈTRE TECHNIQUE ET LIMITES ASSUMÉES
+- Chaîne décisionnelle retenue : CSV UTF-8 -> Power Query (nettoyage, normalisation, journal d'anomalies) -> Modèle en étoile Power BI Desktop -> Mesures DAX -> Tableau de bord à 5 pages.
+- Hors périmètre : aucun serveur SQL Server, aucune application Web (Flask/Angular), aucun modèle prédictif d'apprentissage automatique.
+- Livrable Power BI sous Linux : un kit complet prêt à assembler (scripts M, mesures DAX, guide pas-à-pas PBIX, maquette HTML interactive 5 pages et captures) est fourni, le format binaire .pbix nécessitant Power BI Desktop sous Windows.
+- Caractère pédagogique : les valeurs cibles des KPI, coûts de maintenance et scénarios de pannes/retards sont des hypothèses pédagogiques destinées à illustrer une démarche rigoureuse de BI industrielle ; aucun gain réel ne peut être affirmé sans validation sur données réelles d'entreprise.

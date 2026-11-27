@@ -1,0 +1,7 @@
+ProduitID,Référence,LibelléProduit,Catégorie,Unité,LignePrincipale,SeuilQualitéCible
+P01,EMB-PET-150,"Bouteille PET 1,5 L Eau",Boissons,pièce,L2,0.025
+P02,EMB-PET-050,"Bouteille PET 0,5 L Jus",Boissons,pièce,L2,0.025
+P03,EMB-HDPE-100,Flacon HDPE 1 L Lait,Produits laitiers,pièce,L2,0.03
+P04,EMB-PP-500,Barquette PP 500 g,Agroalimentaire,pièce,L1,0.03
+P05,EMB-PS-125,Pot Yaourt PS 125 g,Produits laitiers,pièce,L1,0.025
+P06,EMB-BOU-28,Bouchon PEHD 28 mm,Fermetures,pièce,L3,0.02

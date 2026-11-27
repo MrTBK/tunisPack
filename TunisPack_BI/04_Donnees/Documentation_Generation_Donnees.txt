@@ -1,0 +1,17 @@
+DOCUMENTATION DE GÉNÉRATION DES DONNÉES — TUNISPACK INDUSTRIES
+=======================================================================
+STATUT : CAS FICTIF — DONNÉES ENTIÈREMENT SYNTHÉTIQUES (EXERCICE 2025)
+=======================================================================
+
+1. Reproductibilité et sources
+- Graine aléatoire fixe : seed = 20250101 (générateur déterministe).
+- Période simulée : 01/01/2025 au 31/12/2025 (date de référence : 31/12/2025).
+- Formats : CSV UTF-8 (séparateur virgule) + classeur consolidé TunisPack_Donnees_Finales.xlsx.
+- Total enregistrements de faits bruts : 4 195 lignes -> 4 167 lignes nettoyées (28 erreurs bloquantes exclues : 9 doublons exacts  19 violations de règles/intégrité ; 20 lignes avec anomalies mineures normalisées : 5 valeurs manquantes  15 formats/casses).
+
+2. Chiffres clés réconciliés (2025)
+- Production : 27 700 444 pièces fabriquées / 28 859 400 planifiées (Taux de réalisation = 95.98 %) ; Productivité = 3029.6 pièces/h (9 143.24 h fonctionnement) ; Rebuts = 726 040 pièces (2.62 %).
+- Qualité : 1 908 238 pièces inspectées  39 249 défectueuses (Taux de défauts = 2.06 % ; Taux de conformité = 97.94 %).
+- Maintenance : 196 pannes correctives + 31 préventives (227 total)  1042.89 h d'arrêt non planifiées sur 31 744 h d'ouverture planifiées (Disponibilité = 96.71 %)  MTTR = 3.96 h (194 clôturées  2 en cours exclues)  coût simulé = 216 785.24 TND.
+- Stocks (31/12/2025) : valeur de clôture = 984 281.85 TND  2 articles sous seuil et 2 en rupture (A02  A15 = 13.33 %)  rotation globale valorisée = 2.56 tours/an.
+- Fournisseurs : 414 lignes échues non annulées (3 non échues en 2026 et 12 annulées exclues) ; Ponctualité sur réceptions = 79.90 % (330/413) ; Service OTIF = 79.71 % (330/414) ; Complétude quantités = 98.45 %.

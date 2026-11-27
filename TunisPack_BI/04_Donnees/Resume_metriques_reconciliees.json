@@ -1,0 +1,1158 @@
+{
+  "meta": {
+    "entreprise": "TunisPack Industries (Cas fictif)",
+    "periode": "01/01/2025 - 31/12/2025",
+    "date_reference": "31/12/2025",
+    "devise": "TND",
+    "statut": "Cas fictif — Données simulées à des fins pédagogiques — Exercice 2025 (graine 20250101)"
+  },
+  "kpi": {
+    "KPI01_Taux_atteinte_plan_pct": {
+      "valeur": 95.98,
+      "num": 27700444,
+      "den": 28859400,
+      "unite": "pièce",
+      "cible": 95.0
+    },
+    "KPI01b_Productivite_pcs_h": {
+      "valeur": 3029.6,
+      "num": 27700444,
+      "den": 9143.24,
+      "unite": "pièces/h",
+      "cible": 3500.0
+    },
+    "KPI02_Taux_rebut_pct": {
+      "valeur": 2.62,
+      "num": 726040,
+      "den": 27700444,
+      "unite": "pièce",
+      "cible": 3.0
+    },
+    "KPI03_Taux_non_conformite_pct": {
+      "valeur": 2.06,
+      "num": 39249,
+      "den": 1908238,
+      "unite": "pièce",
+      "cible": 2.5
+    },
+    "KPI03b_Taux_conformite_pct": {
+      "valeur": 97.94,
+      "num": 1868989,
+      "den": 1908238,
+      "unite": "pièce",
+      "cible": 97.5
+    },
+    "KPI04_Disponibilite_machines_pct": {
+      "valeur": 96.71,
+      "heures_ouverture": 31744.0,
+      "heures_arret_non_plan": 1042.89,
+      "cible": 90.0
+    },
+    "KPI05_MTTR_correctif_heures": {
+      "valeur": 3.96,
+      "nb_cloturees_corr": 194,
+      "nb_ouvertes": 2,
+      "cible": 4.0
+    },
+    "KPI06_Couverture_sous_seuil_pct": {
+      "valeur": 13.33,
+      "nb_sous_seuil": 2,
+      "nb_rupture": 2,
+      "nb_surstock": 10,
+      "den": 15,
+      "val_stock_cloture_tnd": 984281.85,
+      "cible": 10.0
+    },
+    "KPI07_Rotation_stock_valeur": {
+      "valeur": 2.56,
+      "conso_tnd": 1612321.45,
+      "stock_moy_tnd": 629810.64,
+      "cible": 6.0
+    },
+    "KPI08_Ponctualite_commandes_pct": {
+      "valeur": 79.9,
+      "num": 330,
+      "den": 413,
+      "cible": 95.0
+    },
+    "KPI09_OTIF_fournisseurs_pct": {
+      "valeur": 79.71,
+      "num": 330,
+      "den": 414,
+      "completude_qte_pct": 98.45,
+      "non_echues": 3,
+      "annulees": 12,
+      "cible": 90.0
+    },
+    "KPI10_Taux_erreurs_donnees_avant_pct": {
+      "valeur": 0.67,
+      "qualite_avant_pct": 99.33,
+      "qualite_apres_pct": 100.0,
+      "apres": 0.0,
+      "bloquantes": 28,
+      "mineures": 20,
+      "brutes": 4195,
+      "nettoyees": 4167,
+      "detail_types": {
+        "doublons": 9,
+        "manquantes": 5,
+        "invalides_bloquantes": 19,
+        "format_casse": 15
+      },
+      "cible": 0.0
+    }
+  },
+  "production_par_mois": {
+    "2025-01": {
+      "plan": 2430900,
+      "fab": 2348801,
+      "reb": 57184,
+      "h_fonct": 773.44,
+      "ordres": 104,
+      "atteinte_pct": 96.62,
+      "rebut_pct": 2.43,
+      "productivite_pcs_h": 3036.8
+    },
+    "2025-02": {
+      "plan": 2302400,
+      "fab": 2230585,
+      "reb": 54763,
+      "h_fonct": 739.93,
+      "ordres": 99,
+      "atteinte_pct": 96.88,
+      "rebut_pct": 2.46,
+      "productivite_pcs_h": 3014.6
+    },
+    "2025-03": {
+      "plan": 2197400,
+      "fab": 2134297,
+      "reb": 52728,
+      "h_fonct": 712.43,
+      "ordres": 95,
+      "atteinte_pct": 97.13,
+      "rebut_pct": 2.47,
+      "productivite_pcs_h": 2995.8
+    },
+    "2025-04": {
+      "plan": 2330100,
+      "fab": 2244611,
+      "reb": 56122,
+      "h_fonct": 734.84,
+      "ordres": 99,
+      "atteinte_pct": 96.33,
+      "rebut_pct": 2.5,
+      "productivite_pcs_h": 3054.6
+    },
+    "2025-05": {
+      "plan": 2427400,
+      "fab": 2351601,
+      "reb": 59001,
+      "h_fonct": 771.05,
+      "ordres": 104,
+      "atteinte_pct": 96.88,
+      "rebut_pct": 2.51,
+      "productivite_pcs_h": 3049.9
+    },
+    "2025-06": {
+      "plan": 2316300,
+      "fab": 2190832,
+      "reb": 63398,
+      "h_fonct": 722.36,
+      "ordres": 100,
+      "atteinte_pct": 94.58,
+      "rebut_pct": 2.89,
+      "productivite_pcs_h": 3032.9
+    },
+    "2025-07": {
+      "plan": 2559300,
+      "fab": 2415764,
+      "reb": 70882,
+      "h_fonct": 796.14,
+      "ordres": 110,
+      "atteinte_pct": 94.39,
+      "rebut_pct": 2.93,
+      "productivite_pcs_h": 3034.3
+    },
+    "2025-08": {
+      "plan": 2288800,
+      "fab": 2166913,
+      "reb": 64755,
+      "h_fonct": 713.68,
+      "ordres": 99,
+      "atteinte_pct": 94.67,
+      "rebut_pct": 2.99,
+      "productivite_pcs_h": 3036.3
+    },
+    "2025-09": {
+      "plan": 2413700,
+      "fab": 2273712,
+      "reb": 67872,
+      "h_fonct": 754.19,
+      "ordres": 104,
+      "atteinte_pct": 94.2,
+      "rebut_pct": 2.99,
+      "productivite_pcs_h": 3014.8
+    },
+    "2025-10": {
+      "plan": 2564600,
+      "fab": 2480819,
+      "reb": 61018,
+      "h_fonct": 818.11,
+      "ordres": 110,
+      "atteinte_pct": 96.73,
+      "rebut_pct": 2.46,
+      "productivite_pcs_h": 3032.4
+    },
+    "2025-11": {
+      "plan": 2342000,
+      "fab": 2266498,
+      "reb": 55774,
+      "h_fonct": 744.96,
+      "ordres": 100,
+      "atteinte_pct": 96.78,
+      "rebut_pct": 2.46,
+      "productivite_pcs_h": 3042.4
+    },
+    "2025-12": {
+      "plan": 2686500,
+      "fab": 2596011,
+      "reb": 62543,
+      "h_fonct": 862.11,
+      "ordres": 115,
+      "atteinte_pct": 96.63,
+      "rebut_pct": 2.41,
+      "productivite_pcs_h": 3011.2
+    }
+  },
+  "production_par_ligne": {
+    "L1": {
+      "plan": 11684600,
+      "fab": 11397038,
+      "reb": 239613,
+      "h_fonct": 3720.88,
+      "ordres": 492,
+      "atteinte_pct": 97.54,
+      "rebut_pct": 2.1,
+      "productivite_pcs_h": 3063.0
+    },
+    "L2": {
+      "plan": 9136800,
+      "fab": 8474264,
+      "reb": 321433,
+      "h_fonct": 3536.93,
+      "ordres": 498,
+      "atteinte_pct": 92.75,
+      "rebut_pct": 3.79,
+      "productivite_pcs_h": 2395.9
+    },
+    "L3": {
+      "plan": 8038000,
+      "fab": 7829142,
+      "reb": 164994,
+      "h_fonct": 1885.43,
+      "ordres": 249,
+      "atteinte_pct": 97.4,
+      "rebut_pct": 2.11,
+      "productivite_pcs_h": 4152.4
+    }
+  },
+  "production_par_produit": {
+    "P04": {
+      "plan": 5374200,
+      "fab": 5247867,
+      "reb": 112481,
+      "h_fonct": 1829.95,
+      "ordres": 242,
+      "atteinte_pct": 97.65,
+      "rebut_pct": 2.14,
+      "productivite_pcs_h": 2867.8
+    },
+    "P05": {
+      "plan": 6289500,
+      "fab": 6129351,
+      "reb": 126636,
+      "h_fonct": 1883.57,
+      "ordres": 249,
+      "atteinte_pct": 97.45,
+      "rebut_pct": 2.07,
+      "productivite_pcs_h": 3254.1
+    },
+    "P01": {
+      "plan": 4746300,
+      "fab": 4402263,
+      "reb": 167267,
+      "h_fonct": 1767.26,
+      "ordres": 249,
+      "atteinte_pct": 92.75,
+      "rebut_pct": 3.8,
+      "productivite_pcs_h": 2491.0
+    },
+    "P03": {
+      "plan": 2216500,
+      "fab": 2056291,
+      "reb": 76855,
+      "h_fonct": 893.64,
+      "ordres": 126,
+      "atteinte_pct": 92.77,
+      "rebut_pct": 3.74,
+      "productivite_pcs_h": 2301.0
+    },
+    "P06": {
+      "plan": 8038000,
+      "fab": 7829142,
+      "reb": 164994,
+      "h_fonct": 1885.43,
+      "ordres": 249,
+      "atteinte_pct": 97.4,
+      "rebut_pct": 2.11,
+      "productivite_pcs_h": 4152.4
+    },
+    "P02": {
+      "plan": 2194900,
+      "fab": 2035530,
+      "reb": 77807,
+      "h_fonct": 883.39,
+      "ordres": 124,
+      "atteinte_pct": 92.74,
+      "rebut_pct": 3.82,
+      "productivite_pcs_h": 2304.2
+    }
+  },
+  "qualite_par_cause": {
+    "Étanchéité": 4084,
+    "Défaut teinte": 4053,
+    "Bavure moulage": 14690,
+    "Épaisseur irrégulière": 10464,
+    "Déformation thermique": 5819,
+    "Non renseigné": 139
+  },
+  "qualite_par_produit": {
+    "P04": {
+      "ctrl": 358836,
+      "def": 5940,
+      "lots": 119,
+      "nc_pct": 1.66,
+      "conformite_pct": 98.34
+    },
+    "P01": {
+      "ctrl": 306170,
+      "def": 9346,
+      "lots": 124,
+      "nc_pct": 3.05,
+      "conformite_pct": 96.95
+    },
+    "P06": {
+      "ctrl": 548708,
+      "def": 8955,
+      "lots": 123,
+      "nc_pct": 1.63,
+      "conformite_pct": 98.37
+    },
+    "P05": {
+      "ctrl": 410837,
+      "def": 6639,
+      "lots": 125,
+      "nc_pct": 1.62,
+      "conformite_pct": 98.38
+    },
+    "P02": {
+      "ctrl": 155274,
+      "def": 3954,
+      "lots": 67,
+      "nc_pct": 2.55,
+      "conformite_pct": 97.45
+    },
+    "P03": {
+      "ctrl": 128413,
+      "def": 4415,
+      "lots": 57,
+      "nc_pct": 3.44,
+      "conformite_pct": 96.56
+    }
+  },
+  "qualite_par_ligne": {
+    "L1": {
+      "ctrl": 769673,
+      "def": 12579,
+      "lots": 244,
+      "nc_pct": 1.63,
+      "conformite_pct": 98.37
+    },
+    "L2": {
+      "ctrl": 589857,
+      "def": 17715,
+      "lots": 248,
+      "nc_pct": 3.0,
+      "conformite_pct": 97.0
+    },
+    "L3": {
+      "ctrl": 548708,
+      "def": 8955,
+      "lots": 123,
+      "nc_pct": 1.63,
+      "conformite_pct": 98.37
+    }
+  },
+  "qualite_par_mois": {
+    "2025-01": {
+      "ctrl": 164214,
+      "def": 3170,
+      "lots": 52,
+      "nc_pct": 1.93,
+      "conformite_pct": 98.07
+    },
+    "2025-02": {
+      "ctrl": 152271,
+      "def": 2917,
+      "lots": 48,
+      "nc_pct": 1.92,
+      "conformite_pct": 98.08
+    },
+    "2025-03": {
+      "ctrl": 155164,
+      "def": 2912,
+      "lots": 48,
+      "nc_pct": 1.88,
+      "conformite_pct": 98.12
+    },
+    "2025-04": {
+      "ctrl": 151790,
+      "def": 2907,
+      "lots": 48,
+      "nc_pct": 1.92,
+      "conformite_pct": 98.08
+    },
+    "2025-05": {
+      "ctrl": 155405,
+      "def": 2974,
+      "lots": 52,
+      "nc_pct": 1.91,
+      "conformite_pct": 98.09
+    },
+    "2025-06": {
+      "ctrl": 147176,
+      "def": 3604,
+      "lots": 49,
+      "nc_pct": 2.45,
+      "conformite_pct": 97.55
+    },
+    "2025-07": {
+      "ctrl": 157859,
+      "def": 3676,
+      "lots": 54,
+      "nc_pct": 2.33,
+      "conformite_pct": 97.67
+    },
+    "2025-08": {
+      "ctrl": 157596,
+      "def": 3464,
+      "lots": 50,
+      "nc_pct": 2.2,
+      "conformite_pct": 97.8
+    },
+    "2025-09": {
+      "ctrl": 157451,
+      "def": 3545,
+      "lots": 52,
+      "nc_pct": 2.25,
+      "conformite_pct": 97.75
+    },
+    "2025-10": {
+      "ctrl": 164517,
+      "def": 3188,
+      "lots": 55,
+      "nc_pct": 1.94,
+      "conformite_pct": 98.06
+    },
+    "2025-11": {
+      "ctrl": 168806,
+      "def": 3443,
+      "lots": 50,
+      "nc_pct": 2.04,
+      "conformite_pct": 97.96
+    },
+    "2025-12": {
+      "ctrl": 175989,
+      "def": 3449,
+      "lots": 57,
+      "nc_pct": 1.96,
+      "conformite_pct": 98.04
+    }
+  },
+  "maintenance_totaux": {
+    "nb_total_nettoye": 227,
+    "nb_correctives": 196,
+    "nb_preventives": 31,
+    "nb_en_cours": 2,
+    "cout_total_tnd": 216785.24
+  },
+  "maintenance_par_cause": {
+    "Surchauffe moteur": {
+      "nb": 49,
+      "heures_arret": 302.28,
+      "cout": 57076.72
+    },
+    "Fuite hydraulique": {
+      "nb": 38,
+      "heures_arret": 192.41,
+      "cout": 37658.5
+    },
+    "Bourrage": {
+      "nb": 26,
+      "heures_arret": 91.77,
+      "cout": 17777.04
+    },
+    "Usure moule": {
+      "nb": 37,
+      "heures_arret": 200.55,
+      "cout": 38346.9
+    },
+    "Capteur défaillant": {
+      "nb": 45,
+      "heures_arret": 252.65,
+      "cout": 49845.47
+    },
+    "Non renseigné": {
+      "nb": 1,
+      "heures_arret": 3.23,
+      "cout": 669.29
+    }
+  },
+  "maintenance_par_machine": {
+    "M01": {
+      "LibelléMachine": "Extrudeuse E1",
+      "LigneID": "L1",
+      "HeuresOuverturePlan": 3968.0,
+      "NbIncidentsCorrectifs": 16,
+      "HeuresArretNonPlan": 51.83,
+      "DisponibilitePct": 98.69,
+      "MTTRCorrectifHeures": 2.51,
+      "CoutTotalTND": 11224.0
+    },
+    "M02": {
+      "LibelléMachine": "Thermoformeuse T1",
+      "LigneID": "L1",
+      "HeuresOuverturePlan": 3968.0,
+      "NbIncidentsCorrectifs": 17,
+      "HeuresArretNonPlan": 52.63,
+      "DisponibilitePct": 98.67,
+      "MTTRCorrectifHeures": 2.39,
+      "CoutTotalTND": 11982.82
+    },
+    "M03": {
+      "LibelléMachine": "Thermoformeuse T2",
+      "LigneID": "L1",
+      "HeuresOuverturePlan": 3968.0,
+      "NbIncidentsCorrectifs": 15,
+      "HeuresArretNonPlan": 48.6,
+      "DisponibilitePct": 98.78,
+      "MTTRCorrectifHeures": 2.44,
+      "CoutTotalTND": 11122.97
+    },
+    "M04": {
+      "LibelléMachine": "Souffleuse S1 (ancienne)",
+      "LigneID": "L2",
+      "HeuresOuverturePlan": 3968.0,
+      "NbIncidentsCorrectifs": 61,
+      "HeuresArretNonPlan": 523.38,
+      "DisponibilitePct": 86.81,
+      "MTTRCorrectifHeures": 6.21,
+      "CoutTotalTND": 105751.11
+    },
+    "M05": {
+      "LibelléMachine": "Souffleuse S2",
+      "LigneID": "L2",
+      "HeuresOuverturePlan": 3968.0,
+      "NbIncidentsCorrectifs": 24,
+      "HeuresArretNonPlan": 110.92,
+      "DisponibilitePct": 97.2,
+      "MTTRCorrectifHeures": 3.49,
+      "CoutTotalTND": 23354.86
+    },
+    "M06": {
+      "LibelléMachine": "Presse Injection Préformes I1",
+      "LigneID": "L2",
+      "HeuresOuverturePlan": 3968.0,
+      "NbIncidentsCorrectifs": 28,
+      "HeuresArretNonPlan": 138.81,
+      "DisponibilitePct": 96.5,
+      "MTTRCorrectifHeures": 3.77,
+      "CoutTotalTND": 28078.84
+    },
+    "M07": {
+      "LibelléMachine": "Presse Bouchons B1",
+      "LigneID": "L3",
+      "HeuresOuverturePlan": 3968.0,
+      "NbIncidentsCorrectifs": 21,
+      "HeuresArretNonPlan": 71.26,
+      "DisponibilitePct": 98.2,
+      "MTTRCorrectifHeures": 2.64,
+      "CoutTotalTND": 14512.42
+    },
+    "M08": {
+      "LibelléMachine": "Empileuse & Contrôle C1",
+      "LigneID": "L3",
+      "HeuresOuverturePlan": 3968.0,
+      "NbIncidentsCorrectifs": 14,
+      "HeuresArretNonPlan": 45.46,
+      "DisponibilitePct": 98.85,
+      "MTTRCorrectifHeures": 2.48,
+      "CoutTotalTND": 10758.22
+    }
+  },
+  "maintenance_par_mois": {
+    "2025-01": {
+      "HeuresOuverture": 2688.0,
+      "NbIncidentsCorrectifs": 18,
+      "HeuresArret": 69.16,
+      "DisponibilitePct": 97.43,
+      "CoutTND": 14421.66
+    },
+    "2025-02": {
+      "HeuresOuverture": 2560.0,
+      "NbIncidentsCorrectifs": 17,
+      "HeuresArret": 78.09,
+      "DisponibilitePct": 96.95,
+      "CoutTND": 19241.69
+    },
+    "2025-03": {
+      "HeuresOuverture": 2432.0,
+      "NbIncidentsCorrectifs": 17,
+      "HeuresArret": 82.82,
+      "DisponibilitePct": 96.59,
+      "CoutTND": 15695.62
+    },
+    "2025-04": {
+      "HeuresOuverture": 2560.0,
+      "NbIncidentsCorrectifs": 11,
+      "HeuresArret": 48.18,
+      "DisponibilitePct": 98.12,
+      "CoutTND": 8134.32
+    },
+    "2025-05": {
+      "HeuresOuverture": 2688.0,
+      "NbIncidentsCorrectifs": 11,
+      "HeuresArret": 42.5,
+      "DisponibilitePct": 98.42,
+      "CoutTND": 11434.22
+    },
+    "2025-06": {
+      "HeuresOuverture": 2560.0,
+      "NbIncidentsCorrectifs": 20,
+      "HeuresArret": 121.97,
+      "DisponibilitePct": 95.24,
+      "CoutTND": 23565.47
+    },
+    "2025-07": {
+      "HeuresOuverture": 2816.0,
+      "NbIncidentsCorrectifs": 28,
+      "HeuresArret": 176.83,
+      "DisponibilitePct": 93.72,
+      "CoutTND": 33947.41
+    },
+    "2025-08": {
+      "HeuresOuverture": 2432.0,
+      "NbIncidentsCorrectifs": 25,
+      "HeuresArret": 162.69,
+      "DisponibilitePct": 93.31,
+      "CoutTND": 34570.78
+    },
+    "2025-09": {
+      "HeuresOuverture": 2688.0,
+      "NbIncidentsCorrectifs": 15,
+      "HeuresArret": 86.48,
+      "DisponibilitePct": 96.78,
+      "CoutTND": 16683.14
+    },
+    "2025-10": {
+      "HeuresOuverture": 2816.0,
+      "NbIncidentsCorrectifs": 15,
+      "HeuresArret": 85.52,
+      "DisponibilitePct": 96.96,
+      "CoutTND": 18409.83
+    },
+    "2025-11": {
+      "HeuresOuverture": 2560.0,
+      "NbIncidentsCorrectifs": 9,
+      "HeuresArret": 50.18,
+      "DisponibilitePct": 98.04,
+      "CoutTND": 14019.42
+    },
+    "2025-12": {
+      "HeuresOuverture": 2944.0,
+      "NbIncidentsCorrectifs": 10,
+      "HeuresArret": 38.47,
+      "DisponibilitePct": 98.69,
+      "CoutTND": 6661.68
+    }
+  },
+  "stock_par_article": {
+    "A01": {
+      "RéférenceArticle": "MP-PET-01",
+      "LibelléArticle": "Résine PET vierge alimentaire",
+      "Famille": "Résines",
+      "UnitéStock": "kg",
+      "StockInitial": 4800.0,
+      "SeuilRéappro": 2500.0,
+      "StockCible": 6000.0,
+      "StockCloture": 22480.0,
+      "StockMoyenMensuel": 12693.0,
+      "ConsoAnnuelle": 61270.0,
+      "RotationAnnuelle": 4.83,
+      "SousSeuil": false,
+      "EnRupture": false,
+      "Surstock": true,
+      "ValeurStockClotureTND": 94416.0
+    },
+    "A02": {
+      "RéférenceArticle": "MP-HDPE-02",
+      "LibelléArticle": "Résine HDPE soufflage lait",
+      "Famille": "Résines",
+      "UnitéStock": "kg",
+      "StockInitial": 2600.0,
+      "SeuilRéappro": 2200.0,
+      "StockCible": 5200.0,
+      "StockCloture": 0.0,
+      "StockMoyenMensuel": 11559.2,
+      "ConsoAnnuelle": 77729.0,
+      "RotationAnnuelle": 6.72,
+      "SousSeuil": true,
+      "EnRupture": true,
+      "Surstock": false,
+      "ValeurStockClotureTND": 0.0
+    },
+    "A03": {
+      "RéférenceArticle": "MP-PP-03",
+      "LibelléArticle": "Granulés PP thermoformage",
+      "Famille": "Résines",
+      "UnitéStock": "kg",
+      "StockInitial": 4200.0,
+      "SeuilRéappro": 2000.0,
+      "StockCible": 5000.0,
+      "StockCloture": 28815.0,
+      "StockMoyenMensuel": 17016.2,
+      "ConsoAnnuelle": 50119.0,
+      "RotationAnnuelle": 2.95,
+      "SousSeuil": false,
+      "EnRupture": false,
+      "Surstock": true,
+      "ValeurStockClotureTND": 112378.5
+    },
+    "A04": {
+      "RéférenceArticle": "MP-PS-04",
+      "LibelléArticle": "Polystyrène PS choc",
+      "Famille": "Résines",
+      "UnitéStock": "kg",
+      "StockInitial": 3100.0,
+      "SeuilRéappro": 1500.0,
+      "StockCible": 3800.0,
+      "StockCloture": 48247.0,
+      "StockMoyenMensuel": 27236.4,
+      "ConsoAnnuelle": 37122.0,
+      "RotationAnnuelle": 1.36,
+      "SousSeuil": false,
+      "EnRupture": false,
+      "Surstock": true,
+      "ValeurStockClotureTND": 197812.7
+    },
+    "A05": {
+      "RéférenceArticle": "MP-PEHD-05",
+      "LibelléArticle": "Résine PEHD haute fluidité",
+      "Famille": "Résines",
+      "UnitéStock": "kg",
+      "StockInitial": 3500.0,
+      "SeuilRéappro": 1600.0,
+      "StockCible": 4200.0,
+      "StockCloture": 44223.0,
+      "StockMoyenMensuel": 26179.8,
+      "ConsoAnnuelle": 41906.0,
+      "RotationAnnuelle": 1.6,
+      "SousSeuil": false,
+      "EnRupture": false,
+      "Surstock": true,
+      "ValeurStockClotureTND": 192370.05
+    },
+    "A06": {
+      "RéférenceArticle": "MP-RPET-06",
+      "LibelléArticle": "Granulés rPET recyclés",
+      "Famille": "Résines",
+      "UnitéStock": "kg",
+      "StockInitial": 2200.0,
+      "SeuilRéappro": 1200.0,
+      "StockCible": 3000.0,
+      "StockCloture": 55863.0,
+      "StockMoyenMensuel": 30003.2,
+      "ConsoAnnuelle": 28193.0,
+      "RotationAnnuelle": 0.94,
+      "SousSeuil": false,
+      "EnRupture": false,
+      "Surstock": true,
+      "ValeurStockClotureTND": 195520.5
+    },
+    "A07": {
+      "RéférenceArticle": "ADD-COL-BL",
+      "LibelléArticle": "Colorant Blanc Titane",
+      "Famille": "Additifs & Colorants",
+      "UnitéStock": "kg",
+      "StockInitial": 420.0,
+      "SeuilRéappro": 300.0,
+      "StockCible": 700.0,
+      "StockCloture": 595.0,
+      "StockMoyenMensuel": 709.0,
+      "ConsoAnnuelle": 4315.0,
+      "RotationAnnuelle": 6.09,
+      "SousSeuil": false,
+      "EnRupture": false,
+      "Surstock": false,
+      "ValeurStockClotureTND": 11007.5
+    },
+    "A08": {
+      "RéférenceArticle": "ADD-COL-BE",
+      "LibelléArticle": "Colorant Bleu Boisson",
+      "Famille": "Additifs & Colorants",
+      "UnitéStock": "kg",
+      "StockInitial": 380.0,
+      "SeuilRéappro": 180.0,
+      "StockCible": 450.0,
+      "StockCloture": 2071.0,
+      "StockMoyenMensuel": 1221.6,
+      "ConsoAnnuelle": 3309.0,
+      "RotationAnnuelle": 2.71,
+      "SousSeuil": false,
+      "EnRupture": false,
+      "Surstock": true,
+      "ValeurStockClotureTND": 33136.0
+    },
+    "A09": {
+      "RéférenceArticle": "ADD-UV-09",
+      "LibelléArticle": "Additif stabilisant Anti-UV",
+      "Famille": "Additifs & Colorants",
+      "UnitéStock": "kg",
+      "StockInitial": 290.0,
+      "SeuilRéappro": 140.0,
+      "StockCible": 350.0,
+      "StockCloture": 2009.0,
+      "StockMoyenMensuel": 1325.8,
+      "ConsoAnnuelle": 2677.0,
+      "RotationAnnuelle": 2.02,
+      "SousSeuil": false,
+      "EnRupture": false,
+      "Surstock": true,
+      "ValeurStockClotureTND": 44198.0
+    },
+    "A10": {
+      "RéférenceArticle": "ADD-LUB-10",
+      "LibelléArticle": "Lubrifiant alimentaire moules",
+      "Famille": "Additifs & Colorants",
+      "UnitéStock": "litre",
+      "StockInitial": 160.0,
+      "SeuilRéappro": 80.0,
+      "StockCible": 200.0,
+      "StockCloture": 235.0,
+      "StockMoyenMensuel": 202.5,
+      "ConsoAnnuelle": 1457.0,
+      "RotationAnnuelle": 7.2,
+      "SousSeuil": false,
+      "EnRupture": false,
+      "Surstock": false,
+      "ValeurStockClotureTND": 6580.0
+    },
+    "A11": {
+      "RéférenceArticle": "CON-FILM-11",
+      "LibelléArticle": "Film étirable palettisation",
+      "Famille": "Consommables & Emballage",
+      "UnitéStock": "rouleau",
+      "StockInitial": 190.0,
+      "SeuilRéappro": 90.0,
+      "StockCible": 220.0,
+      "StockCloture": 311.0,
+      "StockMoyenMensuel": 209.2,
+      "ConsoAnnuelle": 1444.0,
+      "RotationAnnuelle": 6.9,
+      "SousSeuil": false,
+      "EnRupture": false,
+      "Surstock": false,
+      "ValeurStockClotureTND": 7619.5
+    },
+    "A12": {
+      "RéférenceArticle": "CON-CART-12",
+      "LibelléArticle": "Carton intercalaire 120x80",
+      "Famille": "Consommables & Emballage",
+      "UnitéStock": "pièce",
+      "StockInitial": 1800.0,
+      "SeuilRéappro": 800.0,
+      "StockCible": 2200.0,
+      "StockCloture": 7590.0,
+      "StockMoyenMensuel": 4677.8,
+      "ConsoAnnuelle": 13968.0,
+      "RotationAnnuelle": 2.99,
+      "SousSeuil": false,
+      "EnRupture": false,
+      "Surstock": true,
+      "ValeurStockClotureTND": 10246.5
+    },
+    "A13": {
+      "RéférenceArticle": "CON-ETIQ-13",
+      "LibelléArticle": "Étiquette lot traçabilité",
+      "Famille": "Consommables & Emballage",
+      "UnitéStock": "pièce",
+      "StockInitial": 9500.0,
+      "SeuilRéappro": 4000.0,
+      "StockCible": 11000.0,
+      "StockCloture": 48930.0,
+      "StockMoyenMensuel": 27997.3,
+      "ConsoAnnuelle": 76570.0,
+      "RotationAnnuelle": 2.73,
+      "SousSeuil": false,
+      "EnRupture": false,
+      "Surstock": true,
+      "ValeurStockClotureTND": 5871.6
+    },
+    "A14": {
+      "RéférenceArticle": "CON-ENCR-14",
+      "LibelléArticle": "Encre marquage jet industriel",
+      "Famille": "Consommables & Emballage",
+      "UnitéStock": "litre",
+      "StockInitial": 95.0,
+      "SeuilRéappro": 40.0,
+      "StockCible": 110.0,
+      "StockCloture": 1125.0,
+      "StockMoyenMensuel": 627.2,
+      "ConsoAnnuelle": 676.0,
+      "RotationAnnuelle": 1.08,
+      "SousSeuil": false,
+      "EnRupture": false,
+      "Surstock": true,
+      "ValeurStockClotureTND": 73125.0
+    },
+    "A15": {
+      "RéférenceArticle": "CON-JOIN-15",
+      "LibelléArticle": "Joint haute pression buse",
+      "Famille": "Consommables & Emballage",
+      "UnitéStock": "pièce",
+      "StockInitial": 48.0,
+      "SeuilRéappro": 35.0,
+      "StockCible": 80.0,
+      "StockCloture": 0.0,
+      "StockMoyenMensuel": 80.9,
+      "ConsoAnnuelle": 738.0,
+      "RotationAnnuelle": 9.12,
+      "SousSeuil": true,
+      "EnRupture": true,
+      "Surstock": false,
+      "ValeurStockClotureTND": 0.0
+    }
+  },
+  "stock_conso_mensuelle_tnd": {
+    "2025-01": 117640.42,
+    "2025-02": 121294.6,
+    "2025-03": 118459.48,
+    "2025-04": 117212.5,
+    "2025-05": 131963.9,
+    "2025-06": 102848.77,
+    "2025-07": 126603.23,
+    "2025-08": 137305.06,
+    "2025-09": 126908.66,
+    "2025-10": 135062.4,
+    "2025-11": 125664.21,
+    "2025-12": 251358.22
+  },
+  "stock_valeur_mensuelle_tnd": {
+    "2025-01": 157505.08,
+    "2025-02": 242364.48,
+    "2025-03": 349849.35,
+    "2025-04": 423671.25,
+    "2025-05": 512342.85,
+    "2025-06": 616843.13,
+    "2025-07": 702368.6,
+    "2025-08": 769467.74,
+    "2025-09": 863840.13,
+    "2025-10": 916362.93,
+    "2025-11": 1018830.32,
+    "2025-12": 984281.85
+  },
+  "fournisseurs_perf": {
+    "F01": {
+      "NomFournisseurFictif": "PolyMaghreb Distribution (fictif)",
+      "CatégorieAchat": "Résines",
+      "LignesEchues": 71,
+      "LignesOTIF": 63,
+      "LignesPartielles": 4,
+      "LignesEnRetard": 4,
+      "TauxPonctualitePct": 88.73,
+      "TauxOTIFPct": 88.73,
+      "TauxSatisfactionQtePct": 98.32
+    },
+    "F02": {
+      "NomFournisseurFictif": "Carthage Polymères SARL (fictif)",
+      "CatégorieAchat": "Résines",
+      "LignesEchues": 59,
+      "LignesOTIF": 51,
+      "LignesPartielles": 3,
+      "LignesEnRetard": 5,
+      "TauxPonctualitePct": 86.44,
+      "TauxOTIFPct": 86.44,
+      "TauxSatisfactionQtePct": 98.49
+    },
+    "F03": {
+      "NomFournisseurFictif": "Tunisie Plasturgie Négoce (fictif)",
+      "CatégorieAchat": "Résines",
+      "LignesEchues": 33,
+      "LignesOTIF": 30,
+      "LignesPartielles": 1,
+      "LignesEnRetard": 2,
+      "TauxPonctualitePct": 90.91,
+      "TauxOTIFPct": 90.91,
+      "TauxSatisfactionQtePct": 99.35
+    },
+    "F04": {
+      "NomFournisseurFictif": "Sfax Résines & Dérivés (fictif)",
+      "CatégorieAchat": "Résines",
+      "LignesEchues": 47,
+      "LignesOTIF": 21,
+      "LignesPartielles": 7,
+      "LignesEnRetard": 23,
+      "TauxPonctualitePct": 44.68,
+      "TauxOTIFPct": 44.68,
+      "TauxSatisfactionQtePct": 96.5
+    },
+    "F05": {
+      "NomFournisseurFictif": "Bizerte Chimie Industrielle (fictif)",
+      "CatégorieAchat": "Additifs & Colorants",
+      "LignesEchues": 35,
+      "LignesOTIF": 31,
+      "LignesPartielles": 1,
+      "LignesEnRetard": 3,
+      "TauxPonctualitePct": 88.57,
+      "TauxOTIFPct": 88.57,
+      "TauxSatisfactionQtePct": 99.82
+    },
+    "F06": {
+      "NomFournisseurFictif": "Sahel Pigments & Maîtres (fictif)",
+      "CatégorieAchat": "Additifs & Colorants",
+      "LignesEchues": 24,
+      "LignesOTIF": 23,
+      "LignesPartielles": 0,
+      "LignesEnRetard": 1,
+      "TauxPonctualitePct": 95.83,
+      "TauxOTIFPct": 95.83,
+      "TauxSatisfactionQtePct": 100.0
+    },
+    "F07": {
+      "NomFournisseurFictif": "Méditerranée Additifs (fictif)",
+      "CatégorieAchat": "Additifs & Colorants",
+      "LignesEchues": 45,
+      "LignesOTIF": 24,
+      "LignesPartielles": 8,
+      "LignesEnRetard": 15,
+      "TauxPonctualitePct": 54.55,
+      "TauxOTIFPct": 53.33,
+      "TauxSatisfactionQtePct": 91.19
+    },
+    "F08": {
+      "NomFournisseurFictif": "Atlas Conditionnement Pro (fictif)",
+      "CatégorieAchat": "Consommables & Emballage",
+      "LignesEchues": 43,
+      "LignesOTIF": 39,
+      "LignesPartielles": 0,
+      "LignesEnRetard": 4,
+      "TauxPonctualitePct": 90.7,
+      "TauxOTIFPct": 90.7,
+      "TauxSatisfactionQtePct": 100.0
+    },
+    "F09": {
+      "NomFournisseurFictif": "Cap Bon Emballage & Papier (fictif)",
+      "CatégorieAchat": "Consommables & Emballage",
+      "LignesEchues": 35,
+      "LignesOTIF": 32,
+      "LignesPartielles": 2,
+      "LignesEnRetard": 1,
+      "TauxPonctualitePct": 91.43,
+      "TauxOTIFPct": 91.43,
+      "TauxSatisfactionQtePct": 99.65
+    },
+    "F10": {
+      "NomFournisseurFictif": "MecaPlast Pièces Techniques (fictif)",
+      "CatégorieAchat": "Consommables & Emballage",
+      "LignesEchues": 22,
+      "LignesOTIF": 16,
+      "LignesPartielles": 2,
+      "LignesEnRetard": 4,
+      "TauxPonctualitePct": 72.73,
+      "TauxOTIFPct": 72.73,
+      "TauxSatisfactionQtePct": 96.39
+    }
+  },
+  "qualite_donnees_synthese": [
+    {
+      "Table": "Production.csv",
+      "LignesBrutes": 1248,
+      "Doublons": 3,
+      "ValeursManquantes": 2,
+      "ValeursInvalides": 6,
+      "NormalisationsFormat": 4,
+      "LignesBloquantes": 9,
+      "LignesAnomaliesMineures": 6,
+      "LignesNettoyees": 1239,
+      "TauxErreurBloquantePct": 0.72,
+      "TauxQualiteAvantPct": 99.28,
+      "TauxQualiteApresPct": 100.0
+    },
+    {
+      "Table": "Qualite.csv",
+      "LignesBrutes": 621,
+      "Doublons": 2,
+      "ValeursManquantes": 2,
+      "ValeursInvalides": 4,
+      "NormalisationsFormat": 3,
+      "LignesBloquantes": 6,
+      "LignesAnomaliesMineures": 5,
+      "LignesNettoyees": 615,
+      "TauxErreurBloquantePct": 0.97,
+      "TauxQualiteAvantPct": 99.03,
+      "TauxQualiteApresPct": 100.0
+    },
+    {
+      "Table": "Maintenance.csv",
+      "LignesBrutes": 231,
+      "Doublons": 1,
+      "ValeursManquantes": 1,
+      "ValeursInvalides": 3,
+      "NormalisationsFormat": 2,
+      "LignesBloquantes": 4,
+      "LignesAnomaliesMineures": 3,
+      "LignesNettoyees": 227,
+      "TauxErreurBloquantePct": 1.73,
+      "TauxQualiteAvantPct": 98.27,
+      "TauxQualiteApresPct": 100.0
+    },
+    {
+      "Table": "Commandes_Fournisseurs.csv",
+      "LignesBrutes": 433,
+      "Doublons": 1,
+      "ValeursManquantes": 0,
+      "ValeursInvalides": 3,
+      "NormalisationsFormat": 3,
+      "LignesBloquantes": 4,
+      "LignesAnomaliesMineures": 3,
+      "LignesNettoyees": 429,
+      "TauxErreurBloquantePct": 0.92,
+      "TauxQualiteAvantPct": 99.08,
+      "TauxQualiteApresPct": 100.0
+    },
+    {
+      "Table": "Mouvements_Stock.csv",
+      "LignesBrutes": 1662,
+      "Doublons": 2,
+      "ValeursManquantes": 0,
+      "ValeursInvalides": 3,
+      "NormalisationsFormat": 3,
+      "LignesBloquantes": 5,
+      "LignesAnomaliesMineures": 3,
+      "LignesNettoyees": 1657,
+      "TauxErreurBloquantePct": 0.3,
+      "TauxQualiteAvantPct": 99.7,
+      "TauxQualiteApresPct": 100.0
+    }
+  ]
+}

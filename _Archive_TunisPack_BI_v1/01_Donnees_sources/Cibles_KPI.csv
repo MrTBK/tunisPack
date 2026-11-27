@@ -1,0 +1,11 @@
+KPI_ID,NomKPI,Unité,ValeurCible,SeuilAlerte,SensCible,Fréquence,Justification
+KPI01,Taux d'atteinte du plan de production,%,95.0,90.0,Supérieur ou égal,Hebdomadaire / Mensuel,Seuil pédagogique standard de tenue de planning industriel.
+KPI02,Taux de rebut,%,3.0,4.0,Inférieur ou égal,Quotidien / Mensuel,Seuil pédagogique de maîtrise matière en plasturgie.
+KPI03,Taux de non-conformité au contrôle,%,2.5,3.5,Inférieur ou égal,Hebdomadaire / Mensuel,Seuil pédagogique de conformité lots agroalimentaires.
+KPI04,Disponibilité opérationnelle des machines,%,90.0,85.0,Supérieur ou égal,Mensuel,Seuil pédagogique sur heures planifiées d'ouverture.
+KPI05,Durée moyenne de réparation (MTTR),heures,4.0,5.5,Inférieur ou égal,Mensuel,Cible indicative d'efficacité d'intervention maintenance.
+KPI06,Couverture sous seuil de réapprovisionnement,%,10.0,20.0,Inférieur ou égal,Hebdomadaire / Clôture,Limiter les articles en tension et viser 0 % en rupture.
+KPI07,Rotation du stock (en valeur TND),tours/an,6.0,4.0,Zone cible (4 à 10),Mensuel / Annuel,Suivi de fluidité sans exposer aux ruptures.
+KPI08,Taux de lignes de commande reçues à temps,%,95.0,88.0,Supérieur ou égal,Mensuel,Ponctualité des lignes entièrement réceptionnées.
+KPI09,Taux de service fournisseur complet et à temps (OTIF),%,90.0,82.0,Supérieur ou égal,Mensuel,Ponctualité et complétude cumulées sur commandes échues.
+KPI10,Taux d'erreurs de données détectées,%,0.0,2.0,Tendre vers 0 %,À chaque actualisation,Fiabilité des données sources avant et après Power Query.
