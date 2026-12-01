@@ -1,0 +1,167 @@
+\documentclass[12pt,oneside,a4paper]{book} % Format A4 conforme au template Main.tex
+
+\input{./AuxFiles/Packages}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Paramètres du document
+\title{Système d'information pour le pilotage décisionnel d'une entreprise industrielle}
+\subCode{ISDM-BI-2026}
+\Department[SI \& BI]{Systèmes d'Information et Économie Numérique}
+\academicYear{2026--2027}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Type de rapport (branche standard 6 chapitres activée)
+%\EnPlagReport
+%\DTLProject
+%\IDPProject
+%\InternProject
+\MinorProject
+
+%\pgProgram%
+\MastersIn[ESEN]{École Supérieure d'Économie Numérique}
+\pgProgramName{Information and Digital Systems Management}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Détails des étudiants (Groupe TunisPack)
+\stuNameA{Med Aziz Tabakh}
+\stuUSNA{Groupe TunisPack · Membre 1}
+\stuNameB{Wissal Jaafer}
+\stuUSNB{Groupe TunisPack · Membre 2}
+\stuNameC{Ikbel Matmati}
+\stuUSNC{Groupe TunisPack · Membre 3}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Encadrement académique
+\guideNameA{Mme Ibtihel Jlassi}
+\guideDesignationA{Enseignante encadrante}
+\guideDeptA[SI]{Information and Digital Systems Management}
+\guideOrgA{ESEN Manouba}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Membres du jury / Coordination (adapté au contexte ESEN)
+\panelMemberNameA{Jury Académique ESEN}
+\panelMemberDesigA{Évaluation de soutenance}
+\panelMemberDeptA[SI]{École Supérieure d'Économie Numérique}
+
+\projectCoOrdNameA{Direction de l'ESEN Manouba}
+\projectCoOrdDesigA{Université de la Manouba}
+\projectCoOrdDeptA[ESEN]{Manouba, Tunisie}
+
+\internCoOrdNameA{Mme Ibtihel Jlassi}
+\internCoOrdDesigA{Responsable du module}
+\internCoOrdDeptA[SI]{ESEN Manouba}
+
+\HOD{Département SI --- ESEN}
+\Principal{Direction --- ESEN Manouba}
+\DeanAcademics{Université de la Manouba}
+\VicePrincipal{ESEN Manouba}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% QR URL (optionnel)
+\QRurl{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Glossaires & Acronymes
+\newglossary[sym]{symbolList}{sym1}{sym2}{Liste des Symboles}
+\makeglossaries
+\loadglsentries{./AuxFiles/Glossaries}
+\renewcommand{\glspostdescription}{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Bibliographie (Biblatex style IEEE conforme au template)
+\usepackage[backend=bibtex,style=ieee]{biblatex}
+\addbibresource{./AuxFiles/ProjectBib.bib}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Filigrane (Watermark après biblatex, conforme au template)
+\usepackage{background}
+\backgroundsetup{scale=1, angle=0, firstpage=false, opacity=0.5, contents={
+\begin{tikzpicture}[remember picture, overlay]
+\node at ([yshift=0pt, xshift=0pt]current page.center){\includegraphics[width=0.55\textwidth]{figures/ESEN_Watermark.png}};
+\end{tikzpicture}
+}}
+
+\begin{document}
+\selectlanguage{french}
+\NoBgThispage
+\maketitle
+
+\newpage
+\ifDrf
+% Mode vérification plagiat : omet attestation, déclaration, remerciements et sommaire
+\else
+\begin{spacing}{1.5}
+\input{./CoverPages/Certificate}
+\ifINT
+\else
+\newpage
+\input{./CoverPages/Declaration}
+\fi
+\newpage
+\input{./CoverPages/Ack}
+\newpage
+\pagenumbering{roman}
+\chapter*{Résumé et Abstract}
+\addcontentsline{toc}{chapter}{Résumé et Abstract}
+\input{./CoverPages/Abstract}
+\end{spacing}
+
+\newpage
+\pagestyle{fplain}
+\begin{spacing}{1.5}
+  \tableofcontents
+\end{spacing}
+\newpage
+\begin{spacing}{1.5}
+  \cleardoublepage
+  \addcontentsline{toc}{chapter}{\listfigurename}
+  \listoffigures
+\end{spacing}
+\newpage
+\begin{spacing}{1.5}
+  \cleardoublepage
+  \addcontentsline{toc}{chapter}{\listtablename}
+  \listoftables
+\end{spacing}
+\newpage
+\printglossary[type=\acronymtype, title={Liste des Abréviations}, toctitle={Liste des Abréviations}]
+\newpage
+\printglossary[type=symbolList, title={Liste des Symboles}, toctitle={Liste des Symboles}]
+\fi
+
+\mainmatter
+\pagestyle{mplain}
+\glsresetall
+\begin{spacing}{1.5}
+
+% Chapitre 1 : Introduction générale
+\input{./chapters/chapter1_introduction}
+
+% Chapitre 2 : Contexte et analyse des besoins
+\input{./chapters/chapter2_context_requirements}
+
+% Chapitre 3 : Conception et architecture
+\input{./chapters/chapter3_design_architecture}
+
+% Chapitre 4 : Implémentation
+\input{./chapters/chapter4_implementation}
+
+% Chapitre 5 : Résultats, tests et évaluation
+\input{./chapters/chapter5_results_evaluation}
+
+% Chapitre 6 : Conclusion et perspectives
+\input{./chapters/chapter6_conclusion_future}
+
+% Annexes
+\appendix
+\input{./chapters/appendix}
+
+\backmatter
+\ifDrf
+\else
+\clearpage
+\addcontentsline{toc}{chapter}{Bibliographie}
+\printbibliography[title={Bibliographie}]
+\fi
+\end{spacing}
+\end{document}

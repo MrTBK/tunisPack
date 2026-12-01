@@ -1,0 +1,99 @@
+% ==============================================================================
+% Chapitre 2 — Contexte et analyse des besoins
+% ==============================================================================
+\chapter{Contexte et analyse des besoins}
+\label{ch:contexte}
+
+\section{Environnement du projet et profil industriel}
+TunisPack Industries est modélisée comme une \acrshort{pme} tunisienne fictive de plasturgie employant environ $80$ salariés sur un site unique à Ben Arous. Son activité consiste à transformer des résines polymères (\acrshort{pet}, \acrshort{hdpe}, \acrshort{pp}, \acrshort{ps}, \acrshort{rpet}) en emballages rigides pour les secteurs agroalimentaire et des boissons. La Figure~\ref{fig:organigramme} illustre la structuration autour de cinq services opérationnels et d'une cellule transverse de pilotage \acrshort{bi}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig01_organigramme.png}
+  \caption{Organigramme fonctionnel fictif de TunisPack Industries (cinq services et cellule BI).}
+  \label{fig:organigramme}
+\end{figure}
+
+La chaîne de valeur opérationnelle (Figure~\ref{fig:processus}) articule les achats matières auprès de $10$ fournisseurs fictifs (\texttt{F01}--\texttt{F10}), le stockage de $15$ articles (\texttt{A01}--\texttt{A15}), la fabrication sur $3$ lignes et $8$ machines (\texttt{M01}--\texttt{M08}), le contrôle qualité par échantillonnage sur environ $50\,\%$ des ordres de fabrication (\acrshort{of}), et l'expédition, sous l'appui transverse de la maintenance. Le Tableau~\ref{tab:referentiel_parc} synthétise les six produits finis (mesurés de façon homogène en \textit{pièce}) et les huit machines du parc.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig02_processus.png}
+  \caption{Cartographie des processus industriels et flux physiques de TunisPack Industries.}
+  \label{fig:processus}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Référentiel des produits finis (\texttt{DIM\_PRODUIT}) et du parc machines (\texttt{DIM\_MACHINE}).}
+  \label{tab:referentiel_parc}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}llXll@{}}
+    \toprule
+    \textbf{ID} & \textbf{Référence / Ligne} & \textbf{Libellé (Produit ou Machine)} & \textbf{Catégorie / Type} & \textbf{Seuil / Mise en service} \\
+    \midrule
+    \texttt{P01} & \texttt{EMB-PET-150} (L2) & Bouteille PET 1,5 L Eau & Boissons (pièce) & Seuil NC : $2,5\,\%$ \\
+    \texttt{P02} & \texttt{EMB-PET-050} (L2) & Bouteille PET 0,5 L Jus & Boissons (pièce) & Seuil NC : $2,5\,\%$ \\
+    \texttt{P03} & \texttt{EMB-HDPE-100} (L2) & Flacon HDPE 1 L Lait & Produits laitiers (pièce) & Seuil NC : $3,0\,\%$ \\
+    \texttt{P04} & \texttt{EMB-PP-500} (L1) & Barquette PP 500 g & Agroalimentaire (pièce) & Seuil NC : $3,0\,\%$ \\
+    \texttt{P05} & \texttt{EMB-PS-125} (L1) & Pot Yaourt PS 125 g & Produits laitiers (pièce) & Seuil NC : $2,5\,\%$ \\
+    \texttt{P06} & \texttt{EMB-BOU-28} (L3) & Bouchon PEHD 28 mm & Fermetures (pièce) & Seuil NC : $2,0\,\%$ \\
+    \midrule
+    \texttt{M01} & \texttt{L1} (4\,200 pcs/h th.) & Extrudeuse E1 & Extrusion feuille & 15/03/2019 \\
+    \texttt{M02} & \texttt{L1} (4\,200 pcs/h th.) & Thermoformeuse T1 & Thermoformage & 10/06/2020 \\
+    \texttt{M03} & \texttt{L1} (4\,200 pcs/h th.) & Thermoformeuse T2 & Thermoformage & 05/11/2021 \\
+    \texttt{M04} & \texttt{L2} (3\,600 pcs/h th.) & Souffleuse S1 (ancienne) & Soufflage PET/HDPE & 20/02/2016 \\
+    \texttt{M05} & \texttt{L2} (3\,600 pcs/h th.) & Souffleuse S2 & Soufflage PET/HDPE & 12/04/2022 \\
+    \texttt{M06} & \texttt{L2} (3\,600 pcs/h th.) & Presse Injection Préformes I1 & Injection & 01/09/2020 \\
+    \texttt{M07} & \texttt{L3} (5\,500 pcs/h th.) & Presse Bouchons B1 & Injection rapide & 18/01/2021 \\
+    \texttt{M08} & \texttt{L3} (5\,500 pcs/h th.) & Empileuse \& Contrôle C1 & Finition & 22/05/2023 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Analyse du système existant et dysfonctionnements}
+En s'appuyant sur la grille d'audit du cours \cite{jlassi_idsm_2026}, l'examen des pratiques initiales de TunisPack met en évidence quatre familles de dysfonctionnements (Tableau~\ref{tab:audit_dysf}). L'absence de référentiel maître partagé oblige les responsables à réconcilier manuellement cinq classeurs autonomes (\texttt{Production.csv}, \texttt{Qualite.csv}, \texttt{Maintenance.csv}, \texttt{Mouvements\_Stock.csv} et \texttt{Commandes\_Fournisseurs.csv}), ce qui retarde la détection des anomalies et brouille la responsabilité des données.
+
+\begin{table}[H]
+  \centering
+  \caption{Diagnostic des quatre familles de dysfonctionnements du \acrshort{si} initial.}
+  \label{tab:audit_dysf}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}p{2.7cm}XXXX@{}}
+    \toprule
+    \textbf{Famille} & \textbf{Symptôme observé} & \textbf{Cause technique} & \textbf{Cause organisationnelle} & \textbf{Cause humaine} \\
+    \midrule
+    1. SI contournés (\textit{Shadow IT}) & Tableurs locaux parallèles ; écarts sorties stock vs consommation & Aucun formulaire de saisie unifié & Absence de source de vérité unique & Habitudes Excel locales \\
+    2. Mauvaise intégration & Aucun lien Achats--Stocks ; casses mixtes (\texttt{l2}, \texttt{p03}) & Pas d'interface ni de clé maître partagée & Référentiels non partagés entre services & Ressaisies manuelles répétées \\
+    3. Complexité perçue & Clôtures mensuelles lentes ; unités mixtes (kg, l, pcs, roul.) & Formats de dates locaux hétérogènes & Procédure de consolidation imprécise & Surcharge en fin de mois \\
+    4. Défaut d'appropriation & Champs vides (\texttt{Poste}, \texttt{CauseDéfaut}, \texttt{CausePanne}) & Absence de contrôles de saisie bloquants & Aucun \textit{data owner} désigné & Utilité analytique non perçue \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Solutions existantes et positionnement}
+Trois approches de résolution ont été comparées lors du cadrage :
+\begin{enumerate}[leftmargin=1.2cm]
+  \item \textbf{Consolidation manuelle sous Excel :} coût d'entrée nul, mais vulnérable aux erreurs de copier-coller, incapable de gérer six grains distincts sans dupliquer les sommes.
+  \item \textbf{Déploiement d'un ERP/MES complet avec entrepôt SQL :} pertinent à long terme pour une grande usine, mais disproportionné par rapport au périmètre académique et aux moyens d'une \acrshort{pme} de $80$ salariés.
+  \item \textbf{Chaîne décisionnelle légère Power BI (retenue) :} s'appuie sur les fichiers \acrshort{csv}/\acrshort{utf8} existants, automatise la qualité via Power Query M et garantit la cohérence des calculs par un modèle en étoile et des mesures \acrshort{dax} normalisées \cite{microsoft_star_schema}.
+\end{enumerate}
+
+\section{Acteurs, cas d'utilisation et exigences}
+Sept acteurs interagissent avec le système cible (Figure~\ref{fig:use_cases}) : cinq acteurs de saisie terrain (Chef de ligne, Contrôleur qualité, Technicien maintenance, Magasinier, Acheteur), l'Analyste BI garant du pipeline et de la qualité, et le binôme Direction / Chefs de service qui pilote les actions \acrshort{pdca}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig03_use_cases.png}
+  \caption{Diagramme de cas d'utilisation \acrshort{uml} du système décisionnel TunisPack BI.}
+  \label{fig:use_cases}
+\end{figure}
+
+Les exigences retenues se répartissent entre besoins fonctionnels et non fonctionnels :
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Exigences fonctionnelles (EF1--EF5) :} EF1 centraliser les cinq journaux \acrshort{csv} et les six dimensions ; EF2 automatiser la normalisation et la mise en quarantaine des erreurs bloquantes ; EF3 calculer douze \acrshort{kpi} couvrant Production, Qualité, Maintenance, Stocks, Achats et Qualité des données ; EF4 offrir une navigation interactive sur cinq pages filtrables par exercice, ligne, produit, machine et fournisseur ; EF5 tracer les alertes locales par rapport aux cibles pédagogiques.
+  \item \textbf{Exigences non fonctionnelles (ENF1--ENF4) :} ENF1 reproductibilité déterministe des calculs ; ENF2 intégrité des dénominateurs (aucune division par zéro, séparation des grains) ; ENF3 lisibilité en thème clair exécutif ; ENF4 conformité éthique et légale.
+\end{itemize}
+
+\section{Contraintes réglementaires et éthiques}
+Conformément à la loi organique tunisienne n\textsuperscript{o}~2004-63 du 27 juillet 2004 relative à la protection des données à caractère personnel (\acrshort{inpdp}) \cite{tunisie_loi_2004_63}, le système exclut toute donnée nominative d'opérateur, de contrôleur ou de technicien. Les indicateurs restent agrégés exclusivement par ligne (\texttt{L1}--\texttt{L3}), machine (\texttt{M01}--\texttt{M08}) ou poste (\textit{Matin} / \textit{Après-midi}), écartant tout usage de surveillance individuelle. Par ailleurs, la contrainte matérielle du poste de développement sous Linux impose de livrer l'ensemble des scripts M, formules \acrshort{dax}, données et maquette HTML reproductibles, l'assemblage binaire \texttt{.pbix} nécessitant Power BI Desktop sous Windows.

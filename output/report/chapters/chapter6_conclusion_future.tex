@@ -1,0 +1,67 @@
+% ==============================================================================
+% Chapitre 6 — Conclusion et perspectives
+% ==============================================================================
+\chapter{Conclusion et perspectives}
+\label{ch:conclusion}
+
+\section{Synthèse des réalisations et atteinte des objectifs}
+Ce projet a conçu et démontré une démarche complète de pilotage décisionnel industriel pour \textbf{TunisPack Industries} en réponse à la problématique posée au Chapitre~\ref{ch:intro}. Les quatre objectifs spécifiques sont satisfaits :
+\begin{enumerate}[leftmargin=1.2cm]
+  \item \textbf{Audit \acrshort{si} structuré :} formalisation des sept acteurs, des six flux (\texttt{F1}--\texttt{F6}) et des quatre familles de dysfonctionnements, dans le strict respect de l'anonymat agrégé imposé par la loi organique n\textsuperscript{o}~2004-63 \cite{tunisie_loi_2004_63}.
+  \item \textbf{Qualité automatisée par Power Query (M) :} interception de $28$ erreurs bloquantes et normalisation de $20$ anomalies mineures sur $4\,195$ lignes brutes, portant la validité des $4\,167$ faits chargés à $100,00\,\%$.
+  \item \textbf{Modélisation rigoureuse :} séparation des six grains de faits autour de six dimensions partagées, calendrier d'ouverture dédié ($31\,744\text{ h}$) et douze mesures \acrshort{dax} protégées par \texttt{DIVIDE()}.
+  \item \textbf{Restitution claire et actionnable :} tableau de bord à cinq pages en thème clair démontrant comment la désagrégation dépasse le biais des moyennes consolidées pour cibler \texttt{M04}, \texttt{L2}, \texttt{A02}/\texttt{A15} et \texttt{F04}/\texttt{F07}.
+\end{enumerate}
+
+\section{Plan d'action priorisé et conduite du changement PDCA}
+Sur la base d'une analyse des causes racines (diagramme d'Ishikawa 6M et 5 Pourquoi), cinq actions concrètes sont ordonnées selon une matrice Effort/Impact (Figure~\ref{fig:matrice_prio} et Tableau~\ref{tab:plan_actions}). Le déploiement suit le cycle \acrshort{pdca} sur six mois : restitution et verrouillage des gabarits Excel dès le mois 1 (\textit{Quick Wins}), sécurisation immédiate des stocks critiques \texttt{A02}/\texttt{A15} avec réallocation de $40\,\%$ des volumes de \texttt{F04}/\texttt{F07} vers \texttt{F01}/\texttt{F03}/\texttt{F06} (mois 1--2), plan préventif mensuel sur \texttt{M04} et standardisation des moules \texttt{L2} (mois 2--4), puis comité mensuel \acrshort{pdca} piloté par un \textit{data owner} par service (mois 3--6).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig15_matrice_priorisation.png}
+  \caption{Matrice de priorisation Effort / Impact des cinq recommandations TunisPack Industries.}
+  \label{fig:matrice_prio}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Plan d'action priorisé, responsables, délais et \acrshort{kpi} cibles.}
+  \label{tab:plan_actions}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}p{1.6cm}p{2.7cm}Xp{2.0cm}p{2.1cm}@{}}
+    \toprule
+    \textbf{Priorité} & \textbf{Constat mesuré} & \textbf{Action corrective} & \textbf{Resp. / Délai} & \textbf{KPI cible} \\
+    \midrule
+    \textbf{P1 · Quick Win} & Qualité brute $99,33\,\%$ ($28$ bloq., $20$ min.) & Listes contrôlées Excel, dates ISO, champs obligatoires et règles PQ & Analyste BI \& Services (M1) & Qualité $= 100\,\%$ ($0$ bloq.) \\
+    \textbf{P1 · Urgent} & Ruptures \texttt{A02}/\texttt{A15} ; OTIF \texttt{F04}/\texttt{F07} & Rehausser stock sécurité \texttt{A02}/\texttt{A15} ; réallouer $40\,\%$ vers \texttt{F01}/\texttt{F03}/\texttt{F06} & Achats \& Magasin (M1--M2) & $0$ rupture ; OTIF $\ge 90\,\%$ \\
+    \textbf{P2 · Structurant} & \texttt{M04} $= 523,4\text{ h}$ arrêt, Dispo $86,81\,\%$ & Préventif mensuel \texttt{M04} (hydraulique/refroid.) + kit joints \texttt{A15} & Maintenance (M3) & Dispo \texttt{M04} $\ge 92\,\%$, MTTR $\le 4\text{ h}$ \\
+    \textbf{P2 · Qualité} & Rebut \texttt{L2} $3,79\,\%$ ; $78,9\,\%$ sur $3$ causes & Standardiser T\textsuperscript{o}/pression moules \texttt{P01}/\texttt{P03} et contrôle 1\textsuperscript{re} pièce & Qualité \& Chef L2 (M2--M4) & Rebut \texttt{L2} $\le 2,8\,\%$, NC $\le 2,5\,\%$ \\
+    \textbf{P3 · Gouvernance} & Surstocks \texttt{A04}/\texttt{A06} ; moyennes lissées & Réajuster plafonds \texttt{A04}/\texttt{A06} ; nommer 1 \textit{data owner}/service ; comité PDCA & Direction \& Chefs (M3--M6) & Rotation $4$--$6\text{ /an}$, adopt. $\ge 90\,\%$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Estimation financière indicative (hypothèse pédagogique)}
+À titre exclusivement illustratif, le Tableau~\ref{tab:roi_indicatif} chiffre l'ordre de grandeur d'un programme de redressement sur \texttt{M04} et \texttt{L2}. Ces hypothèses budgétaires devront impérativement être confrontées à un devis technique réel lors d'un pilote terrain.
+
+\begin{table}[H]
+  \centering
+  \caption{Chiffrage financier indicatif du plan d'action (hypothèses pédagogiques).}
+  \label{tab:roi_indicatif}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}p{4.4cm}p{2.8cm}X@{}}
+    \toprule
+    \textbf{Poste financier} & \textbf{Montant simulé} & \textbf{Hypothèse retenue} \\
+    \midrule
+    Investissement initial (Année 0) & $38\,500\text{ TND}$ & Gabarits/formation ($3\,500$) + révision \texttt{M04} \& kit \texttt{A15} ($28\,000$) + outillage \texttt{L2} ($7\,000$) \\
+    Coût annuel récurrent & $6\,000\text{ TND/an}$ & Pièces d'usure et main-d'œuvre préventive mensuelle sur \texttt{M04} \\
+    Gains bruts annuels estimés & $65\,500\text{ TND/an}$ & Baisse simulée de $45\,\%$ des arrêts \texttt{M04} ($\approx 47\,500$) + réduction rebuts \texttt{L2} ($\approx 18\,000$) \\
+    \textbf{Gain net / Payback / ROI 3 ans / VAN} & \textbf{59\,500 TND/an · 0,65 an} & \textbf{ROI 3 ans : 363,6\,\% · VAN (10\,\%) : +109\,471 TND} (à valider par pilote réel) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Difficultés rencontrées, leçons apprises et perspectives}
+La principale difficulté technique a résidé dans l'hétérogénéité des granularités entre six journaux métier incompatibles en table plate, ainsi que dans le calcul rigoureux de la disponibilité machine nécessitant un calendrier explicite d'ouverture (\texttt{FAIT\_OUVERTURE\_MACHINE}). La leçon majeure concerne la valeur d'une couche \acrshort{etl} tracée par étapes : sans mise en quarantaine préalable, les $28$ erreurs bloquantes auraient faussé les indicateurs de rebut, de \acrshort{mttr} et d'\acrshort{otif}.
+
+Comme perspectives réalistes, deux prolongements s'ouvrent : (1) assembler le modèle dans Power BI Desktop sous Windows à partir des scripts fournis et déployer un pilote \acrshort{pdca} de trois mois sur la ligne \texttt{L2} et la souffleuse \texttt{M04} avec des relevés réels ; (2) enrichir le modèle d'achats par une table d'événements de livraisons partielles multiples afin de suivre la traçabilité des reliquats commande par commande.

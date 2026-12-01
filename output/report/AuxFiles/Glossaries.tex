@@ -1,0 +1,88 @@
+% ==============================================================================
+% AuxFiles/Glossaries.tex — Acronymes et Liste des Symboles
+% ==============================================================================
+
+\newacronym{bi}{BI}{Business Intelligence (Informatique décisionnelle)}
+\newacronym{bfr}{BFR}{Besoin en Fonds de Roulement}
+\newacronym{csv}{CSV}{Comma-Separated Values (Fichiers texte structurés)}
+\newacronym{dax}{DAX}{Data Analysis Expressions}
+\newacronym{esen}{ESEN}{École Supérieure d'Économie Numérique (Université de la Manouba)}
+\newacronym{etl}{ETL}{Extract, Transform, Load (Extraction, Transformation, Chargement)}
+\newacronym{fk}{FK}{Foreign Key (Clé étrangère)}
+\newacronym{hdpe}{HDPE}{High-Density Polyethylene (Polyéthylène haute densité)}
+\newacronym{inpdp}{INPDP}{Instance Nationale de Protection des Données Personnelles}
+\newacronym{iso}{ISO}{International Organization for Standardization}
+\newacronym{kpi}{KPI}{Key Performance Indicator (Indicateur clé de performance)}
+\newacronym{mp}{MP}{Matières Premières}
+\newacronym{mttr}{MTTR}{Mean Time To Repair (Temps moyen de réparation)}
+\newacronym{nc}{NC}{Non-Conformité}
+\newacronym{of}{OF}{Ordre de Fabrication}
+\newacronym{otif}{OTIF}{On-Time In-Full (Livraison complète et à temps)}
+\newacronym{pbix}{PBIX}{Power BI Desktop Project File}
+\newacronym{pdca}{PDCA}{Plan--Do--Check--Act (Roue de Deming)}
+\newacronym{pet}{PET}{Polyéthylène Téréphtalate}
+\newacronym{pf}{PF}{Produits Finis}
+\newacronym{pk}{PK}{Primary Key (Clé primaire)}
+\newacronym{pme}{PME}{Petite et Moyenne Entreprise}
+\newacronym{pp}{PP}{Polypropylène}
+\newacronym{pq}{PQ}{Power Query (Langage M)}
+\newacronym{ps}{PS}{Polystyrène}
+\newacronym{roi}{ROI}{Return On Investment (Retour sur investissement)}
+\newacronym{rpet}{rPET}{Polyéthylène Téréphtalate Recyclé}
+\newacronym{si}{SI}{Système d'Information}
+\newacronym{tnd}{TND}{Dinar Tunisien}
+\newacronym{uml}{UML}{Unified Modeling Language}
+\newacronym{utf8}{UTF-8}{Unicode Transformation Format 8 bits}
+\newacronym{van}{VAN}{Valeur Actuelle Nette}
+
+% Liste des symboles (type = symbolList)
+\newglossaryentry{sym_qplan}{
+  type=symbolList,
+  name={$Q_{\text{plan}}$},
+  description={Quantité planifiée sur les ordres de fabrication (pièces)}
+}
+\newglossaryentry{sym_qfab}{
+  type=symbolList,
+  name={$Q_{\text{fab}}$},
+  description={Quantité fabriquée déclarée en production (pièces)}
+}
+\newglossaryentry{sym_qreb}{
+  type=symbolList,
+  name={$Q_{\text{reb}}$},
+  description={Quantité rebutée sur ligne de fabrication (pièces)}
+}
+\newglossaryentry{sym_qctrl}{
+  type=symbolList,
+  name={$Q_{\text{ctrl}}$},
+  description={Quantité inspectée au contrôle qualité par échantillonnage (pièces)}
+}
+\newglossaryentry{sym_qdef}{
+  type=symbolList,
+  name={$Q_{\text{déf}}$},
+  description={Quantité défectueuse relevée lors des contrôles qualité (pièces)}
+}
+\newglossaryentry{sym_houv}{
+  type=symbolList,
+  name={$H_{\text{ouv}}$},
+  description={Heures planifiées d'ouverture du parc machines ($31\,744\text{ h}$ usine)}
+}
+\newglossaryentry{sym_harret}{
+  type=symbolList,
+  name={$H_{\text{arrêt}}$},
+  description={Heures d'arrêt non planifié sur interventions correctives ($\text{h}$)}
+}
+\newglossaryentry{sym_mttr}{
+  type=symbolList,
+  name={$\text{MTTR}$},
+  description={Durée moyenne de réparation des pannes correctives clôturées ($\text{h}$)}
+}
+\newglossaryentry{sym_rot}{
+  type=symbolList,
+  name={$R_{\text{val}}$},
+  description={Rotation annuelle des stocks valorisée en TND ($\text{tours/an}$)}
+}
+\newglossaryentry{sym_otif}{
+  type=symbolList,
+  name={$\text{OTIF}$},
+  description={Part des lignes de commande échues livrées complètes et à temps ($\%$)}
+}

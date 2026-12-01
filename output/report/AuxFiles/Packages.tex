@@ -1,0 +1,238 @@
+% ==============================================================================
+% AuxFiles/Packages.tex
+% Reconstructed self-contained package & macro layer compatible with Main.tex
+% Adapted for ESEN Manouba (French academic report, Light Academic Navy/Blue)
+% ==============================================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french,english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% Mise en page A4 (marges académiques équilibrées)
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.2cm,headheight=15pt]{geometry}
+
+% Graphiques, tableaux, couleurs, flottants
+\usepackage{graphicx}
+\graphicspath{{./figures/}{./Figures/}}
+\usepackage{xcolor}
+\definecolor{esenNavy}{HTML}{0F294A}
+\definecolor{esenBlue}{HTML}{2563EB}
+\definecolor{esenLightBlue}{HTML}{EFF6FF}
+\definecolor{esenSlate}{HTML}{475569}
+\definecolor{esenBorder}{HTML}{CBD5E1}
+\definecolor{esenTeal}{HTML}{0D9488}
+\definecolor{esenAmber}{HTML}{D97706}
+\definecolor{esenRed}{HTML}{DC2626}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=esenNavy},textfont=normalfont,margin=8pt}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks,colorlinks=true,linkcolor=esenNavy,citecolor=esenBlue,urlcolor=esenBlue]{hyperref}
+\usepackage[acronym,toc,nopostdot]{glossaries}
+\usepackage{csquotes}
+
+% Style des blocs de code (Power Query M & DAX)
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{esenLightBlue},
+  frame=single,
+  rulecolor=\color{esenBorder},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny\color{esenSlate},
+  captionpos=b
+}
+
+% Boîte académique sobre (thème clair)
+\newtcolorbox{acadbox}[2][esenBlue]{
+  colback=esenLightBlue,
+  colframe=#1,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={#2},
+  arc=3pt,
+  boxrule=0.8pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  breakable
+}
+
+% En-têtes et pieds de page (fplain = frontmatter, mplain = mainmatter)
+\fancypagestyle{fplain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\color{esenSlate}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\fancypagestyle{mplain}{
+  \fancyhf{}
+  \fancyhead[L]{\small\color{esenSlate}\itshape TunisPack Industries --- Pilotage Décisionnel BI (Cas fictif 2025)}
+  \fancyhead[R]{\small\color{esenNavy}\nouppercase{\leftmark}}
+  \fancyfoot[L]{\small\color{esenSlate}ESEN Manouba · 2026--2027}
+  \fancyfoot[R]{\small\color{esenNavy}\bfseries\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{esenBorder}\leaders\hrule height \headrulewidth\hfill}}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% Formatage des chapitres et sections
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{esenNavy}}
+  {\filleft\large\MakeUppercase{\chaptertitlename}\ \Huge\color{esenBlue}\thechapter}
+  {1ex}
+  {\titlerule[1.2pt]\vspace{1.5ex}\Huge\filright}
+  [\vspace{1ex}\titlerule]
+\titlespacing*{\chapter}{0pt}{-10pt}{24pt}
+
+\titleformat{\section}{\Large\bfseries\color{esenNavy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{esenBlue}}{\thesubsection}{0.8em}{}
+
+% ==============================================================================
+% Macros de compatibilité héritées de Main.tex
+% ==============================================================================
+\newif\ifDrf\Drffalse
+\newif\ifINT\INTfalse
+\newif\ifDTL\DTLfalse
+\newif\ifIDP\IDPfalse
+\newif\ifMinor\Minorfalse
+\newif\ifPG\PGfalse
+
+\newcommand{\EnPlagReport}{\Drftrue}
+\newcommand{\DTLProject}{\DTLtrue\INTfalse}
+\newcommand{\IDPProject}{\IDPtrue\INTfalse}
+\newcommand{\InternProject}{\INTtrue}
+\newcommand{\MinorProject}{\Minortrue\INTfalse}
+\newcommand{\pgProgram}{\PGtrue}
+
+\newcommand{\@subCode}{}
+\newcommand{\subCode}[1]{\renewcommand{\@subCode}{#1}}
+\newcommand{\@deptShort}{}
+\newcommand{\@deptLong}{}
+\newcommand{\Department}[2][]{\renewcommand{\@deptShort}{#1}\renewcommand{\@deptLong}{#2}}
+\newcommand{\@acadYear}{}
+\newcommand{\academicYear}[1]{\renewcommand{\@acadYear}{#1}}
+\newcommand{\@mastersShort}{}
+\newcommand{\@mastersLong}{}
+\newcommand{\MastersIn}[2][]{\renewcommand{\@mastersShort}{#1}\renewcommand{\@mastersLong}{#2}}
+\newcommand{\@pgProg}{}
+\newcommand{\pgProgramName}[1]{\renewcommand{\@pgProg}{#1}}
+
+% Étudiants (A..F)
+\newcommand{\@stuNameA}{}\newcommand{\@stuUSNA}{}
+\newcommand{\@stuNameB}{}\newcommand{\@stuUSNB}{}
+\newcommand{\@stuNameC}{}\newcommand{\@stuUSNC}{}
+\newcommand{\@stuNameD}{}\newcommand{\@stuUSND}{}
+\newcommand{\@stuNameE}{}\newcommand{\@stuUSNE}{}
+\newcommand{\@stuNameF}{}\newcommand{\@stuUSNF}{}
+\newcommand{\stuNameA}[1]{\renewcommand{\@stuNameA}{#1}}\newcommand{\stuUSNA}[1]{\renewcommand{\@stuUSNA}{#1}}
+\newcommand{\stuNameB}[1]{\renewcommand{\@stuNameB}{#1}}\newcommand{\stuUSNB}[1]{\renewcommand{\@stuUSNB}{#1}}
+\newcommand{\stuNameC}[1]{\renewcommand{\@stuNameC}{#1}}\newcommand{\stuUSNC}[1]{\renewcommand{\@stuUSNC}{#1}}
+\newcommand{\stuNameD}[1]{\renewcommand{\@stuNameD}{#1}}\newcommand{\stuUSND}[1]{\renewcommand{\@stuUSND}{#1}}
+\newcommand{\stuNameE}[1]{\renewcommand{\@stuNameE}{#1}}\newcommand{\stuUSNE}[1]{\renewcommand{\@stuUSNE}{#1}}
+\newcommand{\stuNameF}[1]{\renewcommand{\@stuNameF}{#1}}\newcommand{\stuUSNF}[1]{\renewcommand{\@stuUSNF}{#1}}
+
+% Encadrants et jury
+\newcommand{\@guideNameA}{}\newcommand{\@guideDesigA}{}\newcommand{\@guideDeptAShort}{}\newcommand{\@guideDeptALong}{}\newcommand{\@guideOrgA}{}
+\newcommand{\guideNameA}[1]{\renewcommand{\@guideNameA}{#1}}
+\newcommand{\guideDesignationA}[1]{\renewcommand{\@guideDesigA}{#1}}
+\newcommand{\guideDeptA}[2][]{\renewcommand{\@guideDeptAShort}{#1}\renewcommand{\@guideDeptALong}{#2}}
+\newcommand{\guideOrgA}[1]{\renewcommand{\@guideOrgA}{#1}}
+
+\newcommand{\@guideNameB}{}\newcommand{\@guideDesigB}{}\newcommand{\@guideDeptB}{}\newcommand{\@guideOrgB}{}
+\newcommand{\guideNameB}[1]{\renewcommand{\@guideNameB}{#1}}
+\newcommand{\guideDesignationB}[1]{\renewcommand{\@guideDesigB}{#1}}
+\newcommand{\guideDeptB}[1]{\renewcommand{\@guideDeptB}{#1}}
+\newcommand{\guideOrgB}[1]{\renewcommand{\@guideOrgB}{#1}}
+
+\newcommand{\@panelA}{}\newcommand{\@panelDesigA}{}\newcommand{\@panelDeptA}{}
+\newcommand{\panelMemberNameA}[1]{\renewcommand{\@panelA}{#1}}
+\newcommand{\panelMemberDesigA}[1]{\renewcommand{\@panelDesigA}{#1}}
+\newcommand{\panelMemberDeptA}[2][]{\renewcommand{\@panelDeptA}{#2}}
+\newcommand{\@panelB}{}\newcommand{\@panelDesigB}{}\newcommand{\@panelDeptB}{}
+\newcommand{\panelMemberNameB}[1]{\renewcommand{\@panelB}{#1}}
+\newcommand{\panelMemberDesigB}[1]{\renewcommand{\@panelDesigB}{#1}}
+\newcommand{\panelMemberDeptB}[2][]{\renewcommand{\@panelDeptB}{#2}}
+
+\newcommand{\@coOrdA}{}\newcommand{\@coOrdDesigA}{}\newcommand{\@coOrdDeptA}{}
+\newcommand{\projectCoOrdNameA}[1]{\renewcommand{\@coOrdA}{#1}}
+\newcommand{\projectCoOrdDesigA}[1]{\renewcommand{\@coOrdDesigA}{#1}}
+\newcommand{\projectCoOrdDeptA}[2][]{\renewcommand{\@coOrdDeptA}{#2}}
+\newcommand{\@coOrdB}{}\newcommand{\@coOrdDesigB}{}\newcommand{\@coOrdDeptB}{}
+\newcommand{\projectCoOrdNameB}[1]{\renewcommand{\@coOrdB}{#1}}
+\newcommand{\projectCoOrdDesigB}[1]{\renewcommand{\@coOrdDesigB}{#1}}
+\newcommand{\projectCoOrdDeptB}[2][]{\renewcommand{\@coOrdDeptB}{#2}}
+
+\newcommand{\@internCoOrdA}{}\newcommand{\@internDesigA}{}\newcommand{\@internDeptA}{}
+\newcommand{\internCoOrdNameA}[1]{\renewcommand{\@internCoOrdA}{#1}}
+\newcommand{\internCoOrdDesigA}[1]{\renewcommand{\@internDesigA}{#1}}
+\newcommand{\internCoOrdDeptA}[2][]{\renewcommand{\@internDeptA}{#2}}
+
+\newcommand{\@hod}{}\newcommand{\@principal}{}\newcommand{\@dean}{}\newcommand{\@vp}{}
+\newcommand{\HOD}[1]{\renewcommand{\@hod}{#1}}
+\newcommand{\Principal}[1]{\renewcommand{\@principal}{#1}}
+\newcommand{\DeanAcademics}[1]{\renewcommand{\@dean}{#1}}
+\newcommand{\VicePrincipal}[1]{\renewcommand{\@vp}{#1}}
+\newcommand{\@qrurl}{}\newcommand{\QRurl}[1]{\renewcommand{\@qrurl}{#1}}
+
+% Page de garde académique ESEN Manouba fidèle à la mise en page du template
+\renewcommand{\maketitle}{
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \begin{center}
+      {\small\bfseries\color{esenSlate} RÉPUBLIQUE TUNISIENNE · UNIVERSITÉ DE LA MANOUBA}\\[0.3cm]
+      {\Large\bfseries\color{esenNavy} ÉCOLE SUPÉRIEURE D'ÉCONOMIE NUMÉRIQUE (ESEN)}\\[0.15cm]
+      {\normalsize\color{esenBlue}\@deptLong\ (\@deptShort)}\\[0.6cm]
+
+      \includegraphics[width=3.2cm]{ESEN_Emblem.png}\\[0.5cm]
+
+      {\small\bfseries\color{esenBlue}\MakeUppercase{Projet Académique --- \@subCode}}\\[0.25cm]
+      \rule{\textwidth}{1.5pt}\\[0.45cm]
+      {\LARGE\bfseries\color{esenNavy}\@title}\\[0.35cm]
+      {\large\color{esenSlate} Cas TunisPack Industries (Données simulées 2025) : Audit SI, Qualité des Données et Pilotage Power BI}\\[0.35cm]
+      \rule{\textwidth}{1.5pt}\\[0.6cm]
+
+      {\normalsize\itshape Rapport présenté en vue de la validation du module}\\[0.1cm]
+      {\normalsize\bfseries\color{esenNavy}\@pgProg}\\[0.6cm]
+
+      \begin{tcolorbox}[colback=esenLightBlue,colframe=esenBlue,width=0.92\textwidth,arc=3pt,boxrule=0.8pt]
+        \centering
+        {\bfseries\color{esenNavy} Équipe de réalisation --- Groupe TunisPack}\\[0.2cm]
+        \begin{tabular}{ll}
+          \bfseries \@stuNameA & (\@stuUSNA) \\
+          \bfseries \@stuNameB & (\@stuUSNB) \\
+          \bfseries \@stuNameC & (\@stuUSNC) \\
+        \end{tabular}
+      \end{tcolorbox}
+      \vspace{0.5cm}
+
+      {\normalsize\bfseries\color{esenNavy} Encadrement académique :}\\[0.15cm]
+      {\normalsize \@guideNameA\ --- \@guideDesigA, \@guideOrgA}\\[0.5cm]
+
+      {\small\color{esenAmber}\bfseries Mention de transparence : Cas fictif --- Données synthétiques déterministes (Exercice 2025, graine 20250101).}\\[0.4cm]
+
+      \vfill
+      {\normalsize\bfseries\color{esenNavy} Année universitaire : \@acadYear}
+    \end{center}
+  \end{titlepage}
+}

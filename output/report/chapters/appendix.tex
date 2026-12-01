@@ -1,0 +1,109 @@
+% ==============================================================================
+% Annexes — Captures complémentaires, Inventaires & Contributions
+% ==============================================================================
+\chapter{Captures complémentaires et référentiels détaillés}
+\label{app:dashboards}
+
+\section{Pages 2 à 5 du tableau de bord Power BI (Thème Clair)}
+Les Figures~\ref{fig:dash_p2} à \ref{fig:dash_p5} présentent les quatre pages opérationnelles complémentaires à la Synthèse Direction (Figure~\ref{fig:dash_p1}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{Dashboard_Page2_Production_Qualite.png}
+  \caption{Page 2 du tableau de bord : Production \& Qualité.}
+  \label{fig:dash_p2}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{Dashboard_Page3_Maintenance_Machines.png}
+  \caption{Page 3 du tableau de bord : Maintenance \& Machines.}
+  \label{fig:dash_p3}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{Dashboard_Page4_Stocks_Approvisionnement.png}
+  \caption{Page 4 du tableau de bord : Stocks \& Approvisionnement.}
+  \label{fig:dash_p4}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{Dashboard_Page5_Qualite_Decisions.png}
+  \caption{Page 5 du tableau de bord : Qualité des Données \& Décisions.}
+  \label{fig:dash_p5}
+\end{figure}
+
+\section{État détaillé des 15 articles en stock au 31/12/2025}
+Le Tableau~\ref{tab:annexe_stocks} restitue la situation individuelle de chacun des quinze articles issus de \texttt{Resume\_metriques\_reconciliees.json}.
+
+\begin{table}[H]
+  \centering
+  \caption{État détaillé des $15$ articles en stock au \texttt{31/12/2025}.}
+  \label{tab:annexe_stocks}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}lXlrrrl@{}}
+    \toprule
+    \textbf{Code} & \textbf{Libellé article} & \textbf{Unité} & \textbf{Clôture} & \textbf{Seuil} & \textbf{Rot./an} & \textbf{Statut} \\
+    \midrule
+    \texttt{A01} & Résine PET vierge alimentaire & kg & 22\,480 & 2\,500 & 4,83 & Surstock \\
+    \texttt{A02} & Résine HDPE soufflage lait & kg & 0 & 2\,200 & 6,72 & \textbf{RUPTURE} \\
+    \texttt{A03} & Granulés PP thermoformage & kg & 28\,815 & 2\,000 & 2,95 & Surstock \\
+    \texttt{A04} & Polystyrène PS choc & kg & 48\,247 & 1\,500 & 1,36 & Surstock \\
+    \texttt{A05} & Résine PEHD haute fluidité & kg & 44\,223 & 1\,600 & 1,60 & Surstock \\
+    \texttt{A06} & Granulés rPET recyclés & kg & 55\,863 & 1\,200 & 0,94 & Surstock \\
+    \texttt{A07} & Colorant Blanc Titane & kg & 595 & 300 & 6,09 & Conforme \\
+    \texttt{A08} & Colorant Bleu Boisson & kg & 2\,071 & 180 & 2,71 & Surstock \\
+    \texttt{A09} & Additif stabilisant Anti-UV & kg & 2\,009 & 140 & 2,02 & Surstock \\
+    \texttt{A10} & Lubrifiant alimentaire moules & litre & 235 & 80 & 7,20 & Conforme \\
+    \texttt{A11} & Film étirable palettisation & rouleau & 311 & 90 & 6,90 & Conforme \\
+    \texttt{A12} & Carton intercalaire 120x80 & pièce & 7\,590 & 800 & 2,99 & Surstock \\
+    \texttt{A13} & Étiquette lot traçabilité & pièce & 48\,930 & 4\,000 & 2,73 & Surstock \\
+    \texttt{A14} & Encre marquage jet industriel & litre & 1\,125 & 40 & 1,08 & Surstock \\
+    \texttt{A15} & Joint haute pression buse & pièce & 0 & 35 & 9,12 & \textbf{RUPTURE} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Performance des 10 fournisseurs et contributions du groupe}
+Le Tableau~\ref{tab:annexe_fournisseurs} présente l'\acrshort{otif} détaillé des dix fournisseurs fictifs, et le Tableau~\ref{tab:annexe_equipe} précise la répartition des tâches au sein du groupe TunisPack.
+
+\begin{table}[H]
+  \centering
+  \caption{Performance des $10$ fournisseurs fictifs sur les $414$ lignes échues (2025).}
+  \label{tab:annexe_fournisseurs}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}lXlrrrrr@{}}
+    \toprule
+    \textbf{ID} & \textbf{Fournisseur fictif} & \textbf{Catégorie} & \textbf{Échues} & \textbf{OTIF} & \textbf{Part.} & \textbf{Retard} & \textbf{OTIF \%} \\
+    \midrule
+    \texttt{F01} & PolyMaghreb Distribution (fictif) & Résines & 71 & 63 & 4 & 4 & $88,73\,\%$ \\
+    \texttt{F02} & Carthage Polymères SARL (fictif) & Résines & 59 & 51 & 3 & 5 & $86,44\,\%$ \\
+    \texttt{F03} & Tunisie Plasturgie Négoce (fictif) & Résines & 33 & 30 & 1 & 2 & $90,91\,\%$ \\
+    \texttt{F04} & \textbf{Sfax Résines \& Dérivés (fictif)} & Résines & 47 & 21 & 7 & 23 & $\mathbf{44,68\,\%}$ \\
+    \texttt{F05} & Bizerte Chimie Industrielle (fictif) & Additifs & 35 & 31 & 1 & 3 & $88,57\,\%$ \\
+    \texttt{F06} & Sahel Pigments \& Maîtres (fictif) & Additifs & 24 & 23 & 0 & 1 & $95,83\,\%$ \\
+    \texttt{F07} & \textbf{Méditerranée Additifs (fictif)} & Additifs & 45 & 24 & 8 & 15 & $\mathbf{53,33\,\%}$ \\
+    \texttt{F08} & Atlas Conditionnement Pro (fictif) & Conso. & 43 & 39 & 0 & 4 & $90,70\,\%$ \\
+    \texttt{F09} & Cap Bon Emballage \& Papier (fictif) & Conso. & 35 & 32 & 2 & 1 & $91,43\,\%$ \\
+    \texttt{F10} & MecaPlast Pièces Techniques (fictif) & Conso. & 22 & 16 & 2 & 4 & $72,73\,\%$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Répartition des contributions et temps de parole du groupe TunisPack.}
+  \label{tab:annexe_equipe}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}Xp{3.2cm}@{}}
+    \toprule
+    \textbf{Membre} & \textbf{Contributions principales} & \textbf{Soutenance (15 min)} \\
+    \midrule
+    Med Aziz Tabakh & Cadrage, audit \acrshort{si}, exigences \acrshort{uml}, scripts Power Query M, architecture \acrshort{bi} et intégration LaTeX. & $\approx 5\text{ min}$ (Diapos 1--6) \\
+    Wissal Jaafer & Dictionnaire, audit qualité (\acrshort{kpi}~10), modèle en étoile, mesures \acrshort{dax} et réconciliation \acrshort{kpi}. & $\approx 5\text{ min}$ (Diapos 7--11) \\
+    Ikbel Matmati & Design thème clair du tableau de bord, analyse résultats, recommandations \acrshort{pdca} et diapositives. & $\approx 5\text{ min}$ (Diapos 12--16) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

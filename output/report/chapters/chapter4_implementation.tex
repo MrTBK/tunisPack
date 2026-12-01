@@ -1,0 +1,114 @@
+% ==============================================================================
+% Chapitre 4 — Implémentation
+% ==============================================================================
+\chapter{Implémentation}
+\label{ch:implementation}
+
+\section{Environnement de développement et reproductibilité}
+L'implémentation repose sur un environnement double :
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Génération, nettoyage et audit sous Linux :} scripts Python 3 déterministes (graine \texttt{20250101}) produisant les $13$ fichiers \acrshort{csv} sources (\texttt{04\_Donnees/CSV\_Sources/}), les $5$ fichiers nettoyés (\texttt{CSV\_Nettoyes/}), les classeurs d'audit (\texttt{Audit\_Qualite\_Donnees.xlsx}, \texttt{Dictionnaire\_Donnees.xlsx}), le fichier de réconciliation \texttt{Resume\_metriques\_reconciliees.json}, la maquette interactive HTML (\texttt{Tableau\_de\_Bord\_TunisPack.html}) et les $5$ captures haute définition.
+  \item \textbf{Cible Power BI Desktop (Windows) :} les requêtes complètes Power Query (\texttt{03\_Dashboard/Power\_Query\_Scripts.txt}) et les mesures \acrshort{dax} (\texttt{03\_Dashboard/DAX\_Measures.txt}) sont paramétrées via \texttt{pDossierSources} et documentées dans \texttt{05\_Documentation/Guide\_Installation.pdf} pour un assemblage sous Windows en moins de $15$ minutes.
+\end{itemize}
+
+\section{Pipeline ETL Power Query (M) et règle 1-10-100}
+En référence à la règle \textit{1-10-100} (corriger une erreur à la saisie coûte $1$, en \acrshort{etl} $10$, et en décision erronée $100$) \cite{redman1996data,jlassi_idsm_2026}, le pipeline Power Query (Figure~\ref{fig:etl_pipeline}) exécute six étapes reproductibles sans jamais altérer silencieusement une valeur métier substantielle.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{fig08_etl_pipeline.png}
+  \caption{Pipeline \acrshort{etl} Power Query (M) : de l'extraction brute au chargement en étoile.}
+  \label{fig:etl_pipeline}
+\end{figure}
+
+Chaque table de faits passe par une requête intermédiaire \texttt{stg\_*} (chargement désactivé) avant d'alimenter la table finale chargée dans le modèle :
+\begin{enumerate}[leftmargin=1.2cm]
+  \item \textbf{Normalisation des textes et dates :} suppression des espaces superflus (\texttt{Text.Trim}), uniformisation en majuscules des identifiants (\texttt{Text.Upper}), conversion des dates locales \texttt{JJ/MM/AAAA} vers le format \acrshort{iso} \texttt{AAAA-MM-JJ}, et uniformisation des libellés (\textit{Matin}/\textit{Après-midi}, \textit{Corrective}/\textit{Préventive}, \textit{Clôturée}/\textit{En cours}).
+  \item \textbf{Traitement des champs vides optionnels :} les $5$ valeurs manquantes sur \texttt{Poste}, \texttt{CauseDéfaut} (lorsque $Q_{\text{déf}} > 0$) et \texttt{CausePanne} reçoivent la mention explicite \texttt{« Non renseigné »}.
+  \item \textbf{Déduplication sur clé primaire :} \texttt{Table.Distinct} écarte $9$ doublons exacts.
+  \item \textbf{Contrôle d'intégrité référentielle et règles métier :} des jointures internes (\texttt{JoinKind.Inner}) suppriment les clés orphelines, puis \texttt{Table.SelectRows} écarte les violations métier ($Q_{\text{reb}} > Q_{\text{fab}}$, $Q_{\text{déf}} > Q_{\text{ctrl}}$, heures ou quantités négatives, dates de clôture ou réception antérieures à l'ouverture/commande). Au total, $19$ lignes invalides bloquantes sont isolées, et la requête \texttt{SYNTHÈSE\_QUALITÉ\_DONNÉES} calcule dynamiquement le bilan à chaque actualisation.
+\end{enumerate}
+
+\begin{lstlisting}[caption={Extrait vérifié de \texttt{FAIT\_PRODUCTION} dans \texttt{03\_Dashboard/Power\_Query\_Scripts.txt}.},label={lst:pq_prod}]
+let
+    Source = stg_Production_Brute,
+    SansDoublons = Table.Distinct(Source, {"ProductionID"}),
+    JointProduit = Table.NestedJoin(SansDoublons, {"ProduitID"}, DIM_PRODUIT, {"ProduitID"}, "P", JoinKind.Inner),
+    JointLigne = Table.NestedJoin(Table.RemoveColumns(JointProduit, {"P"}), {"LigneID"}, DIM_LIGNE, {"LigneID"}, "L", JoinKind.Inner),
+    SansOrphelins = Table.RemoveColumns(JointLigne, {"L"}),
+    ReglesMetier = Table.SelectRows(SansOrphelins, each
+        [DateID] >= "2025-01-01" and [DateID] <= "2025-12-31" and
+        [QuantitéPlanifiée] > 0 and [QuantitéFabriquée] >= 0 and
+        [QuantitéRebut] >= 0 and [QuantitéRebut] <= [QuantitéFabriquée]
+    )
+in
+    ReglesMetier
+\end{lstlisting}
+
+\section{Implémentation des indicateurs DAX et principe d'équilibre}
+Les mesures \acrshort{dax} (\texttt{03\_Dashboard/DAX\_Measures.txt}) encapsulent systématiquement les ratios dans \texttt{DIVIDE(numérateur, dénominateur, BLANK())} afin de renvoyer vide lorsque le dénominateur est nul \cite{microsoft_dax_ref,ferrari2017definitive}. Deux choix techniques structurent la justesse des calculs :
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Séparation stricte des unités :} la production et la qualité utilisent l'unité homogène \textit{pièce}, alors que les $15$ articles en stock combinent \textit{kg}, \textit{litre}, \textit{pièce} et \textit{rouleau}. La rotation des stocks (\texttt{KPI07}) est donc calculée exclusivement en valeur (\acrshort{tnd}) via \texttt{SUMX(DIM\_ARTICLE, ...)} sur le stock cumulé et la consommation annuelle.
+  \item \textbf{Appariement anti-Goodhart :} pour éviter qu'un service n'optimise un volume ou une vitesse au détriment de la qualité \cite{goodhart1984problems}, chaque indicateur de flux est équilibré par un indicateur de maîtrise : Productivité $\leftrightarrow$ Taux de défauts ; \acrshort{mttr} $\leftrightarrow$ Disponibilité ; Rotation stock $\leftrightarrow$ Ruptures.
+\end{itemize}
+
+\begin{lstlisting}[caption={Extrait vérifié des mesures DAX pour le MTTR et le taux OTIF (\texttt{03\_Dashboard/DAX\_Measures.txt}).},label={lst:dax_mttr}]
+MTTR (heures) =
+DIVIDE(
+    CALCULATE(
+        SUM(FAIT_MAINTENANCE[HeuresRéparation]),
+        FAIT_MAINTENANCE[TypeIntervention] = "Corrective",
+        FAIT_MAINTENANCE[Statut] = "Clôturée",
+        FAIT_MAINTENANCE[HeuresRéparation] > 0
+    ),
+    [Nb pannes clôturées],
+    BLANK()
+)
+
+Taux de service fournisseur (OTIF) =
+DIVIDE([Lignes complètes à temps], [Lignes échues non annulées], BLANK())
+\end{lstlisting}
+
+Le Tableau~\ref{tab:catalogue_kpi} récapitule la spécification des douze indicateurs implémentés, leurs cibles pédagogiques issues de \texttt{Cibles\_KPI.csv} et leurs règles d'exclusion.
+
+\begin{table}[H]
+  \centering
+  \caption{Catalogue des \acrshort{kpi} implémentés, formules DAX et règles d'exclusion.}
+  \label{tab:catalogue_kpi}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}llp{3.6cm}lX@{}}
+    \toprule
+    \textbf{Domaine} & \textbf{KPI} & \textbf{Formule DAX} & \textbf{Cible} & \textbf{Règle de dénominateur \& exclusions} \\
+    \midrule
+    Production & \texttt{KPI01} Réalisation & $Q_{\text{fab}} / Q_{\text{plan}}$ & $\ge 95,0\,\%$ & Ordres avec $Q_{\text{plan}} > 0$ ($1\,239$ OF) \\
+    Production & \texttt{KPI01b} Productivité & $Q_{\text{fab}} / H_{\text{fonct}}$ & $3\,500\text{ pcs/h}$ & $H_{\text{fonct}} > 0$ ; comparaison inter-lignes \\
+    Production & \texttt{KPI02} Rebut ligne & $Q_{\text{reb}} / Q_{\text{fab}}$ & $\le 3,0\,\%$ & Rebut atelier distinct du contrôle lot \\
+    Qualité & \texttt{KPI03} Non-conformité & $Q_{\text{déf}} / Q_{\text{ctrl}}$ & $\le 2,5\,\%$ & Échantillon inspecté $> 0$ ($615$ lots) \\
+    Qualité & \texttt{KPI03b} Conformité & $(Q_{\text{ctrl}} - Q_{\text{déf}}) / Q_{\text{ctrl}}$ & $\ge 97,5\,\%$ & Complément exact à $100\,\%$ de \texttt{KPI03} \\
+    Maintenance & \texttt{KPI04} Disponibilité & $(H_{\text{ouv}} - H_{\text{arrêt}}) / H_{\text{ouv}}$ & $\ge 90,0\,\%$ & Base calendrier $31\,744\text{ h}$ ($8 \times 3\,968\text{ h}$) \\
+    Maintenance & \texttt{KPI05} \acrshort{mttr} & $\sum H_{\text{rép}} / N_{\text{clôturées}}$ & $\le 4,0\text{ h}$ & Correctives clôturées ($194$) ; $2$ en cours exclues \\
+    Stocks & \texttt{KPI06} Sous seuil & $N_{\text{sous seuil}} / 15$ & $\le 10,0\,\%$ & Photographie au \texttt{31/12/2025} ($0\,\%$ ruptures visé) \\
+    Stocks & \texttt{KPI07} Rotation & $\text{Conso}_{\text{TND}} / \text{Stock moy}_{\text{TND}}$ & $6,0\text{ /an}$ & Valorisation \acrshort{tnd} (zone cible $4$ à $10$) \\
+    Achats & \texttt{KPI08} Ponctualité & $N_{\text{OTIF}} / N_{\text{réceptionnées}}$ & $\ge 95,0\,\%$ & Lignes échues réceptionnées ($413$) \\
+    Achats & \texttt{KPI09} Service OTIF & $N_{\text{OTIF}} / N_{\text{échues}}$ & $\ge 90,0\,\%$ & Exclut $12$ annulées et $3$ promises janv. 2026 \\
+    Données & \texttt{KPI10} Qualité data & $(N_{\text{brut}} - N_{\text{bloq}}) / N_{\text{brut}}$ & $0,0\,\%$ err. & $28$ bloquantes écartées en Power Query \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Interface utilisateur et tableau de bord en thème clair}
+Le tableau de bord est conçu en thème clair exécutif (fond blanc/glace, texte navy, accents bleu clair et badges sémantiques verts/ambre/rouge) sur cinq pages interconnectées par cinq segments synchronisés (\textit{Exercice}, \textit{Ligne}, \textit{Produit}, \textit{Machine}, \textit{Fournisseur}) :
+\begin{enumerate}[leftmargin=1.2cm]
+  \item \textbf{Page 1 --- Synthèse Direction} (Figure~\ref{fig:dash_p1}) : six cartes \acrshort{kpi}, courbe mensuelle planifié vs réalisé et encart d'alertes locales prioritaires ;
+  \item \textbf{Page 2 --- Production \& Qualité} (Annexe~\ref{app:dashboards}) : comparaison \texttt{L1}/\texttt{L2}/\texttt{L3}, tableau par produit et diagramme de Pareto des causes ;
+  \item \textbf{Page 3 --- Maintenance \& Machines} : criticité par équipement, pic estival et répartition par cause de panne ;
+  \item \textbf{Page 4 --- Stocks \& Approvisionnement} : couverture au \texttt{31/12/2025}, consommation valorisée en \acrshort{tnd} et classement \acrshort{otif} des $10$ fournisseurs ;
+  \item \textbf{Page 5 --- Qualité des Données \& Décisions} : bilan avant/après Power Query et matrice d'actions priorisée.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{Dashboard_Page1_Synthese_Direction.png}
+  \caption{Page 1 du tableau de bord Power BI (Thème Clair) : Synthèse Direction.}
+  \label{fig:dash_p1}
+\end{figure}
