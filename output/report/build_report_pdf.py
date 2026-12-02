@@ -168,9 +168,6 @@ def draw_cover_bg(canvas, doc):
 
 def draw_front_bg(canvas, doc):
     canvas.saveState()
-    wm = os.path.join(FIG_DIR, "ESEN_Watermark.png")
-    if os.path.exists(wm):
-        canvas.drawImage(wm, (W - 9 * cm) / 2, (H - 9 * cm) / 2, width=9 * cm, height=9 * cm, mask="auto")
     if doc.front_start_page is None:
         doc.front_start_page = doc.page
     pnum = roman(doc.page - doc.front_start_page + 1)
@@ -182,9 +179,6 @@ def draw_front_bg(canvas, doc):
 
 def draw_main_bg(canvas, doc):
     canvas.saveState()
-    wm = os.path.join(FIG_DIR, "ESEN_Watermark.png")
-    if os.path.exists(wm):
-        canvas.drawImage(wm, (W - 9 * cm) / 2, (H - 9 * cm) / 2, width=9 * cm, height=9 * cm, mask="auto")
     if doc.main_start_page is None:
         doc.main_start_page = doc.page
     pnum = str(doc.page - doc.main_start_page + 1)
@@ -194,7 +188,7 @@ def draw_main_bg(canvas, doc):
     canvas.line(2.5 * cm, H - 1.85 * cm, W - 2.2 * cm, H - 1.85 * cm)
     canvas.setFont("DVSans-I", 7.8)
     canvas.setFillColor(SLATE)
-    canvas.drawString(2.5 * cm, H - 1.68 * cm, "TunisPack Industries — Pilotage BI (Cas fictif 2025)")
+    canvas.drawString(2.5 * cm, H - 1.68 * cm, "TunisPack Industries : Pilotage BI (Cas fictif 2025)")
     canvas.setFont("DVSans-B", 7.8)
     canvas.setFillColor(NAVY)
     hdr_chap = doc.current_chapter if len(doc.current_chapter) <= 44 else doc.current_chapter[:41] + "..."
@@ -213,7 +207,7 @@ def add_chapter(story, kicker, title, is_appendix=False):
     story.append(PageBreak())
     p_k = Paragraph(kicker.upper(), ST["chap_kicker"])
     p_t = Paragraph(title, ST["chap_title"])
-    p_t._meta_tag = ("chap", kicker, f"{kicker} — {title}" if not is_appendix else f"Annexe — {title}")
+    p_t._meta_tag = ("chap", kicker, f"{kicker} : {title}" if not is_appendix else f"Annexe : {title}")
     rule = Table([[""]], colWidths=[CONTENT_W], rowHeights=[2])
     rule.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), BLUE), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
     story.extend([p_k, p_t, rule, Spacer(1, 0.35 * cm)])
@@ -343,7 +337,7 @@ def build_story(prev_meta):
     emblem.hAlign = "CENTER"
     story.append(emblem)
     story.append(Spacer(1, 0.45 * cm))
-    story.append(Paragraph("PROJET ACADÉMIQUE — ISDM-BI-2026", ParagraphStyle("tag", fontName="DVSans-B", fontSize=9.5, textColor=BLUE, alignment=TA_CENTER)))
+    story.append(Paragraph("PROJET ACADÉMIQUE : ISDM-BI-2026", ParagraphStyle("tag", fontName="DVSans-B", fontSize=9.5, textColor=BLUE, alignment=TA_CENTER)))
     story.append(Spacer(1, 0.25 * cm))
     rule_c = Table([[""]], colWidths=[CONTENT_W], rowHeights=[1.8])
     rule_c.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), NAVY)]))
@@ -360,7 +354,7 @@ def build_story(prev_meta):
 
     team_tbl = Table(
         [
-            [Paragraph("<b>Équipe de réalisation — Groupe TunisPack</b>", ParagraphStyle("tt", fontName="DVSans-B", fontSize=10, textColor=NAVY, alignment=TA_CENTER)), ""],
+            [Paragraph("<b>Équipe de réalisation : Groupe TunisPack</b>", ParagraphStyle("tt", fontName="DVSans-B", fontSize=10, textColor=NAVY, alignment=TA_CENTER)), ""],
             [Paragraph("<b>Med Aziz Tabakh</b>", ST["td"]), Paragraph("Groupe TunisPack · Membre 1", ST["td"])],
             [Paragraph("<b>Wissal Jaafer</b>", ST["td"]), Paragraph("Groupe TunisPack · Membre 2", ST["td"])],
             [Paragraph("<b>Ikbel Matmati</b>", ST["td"]), Paragraph("Groupe TunisPack · Membre 3", ST["td"])],
@@ -379,9 +373,9 @@ def build_story(prev_meta):
     team_tbl.hAlign = "CENTER"
     story.append(team_tbl)
     story.append(Spacer(1, 0.55 * cm))
-    story.append(Paragraph("<b>Encadrement académique :</b> Mme Ibtihel Jlassi — Enseignante encadrante, ESEN Manouba", ParagraphStyle("enc", fontName="DVSerif", fontSize=10.5, textColor=NAVY, alignment=TA_CENTER)))
+    story.append(Paragraph("<b>Encadrement académique :</b> Mme Ibtihel Jlassi, Enseignante encadrante, ESEN Manouba", ParagraphStyle("enc", fontName="DVSerif", fontSize=10.5, textColor=NAVY, alignment=TA_CENTER)))
     story.append(Spacer(1, 0.45 * cm))
-    story.append(Paragraph("<b>Transparence : Cas fictif — Données synthétiques déterministes (Exercice 2025, graine 20250101).</b>", ParagraphStyle("tr", fontName="DVSans-B", fontSize=8.8, textColor=AMBER, alignment=TA_CENTER)))
+    story.append(Paragraph("<b>Transparence : Cas fictif, données synthétiques déterministes (Exercice 2025, graine 20250101).</b>", ParagraphStyle("tr", fontName="DVSans-B", fontSize=8.8, textColor=AMBER, alignment=TA_CENTER)))
     story.append(Spacer(1, 0.9 * cm))
     story.append(Paragraph("<b>Année universitaire : 2026–2027</b>", ParagraphStyle("yr", fontName="DVSans-B", fontSize=10.5, textColor=NAVY, alignment=TA_CENTER)))
 
@@ -391,17 +385,15 @@ def build_story(prev_meta):
     story.append(NextPageTemplate("cover"))
     story.append(PageBreak())
     story.append(Paragraph("ÉCOLE SUPÉRIEURE D'ÉCONOMIE NUMÉRIQUE (ESEN MANOUBA)", center_uni))
-    story.append(Spacer(1, 0.3 * cm))
-    story.append(emblem)
-    story.append(Spacer(1, 0.4 * cm))
+    story.append(Spacer(1, 0.5 * cm))
     story.append(Paragraph("ATTESTATION D'ENCADREMENT", ParagraphStyle("at", fontName="DVSans-B", fontSize=14, textColor=NAVY, alignment=TA_CENTER)))
     story.append(Spacer(1, 0.6 * cm))
     story.append(Paragraph(
-        "Le présent rapport intitulé <b>« Système d'information pour le pilotage décisionnel d'une entreprise industrielle »</b> (cas fictif <b>TunisPack Industries</b>, exercice simulé 2025) a été préparé et soumis par <b>Med Aziz Tabakh</b>, <b>Wissal Jaafer</b> et <b>Ikbel Matmati</b> dans le cadre du cours <b>Information and Digital Systems Management</b> à l'ESEN Manouba au titre de l'année universitaire 2026–2027.",
+        "Le groupe TunisPack (<b>Med Aziz Tabakh</b>, <b>Wissal Jaafer</b> et <b>Ikbel Matmati</b>) a préparé et soumis le rapport <b>« Système d'information pour le pilotage décisionnel d'une entreprise industrielle »</b> (cas fictif <b>TunisPack Industries</b>, exercice simulé 2025) dans le cadre du cours <b>Information and Digital Systems Management</b> à l'ESEN Manouba (année universitaire 2026–2027).",
         ST["body"]
     ))
     story.append(Paragraph(
-        "Ce travail respecte les exigences académiques et méthodologiques du module, notamment la traçabilité complète des données synthétiques (graine <font name='DVMono'>20250101</font>), l'audit des flux du système d'information et l'architecture décisionnelle Power BI en thème clair.",
+        "Ce travail respecte les exigences du module : traçabilité complète des données synthétiques (graine <font name='DVMono'>20250101</font>), audit des flux du système d'information et tableau de bord Power BI en thème clair.",
         ST["body"]
     ))
     story.append(Spacer(1, 2.0 * cm))
@@ -420,14 +412,14 @@ def build_story(prev_meta):
     story.append(Paragraph("DÉCLARATION D'ORIGINALITÉ ET DE TRANSPARENCE", ParagraphStyle("dc", fontName="DVSans-B", fontSize=14, textColor=NAVY, alignment=TA_CENTER)))
     story.append(Spacer(1, 0.6 * cm))
     story.append(Paragraph(
-        "Nous, membres du <b>Groupe TunisPack</b> (Med Aziz Tabakh, Wissal Jaafer et Ikbel Matmati), étudiants à l'ESEN Manouba, déclarons que ce rapport est le résultat original de nos travaux réalisés sous l'encadrement de Mme Ibtihel Jlassi au cours de l'année universitaire 2026–2027.",
+        "Nous, membres du <b>Groupe TunisPack</b> (Med Aziz Tabakh, Wissal Jaafer et Ikbel Matmati), étudiants à l'ESEN Manouba, déclarons que ce rapport est notre travail original, réalisé sous l'encadrement de Mme Ibtihel Jlassi en 2026–2027.",
         ST["body"]
     ))
     for item in [
-        "1. L'organisation étudiée (TunisPack Industries, Ben Arous) et l'ensemble des données 2025 (4\u00a0195 lignes brutes, 10 fournisseurs, 15 articles, 6 produits, 8 machines) sont entièrement fictifs et générés de manière déterministe (graine 20250101).",
-        "2. Aucune donnée personnelle ni donnée réelle d'entreprise n'a été exploitée, conformément à la loi organique tunisienne n° 2004-63 (INPDP).",
-        "3. Tous les chiffres, taux et graphiques proviennent des scripts sources et du fichier réconcilié 04_Donnees/Resume_metriques_reconciliees.json.",
-        "4. Les sources académiques et documentations techniques utilisées sont citées dans la bibliographie.",
+        "1. Données fictives : TunisPack Industries (site de Ben Arous) et les données 2025 (4\u00a0195 lignes brutes, 10 fournisseurs, 15 articles, 6 produits, 8 machines) sont générés de façon déterministe (graine 20250101) pour un usage pédagogique.",
+        "2. Anonymat : Nous n'avons collecté ni exploité aucune donnée personnelle ou réelle d'entreprise, conformément à la loi organique tunisienne n° 2004-63 (INPDP).",
+        "3. Traçabilité : Chaque chiffre, taux et graphique provient des scripts sources et du fichier vérifié 04_Donnees/Resume_metriques_reconciliees.json.",
+        "4. Sources : La bibliographie cite toutes les références académiques et documentations techniques utilisées.",
     ]:
         story.append(Paragraph(item, ST["bullet"]))
     story.append(Spacer(1, 2.0 * cm))
@@ -445,37 +437,37 @@ def build_story(prev_meta):
     story.append(NextPageTemplate("front"))
     add_unnumbered_chapter(story, "Remerciements")
     story.append(Paragraph(
-        "Nous adressons nos sincères remerciements à Madame <b>Ibtihel Jlassi</b>, enseignante à l'École Supérieure d'Économie Numérique (ESEN Manouba), pour son encadrement rigoureux, ses orientations méthodologiques dans le cadre du cours <i>Information and Digital Systems Management</i> et l'exigence de cohérence qu'elle a insufflée à la démarche d'audit et de pilotage décisionnel.",
+        "Nous remercions Madame <b>Ibtihel Jlassi</b>, enseignante à l'ESEN Manouba, pour son encadrement, ses conseils méthodologiques dans le cours <i>Information and Digital Systems Management</i> et son suivi tout au long du projet.",
         ST["body"]
     ))
     story.append(Paragraph(
-        "Nos remerciements vont également au corps professoral et à l'administration de l'ESEN Manouba pour la qualité de la formation dispensée, ainsi qu'aux membres du jury académique pour le temps consacré à l'évaluation de ce travail.",
+        "Nous remercions le corps professoral et l'administration de l'ESEN Manouba pour la formation en systèmes d'information et en analyse de données, ainsi que les membres du jury pour le temps consacré à l'évaluation.",
         ST["body"]
     ))
 
     add_unnumbered_chapter(story, "Résumé et Abstract")
     add_sec(story, "", "Résumé (Français)")
     story.append(Paragraph(
-        "Dans un environnement manufacturier soumis à de fortes contraintes de coûts et de délais, la fragmentation des systèmes d'information opérationnels compromet la réactivité des décisions. Ce projet académique, réalisé à l'ESEN Manouba (2026–2027), audite le système d'information d'une PME industrielle tunisienne fictive de plasturgie, <b>TunisPack Industries</b> (~80 salariés, 3 lignes, 8 machines, 6 produits finis, 15 articles en stock et 10 fournisseurs sur l'exercice simulé 2025, graine 20250101).",
+        "Ce projet audite le système d'information de <b>TunisPack Industries</b>, une PME tunisienne fictive de plasturgie (~80 salariés, 3 lignes, 8 machines, 6 produits finis, 15 articles en stock et 10 fournisseurs sur l'exercice simulé 2025, graine 20250101). L'audit montre que cinq tableurs isolés créent des ressaisies manuelles, des casses mixtes et aucun lien analytique entre pannes, rebuts et ruptures de stock.",
         ST["body"]
     ))
     story.append(Paragraph(
-        "L'analyse révèle cinq silos bureautiques générant ressaisies manuelles, casses mixtes et absence de traçabilité transversale. Une chaîne décisionnelle en quatre couches a été conçue et implémentée : extraction CSV UTF-8, préparation et mise en quarantaine sous Power Query (M), modélisation en étoile préservant six grains distincts, et calcul de douze KPI normalisés en DAX via DIVIDE(). Sur 4\u00a0195 lignes brutes, Power Query écarte 28 erreurs bloquantes et normalise 20 anomalies mineures, portant la qualité des données chargées à 100,00\u00a0% (4\u00a0167 lignes).",
+        "Nous avons conçu une chaîne Power BI en quatre couches : extraction CSV UTF-8, nettoyage et quarantaine sous Power Query (M), modèle en étoile à six grains distincts et douze KPI DAX protégés par DIVIDE(). Sur 4\u00a0195 lignes brutes, Power Query écarte 28 erreurs bloquantes (9 doublons et 19 violations métier) et corrige 20 formats, portant la validité des 4\u00a0167 lignes chargées à 100,00\u00a0%.",
         ST["body"]
     ))
     story.append(Paragraph(
-        "La restitution en thème clair sur cinq pages démontre le piège des moyennes globales : alors que la réalisation usine (95,98\u00a0%), la conformité (97,94\u00a0%) et la disponibilité (96,71\u00a0%) respectent les cibles consolidées, la désagrégation isole la souffleuse <b>M04</b> (523,38\u00a0h d'arrêt, 50,2\u00a0% du parc, dispo 86,81\u00a0%), la ligne <b>L2</b> (92,75\u00a0% de réalisation, 3,79\u00a0% de rebut) et les fournisseurs <b>F04</b> (44,68\u00a0% OTIF) et <b>F07</b> (53,33\u00a0% OTIF) responsables des ruptures fin décembre (<b>A02</b> et <b>A15</b>).",
+        "La désagrégation sur cinq pages corrige l'illusion des moyennes d'usine. Alors que la réalisation (95,98\u00a0%), la conformité (97,94\u00a0%) et la disponibilité (96,71\u00a0%) dépassent les cibles, le détail isole la souffleuse <b>M04</b> (523,38\u00a0h d'arrêt, 50,2\u00a0% du parc, disponibilité 86,81\u00a0%), la ligne <b>L2</b> (92,75\u00a0% de réalisation, 3,79\u00a0% de rebut) et les fournisseurs <b>F04</b> (44,68\u00a0% OTIF) et <b>F07</b> (53,33\u00a0% OTIF), causes des ruptures fin décembre sur <b>A02</b> et <b>A15</b>.",
         ST["body"]
     ))
     story.append(Paragraph("<b>Mots-clés :</b> Business Intelligence, Audit SI, Qualité des données, Power Query (M), Modèle en étoile, DAX, Power BI, PDCA.", ST["body"]))
 
     add_sec(story, "", "Abstract (English)")
     story.append(Paragraph(
-        "This academic project, carried out at ESEN Manouba (2026–2027), audits the operational information system of a fictional Tunisian plastics manufacturing SME, <b>TunisPack Industries</b> (~80 employees, 3 production lines, 8 machines, 6 finished products, 15 stock items, and 10 suppliers over the deterministically simulated 2025 fiscal year, seed 20250101). Initial operations rely on five isolated spreadsheets causing shadow IT and blind spots between equipment failures, scrap, and stockouts.",
+        "This project audits the operational information system of <b>TunisPack Industries</b>, a fictional Tunisian plastics SME (~80 staff, 3 lines, 8 machines, 6 finished products, 15 stock items, and 10 suppliers across simulated 2025, seed 20250101). Five isolated spreadsheets cause manual re-entry, mixed letter cases, and blind spots across failures, scrap, and stockouts.",
         ST["body"]
     ))
     story.append(Paragraph(
-        "We designed and implemented a four-layer BI pipeline using UTF-8 CSV sources, Power Query (M) staging with automated quarantine, a multi-fact star/snowflake dimensional model preserving six distinct grains, and twelve normalized DAX indicators using safe DIVIDE() ratios. Power Query intercepts 28 blocking errors and normalizes 20 minor anomalies across 4,195 raw records, achieving 100.00% data validity on 4,167 loaded rows, while the five-page light-theme dashboard exposes local bottlenecks on M04, L2, F04/F07, and stockouts A02/A15.",
+        "We built a four-layer Power BI pipeline: UTF-8 CSV extraction, Power Query (M) cleaning with quarantine, a star schema separating six fact grains, and twelve DAX KPIs using DIVIDE(). Power Query removes 28 blocking errors and standardizes 20 formatting issues across 4,195 raw rows, reaching 100.00% validity on 4,167 loaded rows, while the five-page light-theme dashboard exposes bottlenecks on M04, L2, F04/F07, and stockouts A02/A15.",
         ST["body"]
     ))
     story.append(Paragraph("<b>Keywords:</b> Business Intelligence, Information Systems Audit, Data Quality, Power Query M, Star Schema, DAX, Power BI, PDCA.", ST["body"]))
@@ -495,13 +487,13 @@ def build_story(prev_meta):
 
     add_unnumbered_chapter(story, "Liste des figures")
     for lbl, txt, pg in prev_meta["lof"]:
-        row = Table([[Paragraph(f"<b>{lbl}</b> — {txt}", ST["toc1"]), Paragraph(pg, ParagraphStyle("tp", parent=ST["toc1"], alignment=TA_RIGHT))]], colWidths=[CONTENT_W - 1.4 * cm, 1.4 * cm])
+        row = Table([[Paragraph(f"<b>{lbl}</b> : {txt}", ST["toc1"]), Paragraph(pg, ParagraphStyle("tp", parent=ST["toc1"], alignment=TA_RIGHT))]], colWidths=[CONTENT_W - 1.4 * cm, 1.4 * cm])
         row.setStyle(TableStyle([("TOPPADDING", (0, 0), (-1, -1), 1.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5)]))
         story.append(row)
 
     add_unnumbered_chapter(story, "Liste des tableaux")
     for lbl, txt, pg in prev_meta["lot"]:
-        row = Table([[Paragraph(f"<b>{lbl}</b> — {txt}", ST["toc1"]), Paragraph(pg, ParagraphStyle("tp", parent=ST["toc1"], alignment=TA_RIGHT))]], colWidths=[CONTENT_W - 1.4 * cm, 1.4 * cm])
+        row = Table([[Paragraph(f"<b>{lbl}</b> : {txt}", ST["toc1"]), Paragraph(pg, ParagraphStyle("tp", parent=ST["toc1"], alignment=TA_RIGHT))]], colWidths=[CONTENT_W - 1.4 * cm, 1.4 * cm])
         row.setStyle(TableStyle([("TOPPADDING", (0, 0), (-1, -1), 1.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5)]))
         story.append(row)
 
@@ -535,47 +527,47 @@ def build_story(prev_meta):
     add_chapter(story, "Chapitre 1", "Introduction générale")
     add_sec(story, "1.1", "Contexte du projet")
     story.append(Paragraph(
-        "La performance opérationnelle d'une PME industrielle repose sur la coordination continue entre la planification de l'atelier, le contrôle qualité, la maintenance du parc machines, la gestion des stocks et les approvisionnements fournisseurs. Lorsque ces cinq fonctions tiennent leurs enregistrements dans des tableurs isolés, la direction ne dispose ni d'une vue consolidée fiable, ni d'un lien analytique entre un incident mécanique, une dérive de rebut et une rupture de matière première.",
+        "TunisPack Industries enregistre sa production, sa qualité, sa maintenance, ses stocks et ses achats dans cinq tableurs isolés. Ce cloisonnement prive la direction d'une vue consolidée et cache le lien entre une panne machine, une hausse des rebuts et une rupture de matière première.",
         ST["body"]
     ))
     story.append(Paragraph(
-        "Réalisé à l'ESEN Manouba durant l'année universitaire 2026–2027 dans le cadre du module <i>Information and Digital Systems Management</i>, ce projet examine le cas pédagogique de <b>TunisPack Industries</b>, une entreprise industrielle tunisienne fictive de plasturgie implantée par hypothèse à Ben Arous (~80 salariés) [7]. L'exercice étudié couvre l'année civile 2025 (<font name='DVMono'>01/01/2025</font> au <font name='DVMono'>31/12/2025</font>), avec une valorisation en dinars tunisiens (TND) et un jeu de données synthétiques généré de manière déterministe sous graine fixe (<font name='DVMono'>20250101</font>).",
+        "Ce projet, mené à l'ESEN Manouba en 2026–2027 pour le module <i>Information and Digital Systems Management</i>, audite ce cas pédagogique implanté par hypothèse à Ben Arous (~80 salariés) [7]. L'analyse couvre l'exercice 2025 (<font name='DVMono'>01/01/2025</font> au <font name='DVMono'>31/12/2025</font>) en dinars tunisiens (TND) à partir de données synthétiques déterministes (graine <font name='DVMono'>20250101</font>).",
         ST["body"]
     ))
 
     add_sec(story, "1.2", "Problématique")
     story.append(Paragraph(
-        "Dans la configuration initiale auditée, les cinq services opérationnels consignent leurs activités quotidiennes dans des fichiers bureautiques distincts, sans identifiant maître unifié ni règle de validation automatisée. Cette fragmentation engendre des fichiers parallèles (<i>shadow IT</i>), des saisies manuelles répétitives, des casses et formats hétérogènes, ainsi qu'une incapacité à diagnostiquer les causes croisées des écarts.",
+        "Les cinq services travaillent sans identifiant maître commun ni contrôle automatique à la saisie. Cette organisation produit des fichiers parallèles (<i>shadow IT</i>), des ressaisies manuelles et des casses ou formats de dates incohérents.",
         ST["body"]
     ))
     add_box(
         story,
-        "Problématique centrale retenue",
+        "Problématique centrale",
         "<i>« Comment un système de pilotage décisionnel fondé sur des données cohérentes peut-il aider TunisPack Industries à suivre sa production, la qualité, la disponibilité des machines, les stocks et la fiabilité des fournisseurs, à repérer les écarts opérationnels et à prioriser des actions d'amélioration ? »</i>",
     )
 
-    add_sec(story, "1.3", "Motivation et six décisions managériales à soutenir")
+    add_sec(story, "1.3", "Six décisions managériales ciblées")
     story.append(Paragraph(
-        "Une lecture limitée aux moyennes globales d'usine masque les dérives locales critiques. Un taux de réalisation consolidé supérieur à 95\u00a0% ou une disponibilité globale supérieure à 96\u00a0% peuvent coexister avec l'effondrement d'une ligne spécifique ou d'un équipement goulot. L'enjeu consiste à éclairer six décisions managériales concrètes :",
+        "Les moyennes d'usine masquent les pannes et les retards locaux : un taux de réalisation global supérieur à 95\u00a0% ou une disponibilité supérieure à 96\u00a0% peuvent cacher la défaillance d'une ligne ou d'une machine critique. Le tableau de bord soutient six décisions concrètes :",
         ST["body"]
     ))
     for d in [
-        "1. Rééquilibrer la charge et la productivité entre les lignes L1, L2 et L3.",
-        "2. Cibler la maintenance préventive sur les équipements concentrant les arrêts et un MTTR élevé.",
-        "3. Standardiser les paramètres de moulage sur les produits dépassant les seuils de rebut ou de non-conformité.",
-        "4. Recalibrer les seuils de réapprovisionnement pour éliminer les ruptures tout en réduisant le BFR immobilisé.",
-        "5. Réallouer les commandes fournisseurs selon le taux de service OTIF mesuré.",
-        "6. Verrouiller les saisies à la source afin d'éviter la propagation d'erreurs décisionnelles [11].",
+        "1. Rééquilibrer la charge entre les lignes L1, L2 et L3.",
+        "2. Cibler la maintenance préventive sur les machines ayant le plus d'arrêts et un MTTR élevé.",
+        "3. Standardiser le moulage sur les produits qui dépassent les seuils de rebut ou de non-conformité.",
+        "4. Ajuster les seuils de réapprovisionnement pour éviter les ruptures et réduire le BFR.",
+        "5. Réallouer les commandes vers les fournisseurs ayant un taux OTIF fiable.",
+        "6. Bloquer les erreurs dès la saisie source [11].",
     ]:
         story.append(Paragraph(d, ST["bullet"]))
 
     add_sec(story, "1.4", "Objectifs du projet et périmètre technique")
     story.append(Paragraph(
-        "L'objectif général est de concevoir, documenter et démontrer une chaîne de BI industrielle complète, conforme au périmètre Power BI du cours, transformant des journaux multi-services bruts en indicateurs normalisés et en un tableau de bord exploitable. Quatre objectifs spécifiques en découlent : (1) auditer le SI existant et les six flux dans le respect de la loi organique 2004-63 [6] ; (2) fiabiliser les données par Power Query M [4] ; (3) modéliser en étoile sur six grains distincts avec douze KPI DAX équilibrés [1, 2, 9] ; (4) restituer en thème clair sur cinq pages et formuler un plan d'action PDCA [8].",
+        "Nous livrons une chaîne BI Power BI qui transforme les journaux bruts des cinq services en douze indicateurs fiables et en cinq pages décisionnelles. Le travail suit quatre objectifs : (1) auditer le SI, ses flux et les dysfonctionnements selon la loi organique 2004-63 [6] ; (2) nettoyer et bloquer 100\u00a0% des anomalies via Power Query M [4] ; (3) construire un modèle en étoile à six grains et douze KPI DAX équilibrés [1, 2, 9] ; (4) publier un tableau de bord en thème clair sur cinq pages avec un plan d'action PDCA [8].",
         ST["body"]
     ))
     story.append(Paragraph(
-        "Par transparence technique, les scripts Power Query M, les formules DAX, le JSON réconcilié, la maquette HTML interactive et les captures HD ont été générés et vérifiés sous Linux, tandis que l'assemblage final en binaire <font name='DVMono'>.pbix</font> s'exécute sous Windows Power BI Desktop via <font name='DVMono'>05_Documentation/Guide_Installation.pdf</font>.",
+        "L'équipe génère et vérifie les scripts M, les formules DAX, le JSON réconcilié, la maquette HTML et les captures sous Linux. L'assemblage du fichier <font name='DVMono'>.pbix</font> s'exécute sous Windows Power BI Desktop (voir <font name='DVMono'>Guide_Installation.pdf</font> dans <font name='DVMono'>05_Documentation/</font>).",
         ST["body"]
     ))
 
@@ -583,7 +575,7 @@ def build_story(prev_meta):
     add_chapter(story, "Chapitre 2", "Contexte et analyse des besoins")
     add_sec(story, "2.1", "Environnement du projet et profil industriel")
     story.append(Paragraph(
-        "TunisPack Industries est modélisée comme une PME tunisienne fictive de plasturgie employant environ 80 salariés sur un site unique à Ben Arous. Elle transforme des résines polymères (PET, HDPE, PP, PS, rPET) en emballages rigides pour les secteurs agroalimentaire et des boissons. La Figure 2.1 présente l'organigramme fonctionnel et la Figure 2.2 la cartographie des processus opérationnels.",
+        "TunisPack Industries emploie environ 80 salariés sur un site unique à Ben Arous. L'usine transforme cinq résines polymères (PET, HDPE, PP, PS, rPET) en emballages rigides pour l'agroalimentaire et les boissons. Cinq services opérationnels et une cellule BI transverse gèrent l'activité (Figure 2.1, Figure 2.2).",
         ST["body"]
     ))
     add_fig(story, "fig01_organigramme.png", "2.1", "Organigramme fonctionnel fictif de TunisPack Industries (cinq services et cellule BI).", width_cm=15.4, max_h_cm=6.8)
@@ -618,7 +610,7 @@ def build_story(prev_meta):
 
     add_sec(story, "2.3", "Acteurs, cas d'utilisation UML, exigences et conformité INPDP")
     story.append(Paragraph(
-        "Sept acteurs interagissent avec le système cible (Figure 2.3) : cinq acteurs de saisie terrain, l'Analyste BI garant du pipeline Power Query / DAX, et le binôme Direction / Chefs de service qui pilote les actions PDCA. Les exigences fonctionnelles couvrent l'ingestion des cinq journaux, le contrôle qualité automatisé, le calcul des douze KPI, la navigation synchronisée sur cinq pages et le suivi des alertes ; les exigences non fonctionnelles garantissent la reproductibilité déterministe, la sûreté des dénominateurs, la lisibilité en thème clair et le respect strict de la loi organique tunisienne n° 2004-63 (aucune donnée nominative individuelle) [6].",
+        "Sept acteurs utilisent le système (Figure 2.3) : cinq acteurs de saisie terrain, l'Analyste BI qui maintient le pipeline, et le binôme Direction / Chefs de service qui pilote les actions PDCA. Les besoins fonctionnels (EF1 à EF5) couvrent les cinq journaux, le nettoyage automatisé, les douze KPI, les cinq pages filtrables et le suivi des alertes ; les besoins non fonctionnels (ENF1 à ENF4) garantissent la reproductibilité, les dénominateurs sûrs, le thème clair et l'anonymat exigé par la loi organique tunisienne n° 2004-63 [6].",
         ST["body"]
     ))
     add_fig(story, "fig03_use_cases.png", "2.3", "Diagramme de cas d'utilisation UML du système décisionnel TunisPack BI.", width_cm=15.8, max_h_cm=7.2)
@@ -627,7 +619,7 @@ def build_story(prev_meta):
     add_chapter(story, "Chapitre 3", "Conception et architecture")
     add_sec(story, "3.1", "Architecture décisionnelle en quatre couches et six flux d'information")
     story.append(Paragraph(
-        "L'architecture cible sépare quatre couches (Figure 3.1) : Sources CSV UTF-8, Préparation ETL Power Query (M) avec requêtes de staging non chargées, Modèle dimensionnel & DAX, et Restitution Power BI en cinq pages. La circulation de l'information suit six flux F1 à F6 (Figure 3.2) incluant la boucle de rétroaction corrective PDCA vers la source.",
+        "L'architecture découpe le traitement en quatre couches (Figure 3.1) : Sources CSV UTF-8, Préparation ETL Power Query (M) avec requêtes intermédiaires non chargées, Modèle dimensionnel & DAX, et Restitution Power BI sur cinq pages. Six flux F1 à F6 (Figure 3.2) relient les saisies terrain hebdomadaires à la boucle corrective PDCA sur les fichiers sources.",
         ST["body"]
     ))
     add_fig(story, "fig05_architecture_bi.png", "3.1", "Architecture décisionnelle en quatre couches retenue pour TunisPack Industries.", width_cm=15.8, max_h_cm=5.2)
@@ -635,7 +627,7 @@ def build_story(prev_meta):
 
     add_sec(story, "3.2", "Conception du modèle dimensionnel et séparation des grains")
     story.append(Paragraph(
-        "Conformément aux principes de modélisation dimensionnelle de Kimball [1] et aux bonnes pratiques Microsoft Power BI [3], les six tables de faits ne sont jamais fusionnées en table plate afin d'éviter tout produit cartésien. Chaque fait conserve son grain atomique : 1\u00a0239 OF journaliers (FAIT_PRODUCTION), 615 contrôles de lots (FAIT_QUALITÉ), 227 interventions (FAIT_MAINTENANCE), 96 capacités mensuelles machine (FAIT_OUVERTURE_MACHINE = 31\u00a0744\u00a0h), 1\u00a0657 mouvements signés (FAIT_STOCK_MOUVEMENT) et 429 lignes de commande (FAIT_COMMANDE). Les Figures 3.3 et 3.4 détaillent les cardinalités 1:* unidirectionnelles et les clés primaires/étrangères.",
+        "Nous gardons les six tables de faits séparées, sans fusion en table plate, pour éviter tout produit cartésien [1, 3]. Chaque table garde son grain : 1\u00a0239 OF journaliers (FAIT_PRODUCTION), 615 contrôles de lots (FAIT_QUALITÉ), 227 interventions (FAIT_MAINTENANCE), 96 capacités mensuelles machine (FAIT_OUVERTURE_MACHINE = 31\u00a0744\u00a0h), 1\u00a0657 mouvements signés (FAIT_STOCK_MOUVEMENT) et 429 lignes de commande (FAIT_COMMANDE). Les Figures 3.3 et 3.4 montrent les relations 1:* unidirectionnelles et les clés.",
         ST["body"]
     ))
     add_fig(story, "fig06_modele_etoile.png", "3.3", "Schéma en étoile/flocon Power BI : six dimensions partagées et six tables de faits.", width_cm=15.8, max_h_cm=7.2)
@@ -655,7 +647,7 @@ def build_story(prev_meta):
     add_chapter(story, "Chapitre 4", "Implémentation")
     add_sec(story, "4.1", "Pipeline ETL Power Query (M) et règle 1-10-100")
     story.append(Paragraph(
-        "En application de la règle 1-10-100 [11], le pipeline Power Query (Figure 4.1) passe chaque source par une requête intermédiaire <font name='DVMono'>stg_*</font> (chargement désactivé) qui normalise textes, casses et dates ISO sans modifier silencieusement aucune valeur métier substantielle. Ensuite, <font name='DVMono'>Table.Distinct</font> élimine 9 doublons exacts, les jointures internes (<font name='DVMono'>JoinKind.Inner</font>) écartent les clés orphelines, et <font name='DVMono'>Table.SelectRows</font> met en quarantaine 19 violations de règles métier.",
+        "Corriger une erreur coûte 1 à la saisie, 10 dans l'ETL et 100 en décision erronée [11]. Le pipeline Power Query (Figure 4.1) passe chaque source par une requête intermédiaire <font name='DVMono'>stg_*</font> (chargement désactivé) qui normalise textes, casses et dates ISO. Ensuite, <font name='DVMono'>Table.Distinct</font> supprime 9 doublons exacts, les jointures <font name='DVMono'>JoinKind.Inner</font> bloquent les clés orphelines et <font name='DVMono'>Table.SelectRows</font> écarte 19 violations métier.",
         ST["body"]
     ))
     add_fig(story, "fig08_etl_pipeline.png", "4.1", "Pipeline ETL Power Query (M) : de l'extraction brute au chargement en étoile.", width_cm=15.8, max_h_cm=4.2)
@@ -673,7 +665,7 @@ def build_story(prev_meta):
 
     add_sec(story, "4.2", "Mesures DAX, principe d'équilibre et catalogue des KPI")
     story.append(Paragraph(
-        "Toutes les mesures DAX (<font name='DVMono'>03_Dashboard/DAX_Measures.txt</font>) protègent leurs ratios via <font name='DVMono'>DIVIDE()</font> [5] et appaient chaque indicateur de vitesse ou de volume à un indicateur de maîtrise pour prévenir l'effet Goodhart [9] : Productivité vs Taux de défauts, MTTR vs Disponibilité, Rotation stock (valorisée en TND pour ne pas additionner kg, litres et pièces) vs Ruptures. Le Tableau 4.1 détaille les douze KPI et leurs exclusions.",
+        "Les mesures DAX (<font name='DVMono'>03_Dashboard/DAX_Measures.txt</font>) protègent chaque ratio avec <font name='DVMono'>DIVIDE()</font> [5] et apparient chaque indicateur de débit à un indicateur de maîtrise pour bloquer l'effet Goodhart [9] : Productivité avec Taux de défauts, MTTR avec Disponibilité, et Rotation stock (calculée en TND pour ne pas additionner kg, litres et pièces) avec Ruptures. Le Tableau 4.1 liste les douze KPI et leurs exclusions.",
         ST["body"]
     ))
     add_code(story, "Extrait vérifié des mesures DAX MTTR et OTIF dans 03_Dashboard/DAX_Measures.txt", [
@@ -702,7 +694,7 @@ def build_story(prev_meta):
 
     add_sec(story, "4.3", "Restitution Power BI en thème clair (Page 1)")
     story.append(Paragraph(
-        "Le tableau de bord articule cinq pages interconnectées par cinq segments synchronisés : Synthèse Direction (Figure 4.2), Production & Qualité, Maintenance & Machines, Stocks & Approvisionnement, et Qualité des Données & Décisions (Pages 2 à 5 en Annexe A).",
+        "Cinq pages en thème clair partagent cinq segments synchronisés : Synthèse Direction (Figure 4.2), Production et Qualité, Maintenance et Machines, Stocks et Approvisionnement, et Qualité des Données et Décisions (Pages 2 à 5 en Annexe A).",
         ST["body"]
     ))
     add_fig(story, "Dashboard_Page1_Synthese_Direction.png", "4.2", "Page 1 du tableau de bord Power BI (Thème Clair) : Synthèse Direction.", width_cm=15.8, max_h_cm=9.2)
@@ -711,7 +703,7 @@ def build_story(prev_meta):
     add_chapter(story, "Chapitre 5", "Résultats, tests et évaluation")
     add_sec(story, "5.1", "Résultats des tests qualité des données (KPI 10)")
     story.append(Paragraph(
-        "L'exécution de <font name='DVMono'>04_Donnees/reconcilier_et_exporter.py</font> vérifie les règles Power Query sur 4\u00a0195 enregistrements bruts : 28 erreurs bloquantes sont écartées (0,67\u00a0% : 9 doublons et 19 violations métier/orphelines) et 20 anomalies mineures sont normalisées, portant la validité à 100,00\u00a0% sur 4\u00a0167 lignes chargées (Figure 5.1 et Tableau 5.1).",
+        "Power Query intercepte 28 erreurs bloquantes (0,67\u00a0% : 9 doublons et 19 violations métier ou orphelines) et corrige 20 anomalies mineures sur 4\u00a0195 lignes brutes, portant la qualité des 4\u00a0167 lignes chargées à 100,00\u00a0% (Figure 5.1, Tableau 5.1). Le script <font name='DVMono'>04_Donnees/reconcilier_et_exporter.py</font> reproduit ces règles et contrôle les totaux DAX.",
         ST["body"]
     ))
     add_fig(story, "fig09_qualite_donnees.png", "5.1", "Résultats de l'audit qualité (KPI 10) et répartition des 48 anomalies.", width_cm=15.8, max_h_cm=6.2)
@@ -724,7 +716,7 @@ def build_story(prev_meta):
 
     add_sec(story, "5.2", "Synthèse consolidée et désagrégation Production / Qualité")
     story.append(Paragraph(
-        "La Figure 5.2 montre que les taux usine (95,98\u00a0% réalisation, 97,94\u00a0% conformité, 96,71\u00a0% disponibilité) atteignent les cibles. Toutefois, la désagrégation Production (Figure 5.3, Tableau 5.2) révèle une fracture nette : L1 (97,54\u00a0%, 3\u00a0063 pcs/h) et L3 (97,40\u00a0%, 4\u00a0152 pcs/h) dépassent 95\u00a0%, tandis que L2 tombe à 92,75\u00a0% (2\u00a0396 pcs/h, 3,79\u00a0% rebut) avec quatre mois sous cible de juin à septembre (94,20\u00a0% en septembre).",
+        "Les moyennes usine atteignent les cibles (95,98\u00a0% réalisation, 97,94\u00a0% conformité, 96,71\u00a0% disponibilité), mais la ligne L2 tombe à 92,75\u00a0% (2\u00a0396 pcs/h, 3,79\u00a0% rebut) et passe sous 95\u00a0% de juin à septembre (94,20\u00a0% en septembre), alors que L1 (97,54\u00a0%, 3\u00a0063 pcs/h) et L3 (97,40\u00a0%, 4\u00a0152 pcs/h) tiennent l'objectif (Figures 5.2 et 5.3, Tableau 5.2).",
         ST["body"]
     ))
     add_fig(story, "fig10_catalogue_kpi.png", "5.2", "Synthèse des KPI en pourcentage : réalisé 2025 vs cibles pédagogiques.", width_cm=15.2, max_h_cm=6.2)
@@ -746,14 +738,14 @@ def build_story(prev_meta):
     add_table(story, "5.2", "Performance Production et Qualité désagrégée par produit fini", ["Produit", "Libellé", "Planifié", "Fabriqué", "Réal.", "Pcs/h", "Rebut", "Inspecté", "Défauts"], prod_tbl, [1.5, 3.6, 1.9, 1.9, 1.4, 1.3, 1.4, 1.8, 1.5], right_cols={2, 3, 4, 5, 6, 7, 8})
 
     story.append(Paragraph(
-        "En Qualité, 1\u00a0908\u00a0238 pièces inspectées sur 615 lots comptent 39\u00a0249 défauts (2,06\u00a0% NC). Les produits L2 dépassent le seuil d'alerte de 2,5\u00a0% : P03 (3,44\u00a0%) et P01 (3,05\u00a0%). Le Pareto (Figure 5.4) isole trois causes cumulant 78,9\u00a0% des défauts : bavure de moulage (37,4\u00a0%), épaisseur irrégulière (26,7\u00a0%) et déformation thermique (14,8\u00a0%).",
+        "En Qualité, 1\u00a0908\u00a0238 pièces inspectées sur 615 lots comptent 39\u00a0249 défauts (2,06\u00a0% NC). Les produits P03 (3,44\u00a0%) et P01 (3,05\u00a0%) sur L2 dépassent le seuil d'alerte de 2,5\u00a0%. Trois causes expliquent 78,9\u00a0% des défauts sur le Pareto (Figure 5.4) : bavure de moulage (37,4\u00a0%), épaisseur irrégulière (26,7\u00a0%) et déformation thermique (14,8\u00a0%).",
         ST["body"]
     ))
     add_fig(story, "fig12_perf_qualite.png", "5.4", "Performance Qualité : comparaison rebut/défauts par produit et Pareto des causes.", width_cm=15.8, max_h_cm=6.2)
 
     add_sec(story, "5.3", "Maintenance, Stocks et Fournisseurs")
     story.append(Paragraph(
-        "Les 227 interventions (196 correctives, 31 préventives) cumulent 1\u00a0042,89\u00a0h d'arrêt sur 31\u00a0744\u00a0h d'ouverture (disponibilité 96,71\u00a0%), un MTTR de 3,96\u00a0h (194 clôturées ; 2 en cours exclues) et 216\u00a0785,24\u00a0TND. La souffleuse M04 (2016) concentre à elle seule 61 pannes, 523,38\u00a0h (50,2\u00a0% des arrêts usine), une disponibilité de 86,81\u00a0%, un MTTR de 6,21\u00a0h et 105\u00a0751,11\u00a0TND, avec un pic en juillet (176,83\u00a0h) et août (162,69\u00a0h) (Figure 5.5, Tableau 5.3).",
+        "La souffleuse M04 (2016) cause à elle seule 50,2\u00a0% des arrêts du parc : 61 pannes, 523,38\u00a0h d'arrêt, une disponibilité de 86,81\u00a0%, un MTTR de 6,21\u00a0h et 105\u00a0751,11\u00a0TND, avec un pic en juillet (176,83\u00a0h) et août (162,69\u00a0h) (Figure 5.5, Tableau 5.3). Sur l'ensemble du parc (31\u00a0744\u00a0h), les 227 interventions (196 correctives, 31 préventives) cumulent 1\u00a0042,89\u00a0h d'arrêt (disponibilité 96,71\u00a0%), un MTTR de 3,96\u00a0h (194 clôturées, 2 en cours) et 216\u00a0785,24\u00a0TND.",
         ST["body"]
     ))
     add_fig(story, "fig13_perf_maintenance.png", "5.5", "Performance Maintenance : concentration des arrêts sur M04 et dégradation estivale.", width_cm=15.8, max_h_cm=6.2)
@@ -767,7 +759,7 @@ def build_story(prev_meta):
     add_table(story, "5.3", "Criticité maintenance par machine classée par heures d'arrêt", ["ID", "Machine (Ligne)", "Pannes", "Arrêts (h)", "Dispo.", "MTTR", "Coût simulé"], mach_tbl, [1.2, 5.2, 1.5, 1.9, 1.8, 1.7, 3.0], right_cols={2, 3, 4, 5, 6})
 
     story.append(Paragraph(
-        "Au 31/12/2025, la valeur de clôture des stocks atteint 984\u00a0281,85\u00a0TND (rotation globale 2,56\u00a0tours/an pour une cible de 6,0). Deux références critiques sont en rupture totale (stock = 0) : A02 Résine HDPE et A15 Joint haute pression buse (13,33\u00a0% sous seuil), pendant que A06 rPET (0,94/an) et A04 PS choc (1,36/an) immobilisent le BFR. Côté achats, sur 414 lignes échues (12 annulées et 3 promises en janv. 2026 exclues), la ponctualité atteint 79,90\u00a0% (330/413) et l'OTIF 79,71\u00a0% (330/414), pénalisés par F04 (44,68\u00a0%) et F07 (53,33\u00a0%) (Figure 5.6).",
+        "Deux références critiques tombent en rupture totale (stock = 0) au 31/12/2025 : A02 Résine HDPE et A15 Joint haute pression buse (13,33\u00a0% sous seuil), alors que A06 rPET (0,94/an) et A04 PS choc (1,36/an) immobilisent le BFR et tirent la rotation globale à 2,56\u00a0tours/an (clôture 984\u00a0281,85\u00a0TND, cible 6,0). Côté achats, sur 414 lignes échues (12 annulées et 3 promises en janv. 2026 exclues), F04 (44,68\u00a0%) et F07 (53,33\u00a0%) abaissent la ponctualité à 79,90\u00a0% (330/413) et l'OTIF à 79,71\u00a0% (330/414) (Figure 5.6).",
         ST["body"]
     ))
     add_fig(story, "fig14_perf_stocks_otif.png", "5.6", "Couverture des articles critiques au 31/12/2025 et taux OTIF des 10 fournisseurs.", width_cm=15.8, max_h_cm=6.2)
@@ -775,8 +767,8 @@ def build_story(prev_meta):
     add_sec(story, "5.4", "Discussion transversale et limites")
     add_box(
         story,
-        "Prudence analytique : corrélation vs causalité et limites assumées",
-        "La concomitance estivale entre la chaleur ambiante, les pannes de M04 (2016) et les défauts thermiques de L2 constitue une corrélation forte, non une preuve causale définitive. Limites assumées : (1) données, tarifs et cibles 100 % synthétiques (graine 20250101) ; (2) réception finale unique modélisée par ligne de commande ; (3) assemblage binaire .pbix à exécuter sous Windows Power BI Desktop.",
+        "Prudence analytique : corrélation et limites",
+        "La coïncidence entre la chaleur d'été, les pannes de M04 (2016) et les défauts thermiques de L2 montre une corrélation dans les données simulées. Seule une inspection mécanique sur site confirmerait la cause physique. Trois limites encadrent ce travail : (1) données, tarifs et cibles simulés sous graine 20250101 ; (2) une réception finale unique par ligne de commande ; (3) assemblage du fichier .pbix sous Windows Power BI Desktop.",
         accent=AMBER,
     )
 
@@ -784,7 +776,7 @@ def build_story(prev_meta):
     add_chapter(story, "Chapitre 6", "Conclusion et perspectives")
     add_sec(story, "6.1", "Synthèse des réalisations et atteinte des objectifs")
     story.append(Paragraph(
-        "Ce projet démontre qu'une chaîne décisionnelle légère — associant Power Query M, modèle dimensionnel à grains séparés et mesures DAX protégées par DIVIDE() — transforme cinq tableurs cloisonnés en un pilotage industriel fiable. Les quatre objectifs spécifiques sont atteints : audit SI conforme à la loi 2004-63, qualité des données portée de 99,33\u00a0% à 100,00\u00a0% (28 erreurs bloquantes isolées), modèle multi-faits sans duplication de sommes, et dépassement du biais des moyennes consolidées sur cinq pages en thème clair.",
+        "Nous avons livré une chaîne BI complète associant Power Query M, modèle en étoile à six grains séparés et mesures DAX protégées par DIVIDE(). Les quatre objectifs sont atteints : audit SI conforme à la loi 2004-63, qualité des données portée de 99,33\u00a0% à 100,00\u00a0% (28 erreurs bloquantes isolées), zéro duplication de sommes, et détection des écarts locaux sur cinq pages en thème clair.",
         ST["body"]
     ))
 
@@ -809,7 +801,7 @@ def build_story(prev_meta):
 
     add_sec(story, "6.3", "Difficultés rencontrées, leçons apprises et perspectives")
     story.append(Paragraph(
-        "La séparation des granularités entre six faits incompatibles et la modélisation explicite du calendrier d'ouverture machine (31\u00a0744\u00a0h) ont constitué les défis structurants. En perspective, l'équipe recommande d'assembler le fichier <font name='DVMono'>.pbix</font> sous Windows Power BI Desktop, de conduire un pilote PDCA de trois mois sur L2/M04 avec données réelles, et d'étendre le modèle achats aux livraisons partielles multiples.",
+        "Séparer six grains incompatibles et construire le calendrier machine (31\u00a0744\u00a0h) ont demandé le plus d'ajustements. Deux suites prolongent ce travail : assembler le fichier <font name='DVMono'>.pbix</font> sous Windows Power BI Desktop pour lancer un pilote PDCA de trois mois sur L2/M04 avec données réelles, et ajouter une table d'événements pour suivre les livraisons partielles multiples.",
         ST["body"]
     ))
 
@@ -875,7 +867,7 @@ def compile_two_passes():
             rightMargin=2.2 * cm,
             topMargin=2.4 * cm,
             bottomMargin=2.3 * cm,
-            title="Rapport TunisPack Industries — ESEN Manouba",
+            title="Rapport TunisPack Industries : ESEN Manouba",
             author="Groupe TunisPack",
         )
         frame = Frame(2.5 * cm, 2.3 * cm, CONTENT_W, H - 4.7 * cm, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)

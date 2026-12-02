@@ -5,16 +5,23 @@
 \label{ch:conclusion}
 
 \section{Synthèse des réalisations et atteinte des objectifs}
-Ce projet a conçu et démontré une démarche complète de pilotage décisionnel industriel pour \textbf{TunisPack Industries} en réponse à la problématique posée au Chapitre~\ref{ch:intro}. Les quatre objectifs spécifiques sont satisfaits :
+Nous avons livré une chaîne de pilotage Power BI complète pour \textbf{TunisPack Industries} répondant aux quatre objectifs du Chapitre~\ref{ch:intro} :
 \begin{enumerate}[leftmargin=1.2cm]
-  \item \textbf{Audit \acrshort{si} structuré :} formalisation des sept acteurs, des six flux (\texttt{F1}--\texttt{F6}) et des quatre familles de dysfonctionnements, dans le strict respect de l'anonymat agrégé imposé par la loi organique n\textsuperscript{o}~2004-63 \cite{tunisie_loi_2004_63}.
-  \item \textbf{Qualité automatisée par Power Query (M) :} interception de $28$ erreurs bloquantes et normalisation de $20$ anomalies mineures sur $4\,195$ lignes brutes, portant la validité des $4\,167$ faits chargés à $100,00\,\%$.
-  \item \textbf{Modélisation rigoureuse :} séparation des six grains de faits autour de six dimensions partagées, calendrier d'ouverture dédié ($31\,744\text{ h}$) et douze mesures \acrshort{dax} protégées par \texttt{DIVIDE()}.
-  \item \textbf{Restitution claire et actionnable :} tableau de bord à cinq pages en thème clair démontrant comment la désagrégation dépasse le biais des moyennes consolidées pour cibler \texttt{M04}, \texttt{L2}, \texttt{A02}/\texttt{A15} et \texttt{F04}/\texttt{F07}.
+  \item L'audit \acrshort{si} cartographie les sept acteurs, les six flux (\texttt{F1}--\texttt{F6}) et les quatre familles d'erreurs, sans données nominatives selon la loi organique n\textsuperscript{o}~2004-63 \cite{tunisie_loi_2004_63}.
+  \item Power Query (M) bloque $28$ erreurs et corrige $20$ formats sur $4\,195$ lignes brutes, portant la qualité des $4\,167$ lignes chargées à $100,00\,\%$.
+  \item Le modèle en étoile sépare six grains de faits autour de six dimensions, intègre le calendrier machine ($31\,744\text{ h}$) et protège douze mesures \acrshort{dax} via \texttt{DIVIDE()}.
+  \item Le tableau de bord à cinq pages en thème clair isole les écarts locaux sur \texttt{M04}, \texttt{L2}, \texttt{A02}/\texttt{A15} et \texttt{F04}/\texttt{F07}.
 \end{enumerate}
 
 \section{Plan d'action priorisé et conduite du changement PDCA}
-Sur la base d'une analyse des causes racines (diagramme d'Ishikawa 6M et 5 Pourquoi), cinq actions concrètes sont ordonnées selon une matrice Effort/Impact (Figure~\ref{fig:matrice_prio} et Tableau~\ref{tab:plan_actions}). Le déploiement suit le cycle \acrshort{pdca} sur six mois : restitution et verrouillage des gabarits Excel dès le mois 1 (\textit{Quick Wins}), sécurisation immédiate des stocks critiques \texttt{A02}/\texttt{A15} avec réallocation de $40\,\%$ des volumes de \texttt{F04}/\texttt{F07} vers \texttt{F01}/\texttt{F03}/\texttt{F06} (mois 1--2), plan préventif mensuel sur \texttt{M04} et standardisation des moules \texttt{L2} (mois 2--4), puis comité mensuel \acrshort{pdca} piloté par un \textit{data owner} par service (mois 3--6).
+Cinq actions classées par matrice Effort/Impact corrigent les causes racines sur six mois (Figure~\ref{fig:matrice_prio}, Tableau~\ref{tab:plan_actions}) :
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Mois 1 : verrouiller les saisies Excel (listes contrôlées, dates ISO, règles PQ) pour atteindre $0$ erreur bloquante.
+  \item Mois 1--2 : relever le stock de sécurité sur \texttt{A02}/\texttt{A15} et réallouer $40\,\%$ des volumes de \texttt{F04}/\texttt{F07} vers \texttt{F01}/\texttt{F03}/\texttt{F06}.
+  \item Mois 2--4 : standardiser les moules de \texttt{L2} (\texttt{P01}/\texttt{P03}) avec contrôle première pièce pour ramener le rebut sous $2,8\,\%$.
+  \item Mois 3 : lancer un plan préventif mensuel sur \texttt{M04} (hydraulique, refroidissement, kit joints \texttt{A15}) pour remonter la disponibilité à $\ge 92\,\%$.
+  \item Mois 3--6 : abaisser les plafonds sur \texttt{A04}/\texttt{A06}, nommer un responsable données par service et tenir un comité \acrshort{pdca} mensuel.
+\end{enumerate}
 
 \begin{figure}[H]
   \centering
@@ -42,7 +49,7 @@ Sur la base d'une analyse des causes racines (diagramme d'Ishikawa 6M et 5 Pourq
 \end{table}
 
 \section{Estimation financière indicative (hypothèse pédagogique)}
-À titre exclusivement illustratif, le Tableau~\ref{tab:roi_indicatif} chiffre l'ordre de grandeur d'un programme de redressement sur \texttt{M04} et \texttt{L2}. Ces hypothèses budgétaires devront impérativement être confrontées à un devis technique réel lors d'un pilote terrain.
+Le Tableau~\ref{tab:roi_indicatif} estime l'ordre de grandeur budgétaire pour redresser \texttt{M04} et \texttt{L2}. Un devis technique réel lors du pilote terrain devra valider ces montants avant engagement.
 
 \begin{table}[H]
   \centering
@@ -62,6 +69,10 @@ Sur la base d'une analyse des causes racines (diagramme d'Ishikawa 6M et 5 Pourq
 \end{table}
 
 \section{Difficultés rencontrées, leçons apprises et perspectives}
-La principale difficulté technique a résidé dans l'hétérogénéité des granularités entre six journaux métier incompatibles en table plate, ainsi que dans le calcul rigoureux de la disponibilité machine nécessitant un calendrier explicite d'ouverture (\texttt{FAIT\_OUVERTURE\_MACHINE}). La leçon majeure concerne la valeur d'une couche \acrshort{etl} tracée par étapes : sans mise en quarantaine préalable, les $28$ erreurs bloquantes auraient faussé les indicateurs de rebut, de \acrshort{mttr} et d'\acrshort{otif}.
+Séparer six grains de faits incompatibles et construire un calendrier explicite d'ouverture machine ($31\,744\text{ h}$) ont demandé le plus d'ajustements techniques. Sans la mise en quarantaine dans Power Query, les $28$ erreurs bloquantes auraient faussé les taux de rebut, le \acrshort{mttr} et l'\acrshort{otif}.
 
-Comme perspectives réalistes, deux prolongements s'ouvrent : (1) assembler le modèle dans Power BI Desktop sous Windows à partir des scripts fournis et déployer un pilote \acrshort{pdca} de trois mois sur la ligne \texttt{L2} et la souffleuse \texttt{M04} avec des relevés réels ; (2) enrichir le modèle d'achats par une table d'événements de livraisons partielles multiples afin de suivre la traçabilité des reliquats commande par commande.
+Deux suites immédiates prolongent ce travail :
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Assembler le fichier \texttt{.pbix} sous Windows Power BI Desktop et lancer un pilote \acrshort{pdca} de trois mois sur \texttt{L2} et \texttt{M04} avec des relevés réels.
+  \item Ajouter une table d'événements de livraisons partielles multiples pour suivre les reliquats commande par commande.
+\end{enumerate}

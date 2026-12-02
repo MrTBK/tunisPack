@@ -5,12 +5,12 @@
 \label{ch:conception}
 
 \section{Architecture décisionnelle en quatre couches}
-Pour éliminer les ressaisies sans alourdir l'infrastructure informatique, l'architecture cible adopte un découplage strict en quatre couches (Figure~\ref{fig:arch_bi}) :
+L'architecture cible découpe le traitement en quatre couches indépendantes pour supprimer les ressaisies sans serveur externe (Figure~\ref{fig:arch_bi}) :
 \begin{enumerate}[leftmargin=1.2cm]
-  \item \textbf{Couche Sources :} regroupe les fichiers \acrshort{csv} \acrshort{utf8} bruts déposés par les cinq services ($4\,195$ lignes de faits), les six référentiels de dimension, le calendrier d'ouverture machines et la table des cibles \acrshort{kpi}.
-  \item \textbf{Couche Préparation (\acrshort{etl} Power Query M) :} isole cinq requêtes intermédiaires (\texttt{stg\_*}) dont le chargement vers le modèle est désactivé, exécute la standardisation textuelle/calendaire, la déduplication sur clé primaire, les jointures internes anti-orphelins et le filtrage des règles métier.
-  \item \textbf{Couche Modèle \& Calcul :} héberge les six tables de faits nettoyées ($4\,167$ lignes au total), la table de capacité mensuelle (\texttt{FAIT\_OUVERTURE\_MACHINE}), les six dimensions, la table \texttt{SYNTHÈSE\_QUALITÉ\_DONNÉES} et l'ensemble des mesures \acrshort{dax}.
-  \item \textbf{Couche Restitution :} expose cinq pages thématiques interconnectées par segments synchronisés en thème clair.
+  \item La couche Sources stocke les fichiers \acrshort{csv} \acrshort{utf8} bruts ($4\,195$ lignes de faits), six référentiels dimensionnels, le calendrier machines et les cibles \acrshort{kpi}.
+  \item La couche Préparation (\acrshort{etl} Power Query M) passe chaque source par une requête intermédiaire (\texttt{stg\_*}) non chargée afin de normaliser les formats, dédupliquer et bloquer les erreurs.
+  \item La couche Modèle \& Calcul héberge les six faits nettoyés ($4\,167$ lignes), la capacité mensuelle (\texttt{FAIT\_OUVERTURE\_MACHINE}), les six dimensions, \texttt{SYNTHÈSE\_QUALITÉ\_DONNÉES} et les mesures \acrshort{dax}.
+  \item La couche Restitution affiche cinq pages filtrées par des segments synchronisés en thème clair.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -21,7 +21,7 @@ Pour éliminer les ressaisies sans alourdir l'infrastructure informatique, l'arc
 \end{figure}
 
 \section{Flux d'information et boucle de rétroaction PDCA}
-La circulation de l'information suit six flux continus (\texttt{F1} à \texttt{F6}) représentés à la Figure~\ref{fig:flux_info}. Les saisies terrain (\texttt{F1}) sont regroupées chaque semaine dans un dossier partagé (\texttt{F2}), puis filtrées par le sas Power Query (\texttt{F3}) avant d'alimenter le modèle en étoile (\texttt{F4}). La restitution (\texttt{F5}) déclenche en comité mensuel la boucle de rétroaction \acrshort{pdca} (\texttt{F6}) qui corrige les causes racines directement dans les fichiers sources.
+Six flux (\texttt{F1} à \texttt{F6}) relient l'atelier au pilotage mensuel (Figure~\ref{fig:flux_info}). Chaque semaine, les services déposent leurs saisies terrain (\texttt{F1}) dans un dossier partagé (\texttt{F2}), le sas Power Query filtre les anomalies (\texttt{F3}) et charge le modèle en étoile (\texttt{F4}). Les tableaux de bord (\texttt{F5}) orientent ensuite le comité mensuel \acrshort{pdca} (\texttt{F6}) qui corrige les erreurs directement dans les fichiers sources.
 
 \begin{figure}[H]
   \centering
@@ -31,17 +31,17 @@ La circulation de l'information suit six flux continus (\texttt{F1} à \texttt{F
 \end{figure}
 
 \section{Conception du modèle dimensionnel}
-Conformément aux principes de modélisation dimensionnelle de Kimball \cite{kimball2013data} et aux recommandations Microsoft pour Power BI \cite{microsoft_star_schema}, les six tables de faits ne sont jamais fusionnées en table plate. Chaque fait conserve son grain atomique propre afin d'empêcher tout produit cartésien et toute inflation des agrégats :
+Nous gardons les six tables de faits séparées, sans fusion en table plate, pour éviter tout produit cartésien et toute inflation des sommes \cite{kimball2013data,microsoft_star_schema}. Chaque table conserve son grain atomique :
 \begin{itemize}[leftmargin=1.2cm]
-  \item \texttt{FAIT\_PRODUCTION} ($1\,239$ lignes) : un ordre de fabrication journalier par poste, produit et ligne ;
-  \item \texttt{FAIT\_QUALITÉ} ($615$ lignes) : un contrôle par échantillonnage rattaché à un \acrshort{of} et un produit ;
-  \item \texttt{FAIT\_MAINTENANCE} ($227$ lignes) : une intervention corrective ou préventive sur une machine ;
-  \item \texttt{FAIT\_OUVERTURE\_MACHINE} ($96$ lignes) : la capacité planifiée mensuelle par machine ($8 \times 12$ mois $= 31\,744\text{ h}$) ;
-  \item \texttt{FAIT\_STOCK\_MOUVEMENT} ($1\,657$ lignes) : un mouvement signé (Entrée, Sortie, Ajustement) par article et date ;
+  \item \texttt{FAIT\_PRODUCTION} ($1\,239$ lignes) : un ordre de fabrication journalier par poste, produit et ligne.
+  \item \texttt{FAIT\_QUALITÉ} ($615$ lignes) : un contrôle par échantillonnage lié à un \acrshort{of} et un produit.
+  \item \texttt{FAIT\_MAINTENANCE} ($227$ lignes) : une intervention corrective ou préventive sur une machine.
+  \item \texttt{FAIT\_OUVERTURE\_MACHINE} ($96$ lignes) : la capacité planifiée mensuelle par machine ($8 \times 12$ mois $= 31\,744\text{ h}$).
+  \item \texttt{FAIT\_STOCK\_MOUVEMENT} ($1\,657$ lignes) : un mouvement signé (Entrée, Sortie, Ajustement) par article et date.
   \item \texttt{FAIT\_COMMANDE} ($429$ lignes) : une ligne de commande fournisseur (dates commande, promesse et réception).
 \end{itemize}
 
-Les relations sont configurées en cardinalité $1:*$ à filtrage unidirectionnel des dimensions vers les faits (Figures~\ref{fig:modele_etoile} et \ref{fig:modele_dim}). Seule \texttt{DIM\_LIGNE} filtre à la fois \texttt{FAIT\_PRODUCTION} et \texttt{DIM\_MACHINE} (qui filtre à son tour \texttt{FAIT\_MAINTENANCE} et \texttt{FAIT\_OUVERTURE\_MACHINE}), introduisant un floconnage minimal et maîtrisé sans chemin ambigu. La table \texttt{DIM\_DATE} ($457$ jours du \texttt{01/11/2024} au \texttt{31/01/2026}) est déclarée table de dates officielle.
+Toutes les relations utilisent la cardinalité $1:*$ et le filtrage unidirectionnel des dimensions vers les faits (Figures~\ref{fig:modele_etoile} et \ref{fig:modele_dim}). Seule \texttt{DIM\_LIGNE} filtre à la fois \texttt{FAIT\_PRODUCTION} et \texttt{DIM\_MACHINE}, qui filtre ensuite \texttt{FAIT\_MAINTENANCE} et \texttt{FAIT\_OUVERTURE\_MACHINE}. La table \texttt{DIM\_DATE} ($457$ jours du \texttt{01/11/2024} au \texttt{31/01/2026}) sert de table de dates officielle.
 
 \begin{figure}[H]
   \centering
@@ -58,7 +58,7 @@ Les relations sont configurées en cardinalité $1:*$ à filtrage unidirectionne
 \end{figure}
 
 \section{Justification des choix technologiques}
-Le Tableau~\ref{tab:choix_tech} justifie chaque brique de la chaîne retenue au regard des contraintes du projet et des bonnes pratiques industrielles \cite{iso22400_kpi}.
+Le Tableau~\ref{tab:choix_tech} associe chaque composant technique à sa justification selon le périmètre Power BI et la norme \acrshort{iso} 22400-2 \cite{iso22400_kpi}.
 
 \begin{table}[H]
   \centering
