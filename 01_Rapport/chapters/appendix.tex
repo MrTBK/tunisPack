@@ -1,46 +1,44 @@
 % ==============================================================================
-% Annexes — Captures complémentaires, Inventaires & Contributions
+% Annexes — Vues du prototype de tableau de bord et référentiels détaillés
 % ==============================================================================
-\chapter{Captures complémentaires et référentiels détaillés}
+\chapter{Vues du prototype et tableaux détaillés}
 \label{app:dashboards}
 
-\section{Pages 2 à 5 du tableau de bord Power BI (Thème Clair)}
-Les Figures~\ref{fig:dash_p2} à \ref{fig:dash_p5} montrent les quatre pages opérationnelles qui complètent la Synthèse Direction (Figure~\ref{fig:dash_p1}).
+\section{Pages 2 à 5 du prototype de tableau de bord (Thème Clair)}
+Les Figures~\ref{fig:dash_p2} à \ref{fig:dash_p5} présentent les quatre autres pages de la maquette interactive (\texttt{03\_Dashboard/Tableau\_de\_Bord\_TunisPack.html}) complétant la Page 1 (Figure~\ref{fig:dash_p1}). Toutes les pages partagent cinq filtres synchronisés (\textit{Exercice}, \textit{Ligne}, \textit{Produit}, \textit{Machine}, \textit{Fournisseur}).
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.92\textwidth]{Dashboard_Page2_Production_Qualite.png}
-  \caption{Page 2 du tableau de bord : Production \& Qualité.}
+  \includegraphics[width=\textwidth]{Dashboard_Page2_Production_Qualite.png}
+  \caption{Prototype Page 2 : Production \& Qualité (rebuts par ligne, Pareto des défauts et détail \texttt{P01}--\texttt{P06}).}
   \label{fig:dash_p2}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.92\textwidth]{Dashboard_Page3_Maintenance_Machines.png}
-  \caption{Page 3 du tableau de bord : Maintenance \& Machines.}
+  \includegraphics[width=\textwidth]{Dashboard_Page3_Maintenance_Machines.png}
+  \caption{Prototype Page 3 : Maintenance \& Machines (concentration des arrêts sur \texttt{M04}, pic estival et \acrshort{mttr}).}
   \label{fig:dash_p3}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.92\textwidth]{Dashboard_Page4_Stocks_Approvisionnement.png}
-  \caption{Page 4 du tableau de bord : Stocks \& Approvisionnement.}
+  \includegraphics[width=\textwidth]{Dashboard_Page4_Stocks_Approvisionnement.png}
+  \caption{Prototype Page 4 : Stocks \& Approvisionnement (ruptures \texttt{A02}/\texttt{A15}, rotation en \acrshort{tnd} et \acrshort{otif} fournisseurs).}
   \label{fig:dash_p4}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.92\textwidth]{Dashboard_Page5_Qualite_Decisions.png}
-  \caption{Page 5 du tableau de bord : Qualité des Données \& Décisions.}
+  \includegraphics[width=\textwidth]{Dashboard_Page5_Qualite_Decisions.png}
+  \caption{Prototype Page 5 : Qualité des Données (\texttt{KPI10}) et Matrice de décision.}
   \label{fig:dash_p5}
 \end{figure}
 
-\section{État détaillé des 15 articles en stock au 31/12/2025}
-Le Tableau~\ref{tab:annexe_stocks} détaille le stock de clôture, le seuil, la rotation et le statut des quinze articles issus de \texttt{Resume\_metriques\_reconciliees.json}.
-
+\section{Détail des 15 articles en stock au 31/12/2025}
 \begin{table}[H]
   \centering
-  \caption{État détaillé des $15$ articles en stock au \texttt{31/12/2025}.}
+  \caption{État des $15$ articles en stock au \texttt{31/12/2025}.}
   \label{tab:annexe_stocks}
   \scriptsize
   \begin{tabularx}{\textwidth}{@{}lXlrrrl@{}}
@@ -66,44 +64,44 @@ Le Tableau~\ref{tab:annexe_stocks} détaille le stock de clôture, le seuil, la 
   \end{tabularx}
 \end{table}
 
-\section{Performance des 10 fournisseurs et contributions du groupe}
-Le Tableau~\ref{tab:annexe_fournisseurs} détaille l'\acrshort{otif} des dix fournisseurs fictifs et le Tableau~\ref{tab:annexe_equipe} répartit le travail et le temps de parole du groupe TunisPack.
-
+\section{Performance des 10 fournisseurs et répartition du travail}
 \begin{table}[H]
   \centering
-  \caption{Performance des $10$ fournisseurs fictifs sur les $414$ lignes échues (2025).}
+  \caption{Performance OTIF des $10$ fournisseurs sur les $414$ lignes échues (2025).}
   \label{tab:annexe_fournisseurs}
   \scriptsize
   \begin{tabularx}{\textwidth}{@{}lXlrrrrr@{}}
     \toprule
-    \textbf{ID} & \textbf{Fournisseur fictif} & \textbf{Catégorie} & \textbf{Échues} & \textbf{OTIF} & \textbf{Part.} & \textbf{Retard} & \textbf{OTIF \%} \\
+    \textbf{ID} & \textbf{Fournisseur} & \textbf{Catégorie} & \textbf{Échues} & \textbf{OTIF} & \textbf{Part.} & \textbf{Retard} & \textbf{OTIF \%} \\
     \midrule
-    \texttt{F01} & PolyMaghreb Distribution (fictif) & Résines & 71 & 63 & 4 & 4 & $88,73\,\%$ \\
-    \texttt{F02} & Carthage Polymères SARL (fictif) & Résines & 59 & 51 & 3 & 5 & $86,44\,\%$ \\
-    \texttt{F03} & Tunisie Plasturgie Négoce (fictif) & Résines & 33 & 30 & 1 & 2 & $90,91\,\%$ \\
-    \texttt{F04} & \textbf{Sfax Résines \& Dérivés (fictif)} & Résines & 47 & 21 & 7 & 23 & $\mathbf{44,68\,\%}$ \\
-    \texttt{F05} & Bizerte Chimie Industrielle (fictif) & Additifs & 35 & 31 & 1 & 3 & $88,57\,\%$ \\
-    \texttt{F06} & Sahel Pigments \& Maîtres (fictif) & Additifs & 24 & 23 & 0 & 1 & $95,83\,\%$ \\
-    \texttt{F07} & \textbf{Méditerranée Additifs (fictif)} & Additifs & 45 & 24 & 8 & 15 & $\mathbf{53,33\,\%}$ \\
-    \texttt{F08} & Atlas Conditionnement Pro (fictif) & Conso. & 43 & 39 & 0 & 4 & $90,70\,\%$ \\
-    \texttt{F09} & Cap Bon Emballage \& Papier (fictif) & Conso. & 35 & 32 & 2 & 1 & $91,43\,\%$ \\
-    \texttt{F10} & MecaPlast Pièces Techniques (fictif) & Conso. & 22 & 16 & 2 & 4 & $72,73\,\%$ \\
+    \texttt{F01} & PolyMaghreb Distribution & Résines & 71 & 63 & 4 & 4 & $88,73\,\%$ \\
+    \texttt{F02} & Carthage Polymères SARL & Résines & 59 & 51 & 3 & 5 & $86,44\,\%$ \\
+    \texttt{F03} & Tunisie Plasturgie Négoce & Résines & 33 & 30 & 1 & 2 & $90,91\,\%$ \\
+    \texttt{F04} & \textbf{Sfax Résines \& Dérivés} & Résines & 47 & 21 & 7 & 23 & $\mathbf{44,68\,\%}$ \\
+    \texttt{F05} & Bizerte Chimie Industrielle & Additifs & 35 & 31 & 1 & 3 & $88,57\,\%$ \\
+    \texttt{F06} & Sahel Pigments \& Maîtres & Additifs & 24 & 23 & 0 & 1 & $95,83\,\%$ \\
+    \texttt{F07} & \textbf{Méditerranée Additifs} & Additifs & 45 & 24 & 8 & 15 & $\mathbf{53,33\,\%}$ \\
+    \texttt{F08} & Atlas Conditionnement Pro & Conso. & 43 & 39 & 0 & 4 & $90,70\,\%$ \\
+    \texttt{F09} & Cap Bon Emballage \& Papier & Conso. & 35 & 32 & 2 & 1 & $91,43\,\%$ \\
+    \texttt{F10} & MecaPlast Pièces Techniques & Conso. & 22 & 16 & 2 & 4 & $72,73\,\%$ \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
+\noindent\textit{Note méthodologique :} une commande partielle livrée après la date promise est comptée à la fois dans \textit{Part.} et dans \textit{Retard} ($4$ cas sur \texttt{F04} et $2$ cas sur \texttt{F07}). Sur \texttt{F07}, une ligne échue (\texttt{LC-0415}) reste \textit{En attente} fin décembre, d'où une ponctualité sur réceptions de $24/44 = 54,55\,\%$ contre un taux \acrshort{otif} de $24/45 = 53,33\,\%$.
+
 \begin{table}[H]
   \centering
-  \caption{Répartition des contributions et temps de parole du groupe TunisPack.}
+  \caption{Contributions des membres du Groupe TunisPack.}
   \label{tab:annexe_equipe}
   \scriptsize
-  \begin{tabularx}{\textwidth}{@{}p{3.4cm}Xp{3.2cm}@{}}
+  \begin{tabularx}{\textwidth}{@{}p{3.6cm}X@{}}
     \toprule
-    \textbf{Membre} & \textbf{Contributions principales} & \textbf{Soutenance (15 min)} \\
+    \textbf{Membre} & \textbf{Contributions principales} \\
     \midrule
-    Med Aziz Tabakh & Cadrage, audit \acrshort{si}, exigences \acrshort{uml}, scripts Power Query M, architecture \acrshort{bi} et intégration LaTeX. & $\approx 5\text{ min}$ (Diapos 1--6) \\
-    Wissal Jaafer & Dictionnaire, audit qualité (\acrshort{kpi}~10), modèle en étoile, mesures \acrshort{dax} et réconciliation \acrshort{kpi}. & $\approx 5\text{ min}$ (Diapos 7--11) \\
-    Ikbel Matmati & Design thème clair du tableau de bord, analyse résultats, recommandations \acrshort{pdca} et diapositives. & $\approx 5\text{ min}$ (Diapos 12--16) \\
+    Med Aziz Tabakh & Cadrage, audit \acrshort{si}, cas d'utilisation, scripts Power Query M, architecture \acrshort{bi} et rédaction du rapport. \\
+    Wissal Jaafer & Dictionnaire des données, audit qualité (\acrshort{kpi}~10), modèle en étoile, mesures \acrshort{dax} et vérification des chiffres. \\
+    Ikbel Matmati & Design du prototype, analyse des résultats, plan d'action et préparation des diapositives. \\
     \bottomrule
   \end{tabularx}
 \end{table}

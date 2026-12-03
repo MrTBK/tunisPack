@@ -1,36 +1,36 @@
 % ==============================================================================
-% Chapitre 2 — Contexte et analyse des besoins
+% Chapitre 2 — Contexte, méthodologie de simulation et analyse de l'existant
 % ==============================================================================
-\chapter{Contexte et analyse des besoins}
+\chapter{Contexte, données et analyse de l'existant}
 \label{ch:contexte}
 
-\section{Environnement du projet et profil industriel}
-TunisPack Industries emploie environ $80$ salariés sur un site unique à Ben Arous. L'usine transforme cinq résines polymères (\acrshort{pet}, \acrshort{hdpe}, \acrshort{pp}, \acrshort{ps}, \acrshort{rpet}) en emballages rigides pour l'agroalimentaire et les boissons. Cinq services opérationnels et une cellule \acrshort{bi} transverse gèrent l'activité (Figure~\ref{fig:organigramme}).
+\section{Présentation de l'entreprise}
+TunisPack Industries est une PME industrielle fictive d'environ $80$ salariés située à Ben Arous. L'usine fabrique des emballages plastiques rigides (bouteilles, flacons, barquettes, pots et bouchons) à partir de cinq résines polymères. Cinq services opérationnels et une cellule \acrshort{bi} assurent le fonctionnement quotidien (Figure~\ref{fig:organigramme}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{fig01_organigramme.png}
-  \caption{Organigramme fonctionnel fictif de TunisPack Industries (cinq services et cellule BI).}
+  \caption{Organigramme fonctionnel de TunisPack Industries.}
   \label{fig:organigramme}
 \end{figure}
 
-La chaîne opérationnelle (Figure~\ref{fig:processus}) relie $10$ fournisseurs (\texttt{F01}--\texttt{F10}), $15$ articles en stock (\texttt{A01}--\texttt{A15}), $3$ lignes et $8$ machines (\texttt{M01}--\texttt{M08}), le contrôle qualité sur environ $50\,\%$ des ordres de fabrication (\acrshort{of}), et l'expédition, avec l'appui de la maintenance. Le Tableau~\ref{tab:referentiel_parc} liste les six produits finis (comptés en \textit{pièce}) et les huit machines.
+La chaîne de production (Figure~\ref{fig:processus}) relie $10$ fournisseurs (\texttt{F01}--\texttt{F10}), $15$ articles en stock (\texttt{A01}--\texttt{A15}), $3$ lignes et $8$ machines (\texttt{M01}--\texttt{M08}), le contrôle qualité (environ $50\,\%$ des ordres de fabrication) et l'expédition. Le Tableau~\ref{tab:referentiel_parc} résume les $6$ produits finis et les $8$ machines.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\textwidth]{fig02_processus.png}
-  \caption{Cartographie des processus industriels et flux physiques de TunisPack Industries.}
+  \caption{Processus de fabrication et flux physiques de l'usine.}
   \label{fig:processus}
 \end{figure}
 
 \begin{table}[H]
   \centering
-  \caption{Référentiel des produits finis (\texttt{DIM\_PRODUIT}) et du parc machines (\texttt{DIM\_MACHINE}).}
+  \caption{Liste des produits finis (\texttt{DIM\_PRODUIT}) et des machines (\texttt{DIM\_MACHINE}).}
   \label{tab:referentiel_parc}
   \scriptsize
   \begin{tabularx}{\textwidth}{@{}llXll@{}}
     \toprule
-    \textbf{ID} & \textbf{Référence / Ligne} & \textbf{Libellé (Produit ou Machine)} & \textbf{Catégorie / Type} & \textbf{Seuil / Mise en service} \\
+    \textbf{ID} & \textbf{Référence / Ligne} & \textbf{Libellé} & \textbf{Catégorie / Type} & \textbf{Seuil / Service} \\
     \midrule
     \texttt{P01} & \texttt{EMB-PET-150} (L2) & Bouteille PET 1,5 L Eau & Boissons (pièce) & Seuil NC : $2,5\,\%$ \\
     \texttt{P02} & \texttt{EMB-PET-050} (L2) & Bouteille PET 0,5 L Jus & Boissons (pièce) & Seuil NC : $2,5\,\%$ \\
@@ -51,51 +51,43 @@ La chaîne opérationnelle (Figure~\ref{fig:processus}) relie $10$ fournisseurs 
   \end{tabularx}
 \end{table}
 
-\section{Analyse du système existant et dysfonctionnements}
-L'audit selon la grille du cours \cite{jlassi_idsm_2026} identifie quatre familles de dysfonctionnements (Tableau~\ref{tab:audit_dysf}). Sans référentiel maître partagé, les responsables réconcilient à la main cinq fichiers isolés (\texttt{Production.csv}, \texttt{Qualite.csv}, \texttt{Maintenance.csv}, \texttt{Mouvements\_Stock.csv}, \texttt{Commandes\_Fournisseurs.csv}), ce qui retarde le repérage des écarts et dilue la responsabilité sur les données.
+\section{Méthodologie de construction du jeu de données simulé}
+L'ensemble des données provient d'un générateur Python déterministe (graine aléatoire fixe \texttt{20250101}) documenté dans \texttt{04\_Donnees/Documentation\_Generation\_Donnees.txt} et \texttt{CSV\_Sources/LISEZ\_MOI\_DONNEES.txt}. Ces chiffres sont entièrement synthétiques et doivent être distingués de mesures industrielles réelles :
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Périmètre et calendrier :} l'exercice simulé couvre du \texttt{01/01/2025} au \texttt{31/12/2025} (date de référence \texttt{31/12/2025}). Le calendrier \texttt{DIM\_DATE} s'étend du \texttt{01/11/2024} au \texttt{31/01/2026} ($457$ jours) afin de couvrir les commandes promises début 2026. Les heures d'ouverture planifiées ($3\,968\text{ h}$ par machine, soit $31\,744\text{ h}$ pour le parc) reposent sur les jours ouvrés tunisiens en deux postes ($16\text{ h/jour}$), minorés de $16\text{ h}$ d'arrêt préventif annuel en août.
+  \item \textbf{Génération des cinq journaux :} environ cinq ordres de fabrication par jour ouvré alimentent \texttt{Production.csv} ; environ $50\,\%$ des ordres valides font l'objet d'un lot inspecté dans \texttt{Qualite.csv} ; \texttt{Maintenance.csv} combine révisions préventives trimestrielles (hors heures d'ouverture, $H_{\text{arrêt}} = 0$) et pannes correctives ; \texttt{Commandes\_Fournisseurs.csv} et \texttt{Mouvements\_Stock.csv} simulent les réapprovisionnements, sorties atelier et ajustements semestriels.
+  \item \textbf{Scénarios et anomalies injectées :} la simulation modélise une dérive estivale (juin--septembre) sur \texttt{L2} et la souffleuse ancienne \texttt{M04}, des retards récurrents chez \texttt{F04} et \texttt{F07}, et l'épuisement de \texttt{A02} et \texttt{A15} fin décembre. Par ailleurs, $28$ erreurs bloquantes ($9$ doublons exacts et $19$ violations métier ou clés orphelines) et $20$ anomalies mineures ($5$ champs vides et $15$ erreurs de casse/format) ont été volontairement injectées pour tester Power Query.
+  \item \textbf{Limites et validation :} les coûts unitaires, tarifs de maintenance et cibles de \texttt{Cibles\_KPI.csv} sont des hypothèses pédagogiques ; une seule réception finale est modélisée par ligne de commande (sans découpage multi-livraisons). Toutes les agrégations sont vérifiées par réconciliation croisée dans \texttt{Audit\_Qualite\_Donnees.xlsx} et \texttt{Resume\_metriques\_reconciliees.json}.
+\end{itemize}
+
+\section{Problèmes constatés dans le système existant}
+L'analyse des cinq fichiers sources (\texttt{Production.csv}, \texttt{Qualite.csv}, \texttt{Maintenance.csv}, \texttt{Mouvements\_Stock.csv}, \texttt{Commandes\_Fournisseurs.csv}) met en évidence quatre familles de dysfonctionnements (Tableau~\ref{tab:audit_dysf}).
 
 \begin{table}[H]
   \centering
-  \caption{Diagnostic des quatre familles de dysfonctionnements du \acrshort{si} initial.}
+  \caption{Principaux dysfonctionnements relevés dans les données initiales.}
   \label{tab:audit_dysf}
   \scriptsize
-  \begin{tabularx}{\textwidth}{@{}p{2.7cm}XXXX@{}}
+  \begin{tabularx}{\textwidth}{@{}p{2.9cm}XXX@{}}
     \toprule
-    \textbf{Famille} & \textbf{Symptôme observé} & \textbf{Cause technique} & \textbf{Cause organisationnelle} & \textbf{Cause humaine} \\
+    \textbf{Problème} & \textbf{Symptôme observé} & \textbf{Cause principale} & \textbf{Impact} \\
     \midrule
-    1. SI contournés (\textit{Shadow IT}) & Tableurs locaux parallèles ; écarts sorties stock vs consommation & Aucun formulaire de saisie unifié & Absence de source de vérité unique & Habitudes Excel locales \\
-    2. Mauvaise intégration & Aucun lien Achats--Stocks ; casses mixtes (\texttt{l2}, \texttt{p03}) & Pas d'interface ni de clé maître partagée & Référentiels non partagés entre services & Ressaisies manuelles répétées \\
-    3. Complexité perçue & Clôtures mensuelles lentes ; unités mixtes (kg, l, pcs, roul.) & Formats de dates locaux hétérogènes & Procédure de consolidation imprécise & Surcharge en fin de mois \\
-    4. Défaut d'appropriation & Champs vides (\texttt{Poste}, \texttt{CauseDéfaut}, \texttt{CausePanne}) & Absence de contrôles de saisie bloquants & Aucun \textit{data owner} désigné & Utilité analytique non perçue \\
+    1. Fichiers parallèles & Tableurs locaux par service ; écarts entre sorties stock et consommation & Pas de formulaire unifié & Données dispersées et peu fiables \\
+    2. Manque d'intégration & Aucun lien Achats--Stocks ; casses mixtes (\texttt{l2}, \texttt{p03}) & Aucun référentiel partagé & Ressaisies manuelles répétées \\
+    3. Formats hétérogènes & Dates au format variable ; unités mixtes (kg, l, pcs, roul.) & Pas de règles de format & Clôtures mensuelles lentes \\
+    4. Champs vides & Valeurs manquantes (\texttt{Poste}, \texttt{CauseDéfaut}, \texttt{CausePanne}) & Aucun contrôle bloquant à la saisie & Bilans incomplets \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\section{Solutions comparées et choix retenu}
-Nous retenons une chaîne Power BI légère fondée sur les fichiers \acrshort{csv}/\acrshort{utf8} existants, après comparaison de trois options :
-\begin{enumerate}[leftmargin=1.2cm]
-  \item Consolidation manuelle sous Excel : aucun coût d'outil, mais fragile face aux erreurs de copier-coller et incapable de croiser six grains sans dupliquer les sommes.
-  \item ERP/MES complet avec entrepôt SQL : adapté aux grandes usines, mais trop lourd en budget et en délai pour une \acrshort{pme} de $80$ salariés dans ce projet.
-  \item Chaîne Power BI légère (option retenue) : réutilise les exports \acrshort{csv}/\acrshort{utf8}, automatise le nettoyage via Power Query M et garantit les calculs grâce au modèle en étoile et au \acrshort{dax} \cite{microsoft_star_schema}.
-\end{enumerate}
+\section{Choix de la solution et besoins couverts}
+Trois options ont été comparées : conserver des consolidations manuelles sous Excel (fragiles face aux doublons et erreurs de formules), déployer un ERP/MES complet (disproportionné en coût et en délai pour le périmètre), ou bâtir une chaîne Power BI légère exploitant les exports \acrshort{csv} existants. Nous avons retenu l'architecture Power BI car elle automatise le nettoyage via Power Query M et relie les six grains d'analyse dans un modèle en étoile sans dupliquer les sommes.
 
-\section{Acteurs, cas d'utilisation et exigences}
-Sept acteurs utilisent le système (Figure~\ref{fig:use_cases}) : cinq acteurs de saisie terrain (Chef de ligne, Contrôleur qualité, Technicien maintenance, Magasinier, Acheteur), l'Analyste BI qui maintient le pipeline, et le binôme Direction / Chefs de service qui pilote les actions \acrshort{pdca}.
+Sept profils interagissent avec le système (Figure~\ref{fig:use_cases}) : cinq responsables de saisie terrain (Production, Qualité, Maintenance, Stocks, Achats), l'Analyste BI qui maintient le pipeline M/DAX, et la Direction / Chefs de service qui consultent les indicateurs. Pour préserver l'anonymat, aucune donnée nominative d'opérateur n'est collectée : les analyses sont agrégées par ligne, machine ou poste (\textit{Matin} / \textit{Après-midi}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\textwidth]{fig03_use_cases.png}
-  \caption{Diagramme de cas d'utilisation \acrshort{uml} du système décisionnel TunisPack BI.}
+  \caption{Diagramme de cas d'utilisation du système TunisPack BI.}
   \label{fig:use_cases}
 \end{figure}
-
-Les besoins couvrent cinq exigences fonctionnelles et quatre non fonctionnelles :
-\begin{itemize}[leftmargin=1.2cm]
-  \item Exigences fonctionnelles : centraliser les cinq journaux \acrshort{csv} et six dimensions (EF1), nettoyer et isoler les erreurs bloquantes (EF2), calculer douze \acrshort{kpi} multi-domaines (EF3), filtrer cinq pages par exercice, ligne, produit, machine et fournisseur (EF4), et signaler les écarts face aux cibles (EF5).
-  \item Exigences non fonctionnelles : calculs déterministes reproductibles (ENF1), dénominateurs sûrs sans division par zéro ni produit cartésien (ENF2), thème clair lisible (ENF3) et conformité légale \acrshort{inpdp} (ENF4).
-\end{itemize}
-
-\section{Contraintes réglementaires et éthiques}
-Le système exclut tout nom d'opérateur, de contrôleur ou de technicien, conformément à la loi organique tunisienne n\textsuperscript{o}~2004-63 (\acrshort{inpdp}) \cite{tunisie_loi_2004_63}. Tous les indicateurs s'agrègent par ligne (\texttt{L1}--\texttt{L3}), machine (\texttt{M01}--\texttt{M08}) ou poste (\textit{Matin} / \textit{Après-midi}), sans suivi individuel.
-
-Sur le plan matériel, l'équipe développe et teste les scripts M, formules \acrshort{dax}, données et maquette HTML sous Linux. L'assemblage du fichier \texttt{.pbix} se fait ensuite sous Windows Power BI Desktop.

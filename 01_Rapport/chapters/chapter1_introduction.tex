@@ -1,52 +1,33 @@
 % ==============================================================================
-% Chapitre 1 — Introduction générale
+% Chapitre 1 — Introduction et problématique
 % ==============================================================================
-\chapter{Introduction générale}
+\chapter{Introduction et problématique}
 \label{ch:intro}
 
 \section{Contexte du projet}
-TunisPack Industries enregistre sa production, sa qualité, sa maintenance, ses stocks et ses achats dans cinq tableurs isolés. Ce cloisonnement prive la direction d'une vue consolidée et cache le lien entre une panne machine, une hausse des rebuts et une rupture de matière première.
+TunisPack Industries suit sa production, sa qualité, sa maintenance, ses stocks et ses achats dans cinq fichiers Excel séparés. Faute d'outil centralisé, la direction ne dispose pas d'une vue consolidée et ne peut pas relier une panne machine à une hausse des rebuts ou à une rupture de matière première.
 
-Ce projet, mené à l'\acrshort{esen} Manouba en 2026--2027 pour le module \textit{Information and Digital Systems Management}, audite ce cas pédagogique implanté par hypothèse à Ben Arous ($\approx 80$ salariés) \cite{jlassi_idsm_2026}. L'analyse couvre l'exercice 2025 (\texttt{01/01/2025} au \texttt{31/12/2025}) en dinars tunisiens (\acrshort{tnd}) à partir de données synthétiques déterministes (graine \texttt{20250101}).
+Ce projet, réalisé à l'\acrshort{esen} Manouba dans le cadre du module \textit{Information and Digital Systems Management} (2026--2027), étudie ce cas d'entreprise ($\approx 80$ salariés) sur l'exercice simulé 2025 (\texttt{01/01/2025} au \texttt{31/12/2025}), avec une valorisation en dinars tunisiens (\acrshort{tnd}).
 
 \section{Problématique}
-Les cinq services travaillent sans identifiant maître commun ni contrôle automatique à la saisie. Cette organisation produit des fichiers parallèles (\textit{shadow IT}), des ressaisies manuelles et des casses ou formats de dates incohérents.
+Les cinq services travaillent sans identifiant commun ni contrôle bloquant à la saisie. Ce fonctionnement produit des fichiers parallèles, des ressaisies manuelles et des erreurs de format (casse mixte, dates incohérentes, champs vides).
 
-\begin{acadbox}{Problématique centrale}
-\textit{« Comment un système de pilotage décisionnel fondé sur des données cohérentes peut-il aider TunisPack Industries à suivre sa production, la qualité, la disponibilité des machines, les stocks et la fiabilité des fournisseurs, à repérer les écarts opérationnels et à prioriser des actions d'amélioration ? »}
+\begin{acadbox}{Problématique du projet}
+\textit{« Comment concevoir une chaîne décisionnelle Power BI fondée sur des données fiables pour aider TunisPack Industries à suivre sa production, sa qualité, la disponibilité de ses machines, ses stocks et ses fournisseurs, à repérer les écarts opérationnels et à prioriser les actions correctives ? »}
 \end{acadbox}
 
-\section{Six décisions managériales ciblées}
-Les moyennes d'usine masquent les pannes et les retards locaux : un taux de réalisation global supérieur à $95\,\%$ ou une disponibilité supérieure à $96\,\%$ peuvent cacher la défaillance d'une ligne ou d'une machine critique. Le tableau de bord soutient six décisions concrètes :
+\section{Objectifs et décisions visées}
+Le système décisionnel vise six décisions concrètes :
 \begin{enumerate}[leftmargin=1.2cm]
   \item Rééquilibrer la charge entre les lignes \texttt{L1}, \texttt{L2} et \texttt{L3}.
   \item Cibler la maintenance préventive sur les machines ayant le plus d'arrêts et un \acrshort{mttr} élevé.
-  \item Standardiser le moulage sur les produits qui dépassent les seuils de rebut ou de non-conformité.
-  \item Ajuster les seuils de réapprovisionnement pour éviter les ruptures et réduire le \acrshort{bfr}.
+  \item Corriger les réglages de moulage sur les produits dépassant leur seuil de non-conformité ou de rebut.
+  \item Ajuster les seuils de stock pour éviter les ruptures tout en réduisant les surstocks.
   \item Réallouer les commandes vers les fournisseurs ayant un taux \acrshort{otif} fiable.
-  \item Bloquer les erreurs dès la saisie source \cite{redman1996data}.
+  \item Bloquer les anomalies dès la saisie dans les fichiers sources.
 \end{enumerate}
 
-\section{Objectifs du projet}
-Nous livrons une chaîne \acrshort{bi} Power BI qui transforme les journaux bruts des cinq services en douze indicateurs fiables et en cinq pages décisionnelles. Le travail suit quatre objectifs :
-\begin{enumerate}[leftmargin=1.2cm]
-  \item Auditer le \acrshort{si} existant, ses acteurs, ses six flux et ses quatre familles d'erreurs, en respectant la loi organique tunisienne n\textsuperscript{o}~2004-63 \cite{tunisie_loi_2004_63}.
-  \item Nettoyer et mettre en quarantaine $100\,\%$ des anomalies via Power Query (langage M) sur un jeu de données reproductible \cite{microsoft_powerquery_m}.
-  \item Construire un modèle en étoile à six grains distincts \cite{kimball2013data} et douze \acrshort{kpi} \acrshort{dax} équilibrés \cite{ferrari2017definitive,goodhart1984problems}.
-  \item Publier un tableau de bord en thème clair sur cinq pages et définir un plan d'action \acrshort{pdca} \cite{deming1986out}.
-\end{enumerate}
+Pour y répondre, le projet suit quatre étapes : auditer l'existant, nettoyer les données avec Power Query (M), concevoir un modèle en étoile à six tables de faits avec $12$ indicateurs \acrshort{dax}, et restituer cinq pages de pilotage avec un plan d'action priorisé.
 
-\section{Périmètre technique et environnement}
-La chaîne utilise uniquement l'écosystème Microsoft Power BI : sources \acrshort{csv} \acrshort{utf8}, préparation Power Query (M) avec tables intermédiaires non chargées, modèle en étoile unidirectionnel $1:*$, mesures \acrshort{dax} protégées par \texttt{DIVIDE()} et interface sur cinq pages. Nous n'ajoutons aucun serveur \acrshort{sql}, application web ou modèle prédictif hors périmètre.
-
-L'équipe génère et vérifie les scripts M, les formules \acrshort{dax}, les données réconciliées, la maquette HTML et les captures sous Linux. L'assemblage final du fichier binaire \texttt{.pbix} s'exécute sous Windows Power BI Desktop avec le guide d'installation fourni.
-
-\section{Organisation du rapport}
-Chaque chapitre traite une phase du projet selon le référentiel du cours \cite{jlassi_idsm_2026} :
-\begin{itemize}[leftmargin=1.2cm]
-  \item Le Chapitre~\ref{ch:contexte} décrit TunisPack Industries, l'audit du \acrshort{si}, les flux, les cas d'utilisation \acrshort{uml} et les exigences.
-  \item Le Chapitre~\ref{ch:conception} présente l'architecture à quatre couches, le modèle en étoile à six grains et les choix techniques.
-  \item Le Chapitre~\ref{ch:implementation} détaille les scripts Power Query M, les formules \acrshort{dax} et le tableau de bord.
-  \item Le Chapitre~\ref{ch:resultats} expose les résultats du nettoyage, les \acrshort{kpi} par domaine, la discussion corrélation vs causalité et les limites.
-  \item Le Chapitre~\ref{ch:conclusion} dresse le bilan des objectifs, le plan \acrshort{pdca}, le chiffrage indicatif et les prochaines étapes.
-\end{itemize}
+\section{Périmètre technique et état réel de l'implémentation}
+La chaîne s'appuie sur des fichiers \acrshort{csv} \acrshort{utf8} et l'écosystème Microsoft Power BI (Power Query M, modèle en étoile $1:*$, mesures \acrshort{dax} avec \texttt{DIVIDE()}). Sous Linux, l'équipe a généré et vérifié les jeux de données (\texttt{04\_Donnees/}), les scripts Power Query (\texttt{03\_Dashboard/Power\_Query\_Scripts.txt}), les formules \acrshort{dax} (\texttt{03\_Dashboard/DAX\_Measures.txt}), un prototype HTML interactif (\texttt{03\_Dashboard/Tableau\_de\_Bord\_TunisPack.html}) et cinq vues de maquette en thème clair. Power BI Desktop n'étant disponible que sous Windows, l'assemblage final du fichier binaire \texttt{.pbix} reste à exécuter sous Windows à l'aide du guide fourni (\texttt{05\_Documentation/Guide\_Installation.pdf}).

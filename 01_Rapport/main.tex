@@ -1,4 +1,4 @@
-\documentclass[12pt,oneside,a4paper]{book} % Format A4 conforme au template Main.tex
+\documentclass[11pt,oneside,a4paper]{book}
 
 \input{./AuxFiles/Packages}
 
@@ -9,149 +9,61 @@
 \Department[SI \& BI]{Systèmes d'Information et Économie Numérique}
 \academicYear{2026--2027}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Type de rapport (branche standard 6 chapitres activée)
-%\EnPlagReport
-%\DTLProject
-%\IDPProject
-%\InternProject
 \MinorProject
-
-%\pgProgram%
 \MastersIn[ESEN]{École Supérieure d'Économie Numérique}
 \pgProgramName{Information and Digital Systems Management}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Détails des étudiants (Groupe TunisPack)
+%% Étudiants (Groupe TunisPack)
 \stuNameA{Med Aziz Tabakh}
-\stuUSNA{Groupe TunisPack · Membre 1}
 \stuNameB{Wissal Jaafer}
-\stuUSNB{Groupe TunisPack · Membre 2}
 \stuNameC{Ikbel Matmati}
-\stuUSNC{Groupe TunisPack · Membre 3}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Encadrement académique
-\guideNameA{Mme Ibtihel Jlassi}
-\guideDesignationA{Enseignante encadrante}
-\guideDeptA[SI]{Information and Digital Systems Management}
-\guideOrgA{ESEN Manouba}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Membres du jury / Coordination (adapté au contexte ESEN)
-\panelMemberNameA{Jury Académique ESEN}
-\panelMemberDesigA{Évaluation de soutenance}
-\panelMemberDeptA[SI]{École Supérieure d'Économie Numérique}
-
-\projectCoOrdNameA{Direction de l'ESEN Manouba}
-\projectCoOrdDesigA{Université de la Manouba}
-\projectCoOrdDeptA[ESEN]{Manouba, Tunisie}
-
-\internCoOrdNameA{Mme Ibtihel Jlassi}
-\internCoOrdDesigA{Responsable du module}
-\internCoOrdDeptA[SI]{ESEN Manouba}
-
-\HOD{Département SI, ESEN}
-\Principal{Direction, ESEN Manouba}
-\DeanAcademics{Université de la Manouba}
-\VicePrincipal{ESEN Manouba}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% QR URL (optionnel)
-\QRurl{}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Glossaires & Acronymes
-\newglossary[sym]{symbolList}{sym1}{sym2}{Liste des Symboles}
 \makeglossaries
 \loadglsentries{./AuxFiles/Glossaries}
 \renewcommand{\glspostdescription}{}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Bibliographie (Biblatex style IEEE conforme au template)
-\usepackage[backend=bibtex,style=ieee]{biblatex}
-\addbibresource{./AuxFiles/ProjectBib.bib}
 
 \begin{document}
 \selectlanguage{french}
 \maketitle
 
 \newpage
-\ifDrf
-% Mode vérification plagiat : omet attestation, déclaration, remerciements et sommaire
-\else
-\begin{spacing}{1.5}
-\input{./CoverPages/Certificate}
-\ifINT
-\else
-\newpage
-\input{./CoverPages/Declaration}
-\fi
-\newpage
-\input{./CoverPages/Ack}
-\newpage
-\pagenumbering{roman}
-\chapter*{Résumé et Abstract}
-\addcontentsline{toc}{chapter}{Résumé et Abstract}
-\input{./CoverPages/Abstract}
-\end{spacing}
-
-\newpage
-\pagestyle{fplain}
-\begin{spacing}{1.5}
-  \tableofcontents
-\end{spacing}
-\newpage
-\begin{spacing}{1.5}
-  \cleardoublepage
-  \addcontentsline{toc}{chapter}{\listfigurename}
-  \listoffigures
-\end{spacing}
-\newpage
-\begin{spacing}{1.5}
-  \cleardoublepage
-  \addcontentsline{toc}{chapter}{\listtablename}
-  \listoftables
-\end{spacing}
-\newpage
-\printglossary[type=\acronymtype, title={Liste des Abréviations}, toctitle={Liste des Abréviations}]
-\newpage
-\printglossary[type=symbolList, title={Liste des Symboles}, toctitle={Liste des Symboles}]
-\fi
-
-\mainmatter
 \pagestyle{mplain}
-\glsresetall
-\begin{spacing}{1.5}
+\pagenumbering{arabic}
+\begin{spacing}{1.35}
 
-% Chapitre 1 : Introduction générale
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+\input{./CoverPages/Abstract}
+
+\newpage
+\tableofcontents
+
+\glsresetall
+
+% 1 : Introduction et problématique
 \input{./chapters/chapter1_introduction}
 
-% Chapitre 2 : Contexte et analyse des besoins
+% 2 : Contexte et analyse du système existant
 \input{./chapters/chapter2_context_requirements}
 
-% Chapitre 3 : Conception et architecture
+% 3 : Architecture et modèle de données
 \input{./chapters/chapter3_design_architecture}
 
-% Chapitre 4 : Implémentation
+% 4 : Implémentation Power Query, DAX et tableau de bord
 \input{./chapters/chapter4_implementation}
 
-% Chapitre 5 : Résultats, tests et évaluation
+% 5 : Résultats et diagnostic
 \input{./chapters/chapter5_results_evaluation}
 
-% Chapitre 6 : Conclusion et perspectives
+% 6 : Plan d'action et conclusion
 \input{./chapters/chapter6_conclusion_future}
 
-% Annexes
+% Annexe
 \appendix
 \input{./chapters/appendix}
 
-\backmatter
-\ifDrf
-\else
-\clearpage
-\addcontentsline{toc}{chapter}{Bibliographie}
-\printbibliography[title={Bibliographie}]
-\fi
 \end{spacing}
 \end{document}

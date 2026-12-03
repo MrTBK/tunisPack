@@ -1,78 +1,47 @@
 % ==============================================================================
-% Chapitre 6 — Conclusion et perspectives
+% Chapitre 6 — Plan d'action, limites et conclusion
 % ==============================================================================
-\chapter{Conclusion et perspectives}
+\chapter{Plan d'action et conclusion}
 \label{ch:conclusion}
 
-\section{Synthèse des réalisations et atteinte des objectifs}
-Nous avons livré une chaîne de pilotage Power BI complète pour \textbf{TunisPack Industries} répondant aux quatre objectifs du Chapitre~\ref{ch:intro} :
-\begin{enumerate}[leftmargin=1.2cm]
-  \item L'audit \acrshort{si} cartographie les sept acteurs, les six flux (\texttt{F1}--\texttt{F6}) et les quatre familles d'erreurs, sans données nominatives selon la loi organique n\textsuperscript{o}~2004-63 \cite{tunisie_loi_2004_63}.
-  \item Power Query (M) bloque $28$ erreurs et corrige $20$ formats sur $4\,195$ lignes brutes, portant la qualité des $4\,167$ lignes chargées à $100,00\,\%$.
-  \item Le modèle en étoile sépare six grains de faits autour de six dimensions, intègre le calendrier machine ($31\,744\text{ h}$) et protège douze mesures \acrshort{dax} via \texttt{DIVIDE()}.
-  \item Le tableau de bord à cinq pages en thème clair isole les écarts locaux sur \texttt{M04}, \texttt{L2}, \texttt{A02}/\texttt{A15} et \texttt{F04}/\texttt{F07}.
-\end{enumerate}
-
-\section{Plan d'action priorisé et conduite du changement PDCA}
-Cinq actions classées par matrice Effort/Impact corrigent les causes racines sur six mois (Figure~\ref{fig:matrice_prio}, Tableau~\ref{tab:plan_actions}) :
-\begin{enumerate}[leftmargin=1.2cm]
-  \item Mois 1 : verrouiller les saisies Excel (listes contrôlées, dates ISO, règles PQ) pour atteindre $0$ erreur bloquante.
-  \item Mois 1--2 : relever le stock de sécurité sur \texttt{A02}/\texttt{A15} et réallouer $40\,\%$ des volumes de \texttt{F04}/\texttt{F07} vers \texttt{F01}/\texttt{F03}/\texttt{F06}.
-  \item Mois 2--4 : standardiser les moules de \texttt{L2} (\texttt{P01}/\texttt{P03}) avec contrôle première pièce pour ramener le rebut sous $2,8\,\%$.
-  \item Mois 3 : lancer un plan préventif mensuel sur \texttt{M04} (hydraulique, refroidissement, kit joints \texttt{A15}) pour remonter la disponibilité à $\ge 92\,\%$.
-  \item Mois 3--6 : abaisser les plafonds sur \texttt{A04}/\texttt{A06}, nommer un responsable données par service et tenir un comité \acrshort{pdca} mensuel.
-\end{enumerate}
+\section{Plan d'action priorisé}
+Cinq actions concrètes classées par matrice Effort/Impact (Figure~\ref{fig:matrice_prio}, Tableau~\ref{tab:plan_actions}) ciblent directement les écarts mesurés au Chapitre~\ref{ch:resultats} :
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.92\textwidth]{fig15_matrice_priorisation.png}
-  \caption{Matrice de priorisation Effort / Impact des cinq recommandations TunisPack Industries.}
+  \caption{Matrice Effort / Impact des cinq actions proposées.}
   \label{fig:matrice_prio}
 \end{figure}
 
 \begin{table}[H]
   \centering
-  \caption{Plan d'action priorisé, responsables, délais et \acrshort{kpi} cibles.}
+  \caption{Plan d'action priorisé, responsables, délais et KPI visés.}
   \label{tab:plan_actions}
   \scriptsize
-  \begin{tabularx}{\textwidth}{@{}p{1.6cm}p{2.7cm}Xp{2.0cm}p{2.1cm}@{}}
+  \begin{tabularx}{\textwidth}{@{}p{1.8cm}p{3.0cm}Xp{2.3cm}p{2.5cm}@{}}
     \toprule
-    \textbf{Priorité} & \textbf{Constat mesuré} & \textbf{Action corrective} & \textbf{Resp. / Délai} & \textbf{KPI cible} \\
+    \textbf{Priorité} & \textbf{Problème identifié} & \textbf{Action corrective} & \textbf{Resp. / Délai} & \textbf{KPI cible} \\
     \midrule
-    \textbf{P1 · Quick Win} & Qualité brute $99,33\,\%$ ($28$ bloq., $20$ min.) & Listes contrôlées Excel, dates ISO, champs obligatoires et règles PQ & Analyste BI \& Services (M1) & Qualité $= 100\,\%$ ($0$ bloq.) \\
-    \textbf{P1 · Urgent} & Ruptures \texttt{A02}/\texttt{A15} ; OTIF \texttt{F04}/\texttt{F07} & Rehausser stock sécurité \texttt{A02}/\texttt{A15} ; réallouer $40\,\%$ vers \texttt{F01}/\texttt{F03}/\texttt{F06} & Achats \& Magasin (M1--M2) & $0$ rupture ; OTIF $\ge 90\,\%$ \\
-    \textbf{P2 · Structurant} & \texttt{M04} $= 523,4\text{ h}$ arrêt, Dispo $86,81\,\%$ & Préventif mensuel \texttt{M04} (hydraulique/refroid.) + kit joints \texttt{A15} & Maintenance (M3) & Dispo \texttt{M04} $\ge 92\,\%$, MTTR $\le 4\text{ h}$ \\
-    \textbf{P2 · Qualité} & Rebut \texttt{L2} $3,79\,\%$ ; $78,9\,\%$ sur $3$ causes & Standardiser T\textsuperscript{o}/pression moules \texttt{P01}/\texttt{P03} et contrôle 1\textsuperscript{re} pièce & Qualité \& Chef L2 (M2--M4) & Rebut \texttt{L2} $\le 2,8\,\%$, NC $\le 2,5\,\%$ \\
-    \textbf{P3 · Gouvernance} & Surstocks \texttt{A04}/\texttt{A06} ; moyennes lissées & Réajuster plafonds \texttt{A04}/\texttt{A06} ; nommer 1 \textit{data owner}/service ; comité PDCA & Direction \& Chefs (M3--M6) & Rotation $4$--$6\text{ /an}$, adopt. $\ge 90\,\%$ \\
+    \textbf{P1 · Rapide} & $28$ err. bloq., $20$ formats & Listes déroulantes Excel, dates ISO et champs obligatoires & Analyste BI (M1) & \texttt{KPI10} Validité $= 100\,\%$ \\
+    \textbf{P1 · Urgent} & Ruptures \texttt{A02}/\texttt{A15} ; OTIF \texttt{F04}/\texttt{F07} & Relever stock sécurité \texttt{A02}/\texttt{A15} ; basculer $40\,\%$ vers \texttt{F01}/\texttt{F03}/\texttt{F06} & Achats \& Magasin (M1--M2) & $0$ rupture ; OTIF $\ge 90\,\%$ \\
+    \textbf{P2 · Machines} & \texttt{M04} $= 523,38\text{ h}$ d'arrêt & Contrôle préventif mensuel sur \texttt{M04} + kit joints \texttt{A15} & Maintenance (M3) & Dispo \texttt{M04} $\ge 92\,\%$, MTTR $\le 4\text{ h}$ \\
+    \textbf{P2 · Qualité} & Rebut \texttt{L2} $3,79\,\%$ ; \texttt{P01}--\texttt{P03} $>$ seuil & Standardiser T\textsuperscript{o}/pression des moules \texttt{P01}, \texttt{P02}, \texttt{P03} & Qualité \& Chef L2 (M2--M4) & Rebut \texttt{L2} $\le 2,8\,\%$, NC $\le$ seuils produit \\
+    \textbf{P3 · Stocks} & Surstocks \texttt{A04}/\texttt{A06} ; moyennes & Baisser les seuils maxi \texttt{A04}/\texttt{A06} et suivi mensuel par ligne & Direction (M3--M6) & Rotation $6,0\text{ /an}$ (zone $4$--$10$) \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\section{Estimation financière indicative (hypothèse pédagogique)}
-Le Tableau~\ref{tab:roi_indicatif} estime l'ordre de grandeur budgétaire pour redresser \texttt{M04} et \texttt{L2}. Un devis technique réel lors du pilote terrain devra valider ces montants avant engagement.
+\section{Conclusion, limites et perspectives}
+Ce projet livre une chaîne de données complète pour TunisPack Industries : des exports \acrshort{csv} \acrshort{utf8} normalisés par Power Query M ($4\,195$ lignes brutes $\rightarrow$ $4\,167$ lignes conformes aux règles implémentées), un modèle en étoile à six tables de faits évitant tout double comptage, douze mesures \acrshort{dax} protégées par \texttt{DIVIDE()}, et un prototype interactif à cinq pages en thème clair. L'analyse montre comment la désagrégation permet d'isoler la souffleuse \texttt{M04}, la ligne \texttt{L2} (\texttt{P01}, \texttt{P02}, \texttt{P03}), les fournisseurs \texttt{F04}/\texttt{F07} et les ruptures \texttt{A02}/\texttt{A15} derrière des moyennes usine apparemment conformes.
 
-\begin{table}[H]
-  \centering
-  \caption{Chiffrage financier indicatif du plan d'action (hypothèses pédagogiques).}
-  \label{tab:roi_indicatif}
-  \scriptsize
-  \begin{tabularx}{\textwidth}{@{}p{4.4cm}p{2.8cm}X@{}}
-    \toprule
-    \textbf{Poste financier} & \textbf{Montant simulé} & \textbf{Hypothèse retenue} \\
-    \midrule
-    Investissement initial (Année 0) & $38\,500\text{ TND}$ & Gabarits/formation ($3\,500$) + révision \texttt{M04} \& kit \texttt{A15} ($28\,000$) + outillage \texttt{L2} ($7\,000$) \\
-    Coût annuel récurrent & $6\,000\text{ TND/an}$ & Pièces d'usure et main-d'œuvre préventive mensuelle sur \texttt{M04} \\
-    Gains bruts annuels estimés & $65\,500\text{ TND/an}$ & Baisse simulée de $45\,\%$ des arrêts \texttt{M04} ($\approx 47\,500$) + réduction rebuts \texttt{L2} ($\approx 18\,000$) \\
-    \textbf{Gain net / Payback / ROI 3 ans / VAN} & \textbf{59\,500 TND/an · 0,65 an} & \textbf{ROI 3 ans : 363,6\,\% · VAN (10\,\%) : +109\,471 TND} (à valider par pilote réel) \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+Trois limites encadrent le travail : (1) le cas et les données 2025 (graine \texttt{20250101}) sont entièrement simulés ; (2) le modèle achats ne suit qu'une date de réception finale par ligne de commande (sans découpage multi-livraisons) ; (3) l'interface livrée sous Linux est un prototype HTML et des vues de maquette, l'assemblage final du fichier binaire \texttt{.pbix} nécessitant Power BI Desktop sous Windows. Une version future devra assembler ce fichier \texttt{.pbix} sur des relevés réels d'atelier et ajouter une table d'événements pour suivre les livraisons partielles multiples.
 
-\section{Difficultés rencontrées, leçons apprises et perspectives}
-Séparer six grains de faits incompatibles et construire un calendrier explicite d'ouverture machine ($31\,744\text{ h}$) ont demandé le plus d'ajustements techniques. Sans la mise en quarantaine dans Power Query, les $28$ erreurs bloquantes auraient faussé les taux de rebut, le \acrshort{mttr} et l'\acrshort{otif}.
-
-Deux suites immédiates prolongent ce travail :
+\section*{Références techniques}
 \begin{enumerate}[leftmargin=1.2cm]
-  \item Assembler le fichier \texttt{.pbix} sous Windows Power BI Desktop et lancer un pilote \acrshort{pdca} de trois mois sur \texttt{L2} et \texttt{M04} avec des relevés réels.
-  \item Ajouter une table d'événements de livraisons partielles multiples pour suivre les reliquats commande par commande.
+  \item Microsoft Learn, \textit{Understand star schema and the importance for Power BI}, 2025. \url{https://learn.microsoft.com/en-us/power-bi/guidance/star-schema}
+  \item Microsoft Learn, \textit{Power Query M formula language reference}, 2025. \url{https://learn.microsoft.com/en-us/powerquery-m/}
+  \item Microsoft Learn, \textit{Data Analysis Expressions (DAX) Reference (DIVIDE, CALCULATE, SUMX)}, 2025. \url{https://learn.microsoft.com/en-us/dax/}
+  \item R. Kimball et M. Ross, \textit{The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling}, 3\textsuperscript{e} éd., John Wiley \& Sons, 2013.
+  \item M. Russo et A. Ferrari, \textit{The Definitive Guide to DAX}, 2\textsuperscript{e} éd., Microsoft Press, 2019.
 \end{enumerate}

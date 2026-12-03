@@ -277,6 +277,7 @@ let
         }
     ),
     AjoutExclues = Table.AddColumn(Tableau, "LignesBloquantesExclues", each [LignesBrutes] - [LignesNettoyees], Int64.Type),
-    AjoutTaux = Table.AddColumn(AjoutExclues, "TauxErreurBloquanteAvant", each [LignesBloquantesExclues] / [LignesBrutes], Percentage.Type)
+    AjoutValidite = Table.AddColumn(AjoutExclues, "TauxValiditeAvant", each [LignesNettoyees] / [LignesBrutes], Percentage.Type),
+    AjoutTaux = Table.AddColumn(AjoutValidite, "TauxErreurBloquanteAvant", each [LignesBloquantesExclues] / [LignesBrutes], Percentage.Type)
 in
     AjoutTaux

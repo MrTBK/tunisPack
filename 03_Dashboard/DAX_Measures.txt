@@ -223,9 +223,19 @@ DIVIDE(
     BLANK()
 )
 
-// --- 6. QUALITÉ DES DONNÉES ---
+// --- 6. QUALITÉ DES DONNÉES (KPI 10 : Taux de validité des données, cible = 100,00 %) ---
 Total enregistrements bruts = SUM('SYNTHÈSE_QUALITÉ_DONNÉES'[LignesBrutes])
+Total enregistrements valides = SUM('SYNTHÈSE_QUALITÉ_DONNÉES'[LignesNettoyees])
 Erreurs bloquantes avant nettoyage = SUM('SYNTHÈSE_QUALITÉ_DONNÉES'[LignesBloquantesExclues])
-Taux qualité des données avant =
+
+// Taux de validité avant Power Query : (4 195 - 28) / 4 195 = 99,33 %
+Taux validité des données avant =
 DIVIDE([Total enregistrements bruts] - [Erreurs bloquantes avant nettoyage], [Total enregistrements bruts], BLANK())
-Erreurs après nettoyage = 0
+
+// Taux de validité après Power Query (sur les lignes retenues dans le modèle) : 4 167 / 4 167 = 100,00 %
+Taux validité des données après =
+DIVIDE([Total enregistrements valides], [Total enregistrements bruts] - [Erreurs bloquantes avant nettoyage], BLANK())
+
+// Complément (taux d'erreur bloquante avant = 0,67 %, après = 0,00 %)
+Taux erreur bloquante avant =
+DIVIDE([Erreurs bloquantes avant nettoyage], [Total enregistrements bruts], BLANK())

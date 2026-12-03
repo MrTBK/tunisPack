@@ -434,7 +434,7 @@
           <span class="pill bad">RUPTURE</span>
         </div>
         <div class="alert-item">
-          <div><strong>Qualité P03 & P01</strong><span class="det">Non-conformité 3,44 % (P03) et 3,05 % (P01) (&gt; 2,5 %)</span></div>
+          <div><strong>Qualité L2 (P01, P02, P03)</strong><span class="det">NC 3,05 % (P01), 2,55 % (P02) &gt; 2,5 % · 3,44 % (P03) &gt; 3,0 %</span></div>
           <span class="pill warn">VIGILANCE</span>
         </div>
         <div class="synth-box">
@@ -589,7 +589,7 @@
             <td>Analyste BI & Services</td>
             <td>1 mois</td>
             <td>0 erreur bloquante ; fin des ressaisies</td>
-            <td><strong>Qualité = 100 %</strong></td>
+            <td><strong>KPI10 Validité = 100 %</strong></td>
           </tr>
           <tr>
             <td><span class="pill bad">P1 · Urgent</span></td>
@@ -612,7 +612,7 @@
           <tr>
             <td><span class="pill warn">P2 · Qualité</span></td>
             <td class="num">Rebut L2 3,79 % ; 78,9 % défauts (3 causes)</td>
-            <td>Standardiser T°/pression moules P01/P03 et contrôle 1ère pièce systématique</td>
+            <td>Standardiser T°/pression moules L2 (P01, P02, P03) et contrôle 1ère pièce</td>
             <td>Qualité & Chef L2</td>
             <td>2–4 mois</td>
             <td>Rebut L2 ≤ 2,8 % ; baisse non-conformités</td>
@@ -625,7 +625,7 @@
             <td>Direction & Chefs</td>
             <td>3–6 mois</td>
             <td>Réduction BFR et pilotage pérenne</td>
-            <td><strong>Rotation 4–6/an ; Adoption ≥ 90 %</strong></td>
+            <td><strong>Rotation 6,0 /an (zone 4–10) ; Adoption ≥ 90 %</strong></td>
           </tr>
         </tbody>
       </table>
@@ -969,7 +969,7 @@ function renderAll() {
     kpiCard("Valeur Stock (31/12)", fmtInt(k6.val_stock_cloture_tnd) + " TND", `Moy. : ${fmtInt(k7.stock_moy_tnd)} TND`, "warn", "Surstock A04/A06") +
     kpiCard("Articles Sous Seuil", `${k6.nb_sous_seuil} / ${k6.den} (${fmtDec(k6.valeur,1)} %)`, "A02 (HDPE) & A15 (Joint)", "bad", "Cible ≤ 10 %") +
     kpiCard("Incidents de Rupture", k6.nb_rupture + " ruptures", "Stock ≤ 0 au 31/12/2025", "bad", "Cible : 0") +
-    kpiCard("Rotation des Stocks", fmtDec(k7.valeur) + " tours/an", "Calcul homogène en TND", "ok", "A15 : 9,12/an") +
+    kpiCard("Rotation des Stocks", fmtDec(k7.valeur) + " tours/an", "Calcul homogène en TND", k7.valeur >= 4 ? "ok" : "warn", "Cible : 6,0 /an (4–10)") +
     kpiCard("OTIF Fournisseurs", fmtDec(pctOTIF) + " %", `Ponctualité : ${fmtDec(pctPonc)} %`, pctOTIF >= 90 ? "ok" : "bad", fF === "ALL" ? "F04 : 44,68 %" : fF);
 
   document.getElementById("sub-p4-comp").textContent = `Complétude des quantités commandées sur la sélection : ${fmtDec(compPct)} %`;
@@ -1053,7 +1053,7 @@ function renderAll() {
     kpiCard("Doublons Supprimés", String(dt.doublons), "Clés primaires exactes", "ok", "0 résiduel") +
     kpiCard("Valeurs Manquantes", String(dt.manquantes), "Complétées « Non renseigné »", "ok", `${dt.format_casse} formats corr.`) +
     kpiCard("Erreurs Invalides", String(dt.invalides_bloquantes), "Mises en quarantaine PQ", "bad", "Règles R01–R08") +
-    kpiCard("Qualité Avant → Après", fmtDec(k10.qualite_avant_pct) + " %", `Erreur avant : ${fmtDec(k10.valeur)} %`, "ok", "100,00 % après");
+    kpiCard("Validité Données (KPI10)", fmtDec(k10.qualite_avant_pct) + " %", `Rejetées avant PQ : ${dt.doublons + dt.invalides_bloquantes} (${fmtDec(k10.valeur)} %)`, "ok", "100,00 % après PQ (cible 100 %)");
 
   const dqRows = DB.resume.qualite_donnees_synthese.map(x => `<tr>
     <td><strong>${x.Table}</strong></td>

@@ -1,33 +1,34 @@
 % ==============================================================================
-% Chapitre 5 — Résultats, tests et évaluation
+% Chapitre 5 — Résultats et diagnostic
 % ==============================================================================
-\chapter{Résultats, tests et évaluation}
+\chapter{Résultats et diagnostic}
 \label{ch:resultats}
 
-\section{Méthodologie de vérification et tests qualité des données}
-Power Query intercepte $28$ erreurs bloquantes ($0,67\,\%$ : $9$ doublons exacts et $19$ violations métier ou clés orphelines) et normalise $20$ anomalies mineures ($5$ valeurs manquantes et $15$ casses ou formats de dates) sur $4\,195$ lignes brutes. La qualité passe de $99,33\,\%$ à $100,00\,\%$ sur les $4\,167$ lignes chargées (Figure~\ref{fig:qualite_donnees}, Tableau~\ref{tab:audit_qualite}).
+\section{Qualité des données après nettoyage (KPI10)}
+Sur $4\,195$ lignes brutes issues des cinq journaux sources, Power Query rejette $28$ erreurs bloquantes ($0,67\,\%$) et normalise $20$ anomalies mineures en place, portant le taux de validité (\texttt{KPI10}) de $99,33\,\%$ avant nettoyage à $100,00\,\%$ sur les $4\,167$ lignes chargées dans le modèle en étoile (Figure~\ref{fig:qualite_donnees}, Tableau~\ref{tab:audit_qualite}).
 
-Deux vérifications valident ces chiffres :
-\begin{enumerate}[leftmargin=1.2cm]
-  \item Le script \texttt{04\_Donnees/reconcilier\_et\_exporter.py} reproduit les $10$ règles Power Query M sur les $4\,195$ lignes et écrit le journal dans \texttt{Audit\_Qualite\_Donnees.xlsx}.
-  \item L'équipe contrôle les sommes, dénominateurs et exclusions \acrshort{dax} (pannes en cours, commandes annulées ou promises en janvier 2026) entre la maquette HTML, les visuels PNG et \texttt{Resume\_metriques\_reconciliees.json}.
-\end{enumerate}
+Il convient de distinguer clairement la nature de ces traitements :
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Lignes rejetées ($28$ bloquantes) :} $9$ doublons exacts de clé primaire supprimés via \texttt{Table.Distinct}, et $19$ lignes invalides mises à l'écart (clés étrangères orphelines ou violations de règles métier telles que $Q_{\text{reb}} > Q_{\text{fab}}$, $Q_{\text{déf}} > Q_{\text{ctrl}}$, valeurs négatives ou dates hors exercice 2025).
+  \item \textbf{Anomalies mineures corrigées ($20$ en place) :} $5$ champs texte optionnels manquants remplacés par \texttt{« Non renseigné »} (\texttt{Poste}, \texttt{CauseDéfaut}, \texttt{CausePanne}), et $15$ corrections de format (espaces superflus, casses mixtes et dates \texttt{JJ/MM/AAAA} converties en \texttt{AAAA-MM-JJ}).
+  \item \textbf{Portée du taux de $100,00\,\%$ :} cette validité signifie que les $4\,167$ lignes retenues respectent intégralement les règles structurelles et métier implémentées dans Power Query. Elle ne garantit pas à elle seule l'exactitude sémantique d'une saisie terrain restée dans les bornes autorisées (par exemple une erreur de comptage ou un motif non renseigné).
+\end{itemize}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.98\textwidth]{fig09_qualite_donnees.png}
-  \caption{Résultats de l'audit qualité (\acrshort{kpi}~10) : taux d'erreurs bloquantes par table et typologie des $48$ anomalies.}
+  \includegraphics[width=\textwidth]{fig09_qualite_donnees.png}
+  \caption{Taux de validité des données avant Power Query (\acrshort{kpi}~10) et répartition des $48$ anomalies.}
   \label{fig:qualite_donnees}
 \end{figure}
 
 \begin{table}[H]
   \centering
-  \caption{Bilan quantitatif du nettoyage par table source (avant et après Power Query).}
+  \caption{Bilan quantitatif du nettoyage par fichier source.}
   \label{tab:audit_qualite}
   \scriptsize
   \begin{tabularx}{\textwidth}{@{}Xrrrrrrrr@{}}
     \toprule
-    \textbf{Table source} & \textbf{Brutes} & \textbf{Dbl.} & \textbf{Manq.} & \textbf{Inval.} & \textbf{Fmt.} & \textbf{Nettoyées} & \textbf{Qual. Avant} & \textbf{Qual. Après} \\
+    \textbf{Table source} & \textbf{Brutes} & \textbf{Dbl.} & \textbf{Manq.} & \textbf{Inval.} & \textbf{Fmt.} & \textbf{Retenues} & \textbf{Validité Avant} & \textbf{Validité Après} \\
     \midrule
     \texttt{Production.csv} & 1\,248 & 3 & 2 & 6 & 4 & 1\,239 & $99,28\,\%$ & $100,00\,\%$ \\
     \texttt{Qualite.csv} & 621 & 2 & 2 & 4 & 3 & 615 & $99,03\,\%$ & $100,00\,\%$ \\
@@ -35,72 +36,75 @@ Deux vérifications valident ces chiffres :
     \texttt{Commandes\_Fournisseurs.csv} & 433 & 1 & 0 & 3 & 3 & 429 & $99,08\,\%$ & $100,00\,\%$ \\
     \texttt{Mouvements\_Stock.csv} & 1\,662 & 2 & 0 & 3 & 3 & 1\,657 & $99,70\,\%$ & $100,00\,\%$ \\
     \midrule
-    \textbf{TOTAL FAITS ÉVALUÉS} & \textbf{4\,195} & \textbf{9} & \textbf{5} & \textbf{19} & \textbf{15} & \textbf{4\,167} & $\mathbf{99,33\,\%}$ & $\mathbf{100,00\,\%}$ \\
+    \textbf{TOTAL FAITS} & \textbf{4\,195} & \textbf{9} & \textbf{5} & \textbf{19} & \textbf{15} & \textbf{4\,167} & $\mathbf{99,33\,\%}$ & $\mathbf{100,00\,\%}$ \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\section{Résultats consolidés vs cibles : le biais des moyennes}
-Les moyennes usine atteignent les cibles en 2025 ($95,98\,\%$ réalisation, $97,94\,\%$ conformité, $96,71\,\%$ disponibilité), mais la désagrégation par ligne, machine, article et fournisseur expose quatre points critiques (Figure~\ref{fig:catalogue_kpi}).
+\section{Moyennes globales vs détail par ligne (Production et Qualité)}
+À l'échelle de l'usine, les moyennes pondérées atteignent les cibles ($95,98\,\%$ de réalisation, $97,94\,\%$ de conformité, $96,71\,\%$ de disponibilité, Figure~\ref{fig:catalogue_kpi}). Toutefois, la désagrégation révèle quatre foyers de contre-performance.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{fig10_catalogue_kpi.png}
-  \caption{Synthèse des \acrshort{kpi} en pourcentage : réalisé 2025 face aux cibles pédagogiques.}
+  \caption{KPI globaux de l'usine en pourcentage face aux cibles fixées.}
   \label{fig:catalogue_kpi}
 \end{figure}
 
-\section{Analyse détaillée : Production et Qualité}
-La ligne \texttt{L2} chute à $92,75\,\%$ de réalisation ($2\,395,9\text{ pcs/h}$, $3,79\,\%$ de rebut) et reste sous $95\,\%$ de juin ($94,58\,\%$) à septembre ($94,20\,\%$), alors que \texttt{L1} ($97,54\,\%$, $3\,063,0\text{ pcs/h}$, $2,10\,\%$ rebut) et \texttt{L3} ($97,40\,\%$, $4\,152,4\text{ pcs/h}$, $2,11\,\%$ rebut) tiennent l'objectif (Figure~\ref{fig:perf_prod}, Tableau~\ref{tab:prod_qual_produit}). Au total, sur $1\,239$ ordres valides, l'usine produit $27\,700\,444$ pièces sur $28\,859\,400$ planifiées ($95,98\,\%$) en $9\,143,24\text{ h}$, soit $3\,029,6\text{ pcs/h}$ contre une cible de $3\,500\text{ pcs/h}$.
+Sur les $1\,239$ ordres de fabrication valides, l'usine produit $27\,700\,444$ pièces sur $28\,859\,400$ planifiées ($95,98\,\%$) en $9\,143,24\text{ h}$ ($3\,029,6\text{ pcs/h}$ contre une cible de $3\,500\text{ pcs/h}$). Alors que \texttt{L1} ($97,54\,\%$, $3\,063,0\text{ pcs/h}$, $2,10\,\%$ rebut) et \texttt{L3} ($97,40\,\%$, $4\,152,4\text{ pcs/h}$, $2,11\,\%$ rebut) tiennent l'objectif, la ligne \texttt{L2} chute à $92,75\,\%$ ($2\,395,9\text{ pcs/h}$, $3,79\,\%$ de rebut) et reste sous $95\,\%$ de juin ($94,58\,\%$) à septembre ($94,20\,\%$) (Figure~\ref{fig:perf_prod}, Tableau~\ref{tab:prod_qual_produit}).
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.98\textwidth]{fig11_perf_production.png}
-  \caption{Performance Production : volumes mensuels et comparaison des lignes \texttt{L1}, \texttt{L2} et \texttt{L3}.}
+  \includegraphics[width=\textwidth]{fig11_perf_production.png}
+  \caption{Production mensuelle et comparaison des lignes \texttt{L1}, \texttt{L2} et \texttt{L3}.}
   \label{fig:perf_prod}
 \end{figure}
 
 \begin{table}[H]
   \centering
-  \caption{Performance Production et Qualité désagrégée par produit fini (Exercice 2025).}
+  \caption{Résultats Production et Qualité par produit fini (2025).}
   \label{tab:prod_qual_produit}
   \scriptsize
-  \begin{tabularx}{\textwidth}{@{}lXrrrrrrr@{}}
+  \begin{tabularx}{\textwidth}{@{}lXrrrrrrrl@{}}
     \toprule
-    \textbf{Produit} & \textbf{Libellé} & \textbf{Planifié} & \textbf{Fabriqué} & \textbf{Réal.} & \textbf{Prod./h} & \textbf{Rebut} & \textbf{Inspecté} & \textbf{Défauts} \\
+    \textbf{Produit} & \textbf{Libellé} & \textbf{Planifié} & \textbf{Fabriqué} & \textbf{Réal.} & \textbf{Pcs/h} & \textbf{Rebut} & \textbf{Inspecté} & \textbf{Défauts} & \textbf{Seuil NC} \\
     \midrule
-    \texttt{P01} (L2) & Bouteille PET 1,5 L Eau & 4\,746\,300 & 4\,402\,263 & $92,75\,\%$ & 2\,491 & $3,80\,\%$ & 306\,170 & $3,05\,\%$ \\
-    \texttt{P02} (L2) & Bouteille PET 0,5 L Jus & 2\,194\,900 & 2\,035\,530 & $92,74\,\%$ & 2\,304 & $3,82\,\%$ & 155\,274 & $2,55\,\%$ \\
-    \texttt{P03} (L2) & Flacon HDPE 1 L Lait & 2\,216\,500 & 2\,056\,291 & $92,77\,\%$ & 2\,301 & $3,74\,\%$ & 128\,413 & $3,44\,\%$ \\
-    \texttt{P04} (L1) & Barquette PP 500 g & 5\,374\,200 & 5\,247\,867 & $97,65\,\%$ & 2\,868 & $2,14\,\%$ & 358\,836 & $1,66\,\%$ \\
-    \texttt{P05} (L1) & Pot Yaourt PS 125 g & 6\,289\,500 & 6\,129\,351 & $97,45\,\%$ & 3\,254 & $2,07\,\%$ & 410\,837 & $1,62\,\%$ \\
-    \texttt{P06} (L3) & Bouchon PEHD 28 mm & 8\,038\,000 & 7\,829\,142 & $97,40\,\%$ & 4\,152 & $2,11\,\%$ & 548\,708 & $1,63\,\%$ \\
+    \texttt{P01} (L2) & Bouteille PET 1,5 L Eau & 4\,746\,300 & 4\,402\,263 & $92,75\,\%$ & 2\,491 & $3,80\,\%$ & 306\,170 & $\mathbf{3,05\,\%}$ & $2,5\,\%$ \\
+    \texttt{P02} (L2) & Bouteille PET 0,5 L Jus & 2\,194\,900 & 2\,035\,530 & $92,74\,\%$ & 2\,304 & $3,82\,\%$ & 155\,274 & $\mathbf{2,55\,\%}$ & $2,5\,\%$ \\
+    \texttt{P03} (L2) & Flacon HDPE 1 L Lait & 2\,216\,500 & 2\,056\,291 & $92,77\,\%$ & 2\,301 & $3,74\,\%$ & 128\,413 & $\mathbf{3,44\,\%}$ & $3,0\,\%$ \\
+    \texttt{P04} (L1) & Barquette PP 500 g & 5\,374\,200 & 5\,247\,867 & $97,65\,\%$ & 2\,868 & $2,14\,\%$ & 358\,836 & $1,66\,\%$ & $3,0\,\%$ \\
+    \texttt{P05} (L1) & Pot Yaourt PS 125 g & 6\,289\,500 & 6\,129\,351 & $97,45\,\%$ & 3\,254 & $2,07\,\%$ & 410\,837 & $1,62\,\%$ & $2,5\,\%$ \\
+    \texttt{P06} (L3) & Bouchon PEHD 28 mm & 8\,038\,000 & 7\,829\,142 & $97,40\,\%$ & 4\,152 & $2,11\,\%$ & 548\,708 & $1,63\,\%$ & $2,0\,\%$ \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-En Qualité, les $615$ lots inspectés ($1\,908\,238$ pièces) comptent $39\,249$ défauts, soit $2,06\,\%$ de non-conformité ($97,94\,\%$ de conformité). La ligne \texttt{L2} concentre $44,3\,\%$ du rebut atelier ($321\,433$ pièces sur $726\,040$), et les produits \texttt{P03} ($3,44\,\%$) et \texttt{P01} ($3,05\,\%$) dépassent le seuil d'alerte de $2,5\,\%$. Trois causes expliquent $78,9\,\%$ des défauts sur le Pareto (Figure~\ref{fig:perf_qual}) : bavure de moulage ($14\,690$ pcs, $37,4\,\%$), épaisseur irrégulière ($10\,464$ pcs, $26,7\,\%$) et déformation thermique ($5\,819$ pcs, $14,8\,\%$).
+\noindent\textit{Note méthodologique :} l'ordre de fabrication \texttt{OF-2025-0046} du 16/01/2025 ($20\,900$ pièces planifiées, $19\,820$ fabriquées de \texttt{P03}) a été exécuté sur \texttt{L1} (\texttt{LigneID = L1}) bien que la ligne principale de \texttt{P03} soit \texttt{L2} dans \texttt{DIM\_PRODUIT}. Cela explique l'écart exact de $20\,900$ pièces planifiées entre les totaux par ligne (\texttt{L1} $= 11\,684\,600$ ; \texttt{L2} $= 9\,136\,800$) et la somme des produits affectés à leur ligne principale.
+
+En Qualité, les $615$ lots contrôlés ($1\,908\,238$ pièces inspectées, distincts du rebut atelier sur les $27,70\text{ M}$ pièces produites) comptent $39\,249$ pièces défectueuses, soit $2,06\,\%$ de non-conformité ($97,94\,\%$ de conformité). La ligne \texttt{L2} concentre $44,3\,\%$ du rebut atelier ($321\,433$ pièces sur $726\,040$), et \textbf{les trois produits de la ligne L2 dépassent tous leur seuil qualité spécifique} défini dans \texttt{DIM\_PRODUIT} : \textbf{P01} ($3,05\,\%$ pour un seuil de $2,5\,\%$, soit $+0,55\text{ pt}$), \textbf{P02} ($2,55\,\%$ pour un seuil de $2,5\,\%$, soit $+0,05\text{ pt}$) et \textbf{P03} ($3,44\,\%$ pour un seuil de $3,0\,\%$, soit $+0,44\text{ pt}$). À l'inverse, \texttt{P04} ($1,66\,\% \le 3,0\,\%$), \texttt{P05} ($1,62\,\% \le 2,5\,\%$) et \texttt{P06} ($1,63\,\% \le 2,0\,\%$) restent conformes. Trois causes expliquent $78,9\,\%$ des défauts sur le Pareto (Figure~\ref{fig:perf_qual}) : bavure de moulage ($14\,690$ pcs, $37,4\,\%$), épaisseur irrégulière ($10\,464$ pcs, $26,7\,\%$) et déformation thermique ($5\,819$ pcs, $14,8\,\%$).
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.98\textwidth]{fig12_perf_qualite.png}
-  \caption{Performance Qualité : comparaison rebut/défauts par produit et Pareto des causes.}
+  \includegraphics[width=\textwidth]{fig12_perf_qualite.png}
+  \caption{Rebuts ligne vs défauts contrôle face aux seuils par produit (\texttt{DIM\_PRODUIT}) et Pareto des défauts.}
   \label{fig:perf_qual}
 \end{figure}
 
-\section{Analyse détaillée : Maintenance et Machines}
-La souffleuse \textbf{M04} (2016) cause à elle seule $50,2\,\%$ des arrêts du parc : $61$ pannes correctives, $523,38\text{ h}$ d'arrêt, une disponibilité de $86,81\,\%$ (cible $\ge 90\,\%$), un \acrshort{mttr} de $6,21\text{ h}$ et $105\,751,11\text{ TND}$ de coût simulé, avec un pic en juillet ($176,83\text{ h}$) et août ($162,69\text{ h}$) (Figure~\ref{fig:perf_maint}, Tableau~\ref{tab:maint_machine}). Sur les $8$ machines ($31\,744\text{ h}$ d'ouverture), les $227$ interventions ($196$ correctives, $31$ préventives) cumulent $1\,042,89\text{ h}$ d'arrêt (disponibilité $96,71\,\%$), un \acrshort{mttr} de $3,96\text{ h}$ ($194$ pannes clôturées, $2$ en cours fin décembre) et $216\,785,24\text{ TND}$. Quatre pannes dominent : surchauffe moteur ($302,28\text{ h}$, $49$ cas), capteurs défaillants ($252,65\text{ h}$, $45$ cas), usure moule ($200,55\text{ h}$, $37$ cas) et fuites hydrauliques ($192,41\text{ h}$, $38$ cas).
+\section{Maintenance, Stocks et Fournisseurs}
+Sur les $8$ machines ($31\,744\text{ h}$ d'ouverture planifiées), les $227$ interventions nettoyées comprennent $31$ révisions préventives ($0\text{ h}$ d'arrêt non planifié) et $196$ pannes correctives cumulant $1\,042,89\text{ h}$ d'arrêt ($96,71\,\%$ de disponibilité) pour un coût simulé total de $216\,785,24\text{ TND}$. Le \acrshort{mttr} vaut $3,96\text{ h}$ ($767,92\text{ h}$ de réparation sur $194$ pannes correctives clôturées) : les $2$ pannes encore \textit{« En cours »} sur \texttt{M06} fin décembre ($10,38\text{ h}$ d'arrêt) sont incluses dans la disponibilité mais exclues du \acrshort{mttr} car leur durée finale de réparation vaut $0$.
+
+La souffleuse \textbf{M04} (mise en service en 2016) cause à elle seule $50,2\,\%$ des arrêts du parc : $61$ pannes, $523,38\text{ h}$ d'arrêt, $86,81\,\%$ de disponibilité (sous la cible de $90\,\%$), un \acrshort{mttr} de $6,21\text{ h}$ et $105\,751,11\text{ TND}$, avec un pic en juillet ($176,83\text{ h}$) et août ($162,69\text{ h}$) (Figure~\ref{fig:perf_maint}, Tableau~\ref{tab:maint_machine}).
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.98\textwidth]{fig13_perf_maintenance.png}
-  \caption{Performance Maintenance : concentration des arrêts sur \texttt{M04} et dégradation estivale.}
+  \includegraphics[width=\textwidth]{fig13_perf_maintenance.png}
+  \caption{Arrêts par machine et dégradation estivale sur \texttt{M04}.}
   \label{fig:perf_maint}
 \end{figure}
 
 \begin{table}[H]
   \centering
-  \caption{Criticité maintenance par machine classée par heures d'arrêt décroissantes.}
+  \caption{Classement des machines par heures d'arrêt.}
   \label{tab:maint_machine}
   \scriptsize
   \begin{tabularx}{\textwidth}{@{}lXrrrrr@{}}
@@ -119,21 +123,13 @@ La souffleuse \textbf{M04} (2016) cause à elle seule $50,2\,\%$ des arrêts du 
   \end{tabularx}
 \end{table}
 
-\section{Analyse détaillée : Stocks et Fournisseurs}
-Deux références critiques tombent en rupture totale ($\text{stock} = 0$, soit $13,33\,\%$ sous seuil) au \texttt{31/12/2025} : \texttt{A02} Résine HDPE et \texttt{A15} Joint haute pression buse, alors que $10$ articles sur $15$ sont en surstockage (Figure~\ref{fig:perf_stk}). \texttt{A06} rPET ($0,94\text{ tour/an}$) et \texttt{A04} PS choc ($1,36\text{ tour/an}$) immobilisent près de $393\text{ kTND}$, tirant la rotation globale à $2,56\text{ tours/an}$ (cible $6,0$) pour $984\,281,85\text{ TND}$ de stock de clôture (moyenne mensuelle $629\,810,64\text{ TND}$, consommation annuelle $1\,612\,321,45\text{ TND}$).
+Côté stocks, la valorisation en \acrshort{tnd} contourne l'hétérogénéité des unités physiques (kg, litre, pièce, rouleau). Au \texttt{31/12/2025}, deux articles critiques tombent en rupture totale ($\text{stock} = 0$, soit $13,33\,\%$ sous seuil) : \texttt{A02} Résine HDPE et \texttt{A15} Joint haute pression buse. Parallèlement, $10$ articles sur $15$ sont en surstock (\texttt{A06} rPET à $0,94\text{ tour/an}$, \texttt{A04} PS choc à $1,36\text{ tour/an}$), portant la valeur de clôture à $984\,281,85\text{ TND}$ (pour un stock moyen mensuel de $629\,810,64\text{ TND}$ et une consommation annuelle de $1\,612\,321,45\text{ TND}$), soit une rotation de $2,56\text{ tours/an}$ sous la cible de $6,0\text{ tours/an}$ (zone $4$--$10$).
 
-Côté achats, deux fournisseurs expliquent la baisse de l'\acrshort{otif} à $79,71\,\%$ ($330/414$, cible $\ge 90\,\%$) : \textbf{F04} Sfax Résines \& Dérivés ($44,68\,\%$ \acrshort{otif}, $23$ retards et $7$ partielles sur $47$ échues, fournisseur de \texttt{A02}) et \textbf{F07} Méditerranée Additifs ($53,33\,\%$ \acrshort{otif}, $15$ retards et $8$ partielles sur $45$ échues, fournisseur de \texttt{A15}). Sur les $429$ lignes nettoyées ($12$ annulées et $3$ promises en janvier 2026 exclues), la ponctualité vaut $79,90\,\%$ ($330/413$) et la satisfaction en quantité $98,45\,\%$.
+Côté achats, sur $429$ lignes de commande nettoyées, $12$ lignes annulées et $3$ lignes promises en janvier 2026 sont exclues, laissant $414$ lignes échues non annulées ($413$ réceptionnées et $1$ ligne \texttt{LC-0415} de \texttt{F07} encore en attente fin décembre). L'\acrshort{otif} atteint $79,71\,\%$ ($330/414$, cible $\ge 90\,\%$) et la ponctualité sur réceptions $79,90\,\%$ ($330/413$, cible $\ge 95\,\%$), pénalisés par \textbf{F04} ($44,68\,\%$ \acrshort{otif}, fournisseur de \texttt{A02}) et \textbf{F07} ($53,33\,\%$ \acrshort{otif}, fournisseur de \texttt{A15}) (Figure~\ref{fig:perf_stk}).
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.98\textwidth]{fig14_perf_stocks_otif.png}
-  \caption{Couverture des articles critiques au \texttt{31/12/2025} et taux \acrshort{otif} des $10$ fournisseurs.}
+  \includegraphics[width=\textwidth]{fig14_perf_stocks_otif.png}
+  \caption{État des stocks au \texttt{31/12/2025} et taux \acrshort{otif} des fournisseurs.}
   \label{fig:perf_stk}
 \end{figure}
-
-\section{Discussion transversale et limites}
-Les données croisées montrent deux chaînes d'incidents simultanées : le vieillissement de \texttt{M04} (2016) coïncide avec le pic d'arrêts de juin à août et la hausse des rebuts thermiques sur \texttt{L2} (\texttt{P01}, \texttt{P03}), tandis que la dépendance unique envers \texttt{F04} et \texttt{F07} provoque les ruptures sur \texttt{A02} et \texttt{A15}.
-
-\begin{acadbox}[esenAmber]{Prudence analytique : corrélation et limites}
-La coïncidence entre les pannes de \texttt{M04}, la chaleur d'été et les défauts thermiques sur \texttt{L2} montre une corrélation dans les données simulées. Seule une inspection mécanique sur site confirmerait le lien de cause à effet. Ce travail comporte trois limites : (1) les volumes, pannes, coûts et cibles sont simulés sous graine \texttt{20250101} ; (2) le modèle achats enregistre une seule réception finale par ligne de commande ; (3) l'assemblage du fichier \texttt{.pbix} exige Power BI Desktop sous Windows à partir des scripts validés sous Linux.
-\end{acadbox}

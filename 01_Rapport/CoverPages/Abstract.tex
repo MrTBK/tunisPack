@@ -1,24 +1,9 @@
 % ==============================================================================
-% CoverPages/Abstract.tex — Résumé (FR) & Abstract (EN) + Mots-clés
+% CoverPages/Abstract.tex — Résumé du projet
 % ==============================================================================
 
-\section*{Résumé}
-Ce projet audite le système d'information de \textbf{TunisPack Industries}, une PME tunisienne fictive de plasturgie ($\approx 80$ salariés, $3$ lignes, $8$ machines, $6$ produits finis, $15$ articles en stock et $10$ fournisseurs sur l'exercice simulé 2025, graine \texttt{20250101}). L'audit montre que cinq tableurs isolés créent des ressaisies manuelles, des casses mixtes et aucun lien analytique entre pannes, rebuts et ruptures de stock.
+Ce projet porte sur la conception d'une chaîne décisionnelle Power BI pour \textbf{TunisPack Industries}, une PME tunisienne fictive de plasturgie ($\approx 80$ salariés, $3$ lignes, $8$ machines, $6$ produits finis, $15$ articles en stock et $10$ fournisseurs sur l'exercice simulé 2025, graine \texttt{20250101}). Dans la situation initiale, les cinq services utilisent des tableurs isolés, ce qui entraîne des ressaisies manuelles, des formats hétérogènes et aucune vision croisée entre pannes, rebuts et ruptures de stock.
 
-Nous avons conçu une chaîne Power BI en quatre couches : extraction CSV UTF-8, nettoyage et quarantaine sous Power Query (langage M), modèle en étoile à six grains distincts et douze \acrshort{kpi} \acrshort{dax} protégés par \texttt{DIVIDE()}. Sur $4\,195$ lignes brutes, Power Query écarte $28$ erreurs bloquantes ($9$ doublons et $19$ violations métier) et corrige $20$ formats, portant la validité des $4\,167$ lignes chargées à $100,00\,\%$.
+Nous avons conçu et vérifié une architecture en quatre couches : extraction de fichiers CSV UTF-8, nettoyage automatisé sous Power Query (langage M), modèle en étoile à six tables de faits à grains distincts et douze indicateurs (\acrshort{kpi}) en \acrshort{dax} protégés par \texttt{DIVIDE()}. Sur $4\,195$ lignes brutes, Power Query rejette $28$ erreurs bloquantes ($9$ doublons et $19$ violations métier ou référentielles) et corrige $20$ anomalies mineures, portant le taux de validité des $4\,167$ lignes retenues à $100,00\,\%$ au regard des règles implémentées. La couche de restitution est livrée sous forme d'un prototype HTML interactif et de cinq captures de maquette en thème clair, tandis que l'assemblage final du fichier binaire \texttt{.pbix} reste à exécuter sous Windows Power BI Desktop.
 
-La désagrégation sur cinq pages corrige l'illusion des moyennes d'usine. Alors que la réalisation ($95,98\,\%$), la conformité ($97,94\,\%$) et la disponibilité ($96,71\,\%$) dépassent les cibles, le détail isole la souffleuse \textbf{M04} ($523,38\text{ h}$ d'arrêt, $50,2\,\%$ du parc, disponibilité $86,81\,\%$), la ligne \textbf{L2} ($92,75\,\%$ de réalisation, $3,79\,\%$ de rebut) et les fournisseurs \textbf{F04} ($44,68\,\%$ OTIF) et \textbf{F07} ($53,33\,\%$ OTIF), causes des ruptures fin décembre sur \textbf{A02} et \textbf{A15}. Un plan d'action \acrshort{pdca} en cinq priorités clôt l'étude.
-
-\vspace{0.3cm}
-\noindent\textbf{Mots-clés :} Business Intelligence, Audit SI, Qualité des données, Power Query (M), Modèle en étoile, DAX, Power BI, PDCA.
-
-\vspace{0.6cm}
-\section*{Abstract}
-This project audits the operational information system of \textbf{TunisPack Industries}, a fictional Tunisian plastics SME ($\approx 80$ staff, 3 lines, 8 machines, 6 finished products, 15 stock items, and 10 suppliers across simulated 2025, seed \texttt{20250101}). Five isolated spreadsheets cause manual re-entry, mixed letter cases, and blind spots across failures, scrap, and stockouts.
-
-We built a four-layer Power BI pipeline: UTF-8 CSV extraction, Power Query (M) cleaning with quarantine, a star schema separating six fact grains, and twelve DAX KPIs using \texttt{DIVIDE()}. Power Query removes $28$ blocking errors ($9$ duplicates and $19$ rule violations) and standardizes $20$ formatting issues across $4,195$ raw rows, reaching $100.00\,\%$ validity on $4,167$ loaded rows.
-
-Disaggregating the data across five light-theme pages corrects misleading plant averages. Plant attainment ($95.98\,\%$), conformity ($97.94\,\%$), and availability ($96.71\,\%$) meet targets, yet machine \textbf{M04} causes $523.38\text{ h}$ of downtime ($50.2\,\%$ of total, $86.81\,\%$ availability), line \textbf{L2} drops to $92.75\,\%$ attainment ($3.79\,\%$ scrap), and suppliers \textbf{F04} ($44.68\,\%$ OTIF) and \textbf{F07} ($53.33\,\%$ OTIF) trigger year-end stockouts on \textbf{A02} and \textbf{A15}. A five-step PDCA action plan addresses these bottlenecks.
-
-\vspace{0.3cm}
-\noindent\textbf{Keywords:} Business Intelligence, Information Systems Audit, Data Quality, Power Query M, Star Schema, DAX, Power BI, PDCA.
+L'analyse détaillée montre que les moyennes globales masquent des écarts locaux critiques. Bien que l'usine affiche $95,98\,\%$ de réalisation, $97,94\,\%$ de conformité et $96,71\,\%$ de disponibilité, la souffleuse \textbf{M04} concentre $523,38\text{ h}$ d'arrêt ($50,2\,\%$ du total, $86,81\,\%$ de disponibilité), la ligne \textbf{L2} chute à $92,75\,\%$ de réalisation ($3,79\,\%$ de rebut) avec ses trois produits (\textbf{P01} à $3,05\,\%$, \textbf{P02} à $2,55\,\%$ et \textbf{P03} à $3,44\,\%$) au-dessus de leurs seuils qualité, et les fournisseurs \textbf{F04} ($44,68\,\%$ OTIF) et \textbf{F07} ($53,33\,\%$ OTIF) expliquent les ruptures de fin d'année sur \textbf{A02} et \textbf{A15}. Un plan d'action priorisé en cinq axes clôt le rapport.

@@ -87,7 +87,7 @@
 }
 \fancypagestyle{mplain}{
   \fancyhf{}
-  \fancyhead[L]{\small\color{esenSlate}\itshape TunisPack Industries : Pilotage Décisionnel BI (Cas fictif 2025)}
+  \fancyhead[L]{\small\color{esenSlate}\itshape TunisPack Industries : Pilotage BI}
   \fancyhead[R]{\small\color{esenNavy}\nouppercase{\leftmark}}
   \fancyfoot[L]{\small\color{esenSlate}ESEN Manouba · 2026--2027}
   \fancyfoot[R]{\small\color{esenNavy}\bfseries\thepage}
@@ -195,41 +195,32 @@
 \newcommand{\VicePrincipal}[1]{\renewcommand{\@vp}{#1}}
 \newcommand{\@qrurl}{}\newcommand{\QRurl}[1]{\renewcommand{\@qrurl}{#1}}
 
-% Page de garde académique ESEN Manouba fidèle à la mise en page du template
+% Page de garde du rapport de projet (ESEN Manouba)
 \renewcommand{\maketitle}{
   \begin{titlepage}
     \thispagestyle{empty}
     \begin{center}
       {\small\bfseries\color{esenSlate} RÉPUBLIQUE TUNISIENNE · UNIVERSITÉ DE LA MANOUBA}\\[0.3cm]
-      {\Large\bfseries\color{esenNavy} ÉCOLE SUPÉRIEURE D'ÉCONOMIE NUMÉRIQUE (ESEN)}\\[0.15cm]
+      {\Large\bfseries\color{esenNavy} ÉCOLE SUPÉRIEURE D'ÉCONOMIE NUMÉRIQUE}\\[0.15cm]
       {\normalsize\color{esenBlue}\@deptLong\ (\@deptShort)}\\[0.6cm]
 
-      \includegraphics[width=3.2cm]{ESEN_Emblem.png}\\[0.5cm]
+      \includegraphics[width=6.2cm,keepaspectratio]{ESEN_Emblem.png}\\[0.6cm]
 
-      {\small\bfseries\color{esenBlue}\MakeUppercase{Projet Académique : \@subCode}}\\[0.25cm]
+      {\small\bfseries\color{esenBlue}\MakeUppercase{Projet de Module}}\\[0.25cm]
       \rule{\textwidth}{1.5pt}\\[0.45cm]
-      {\LARGE\bfseries\color{esenNavy}\@title}\\[0.35cm]
-      {\large\color{esenSlate} Cas TunisPack Industries (Données simulées 2025) : Audit SI, Qualité des Données et Pilotage Power BI}\\[0.35cm]
+      {\LARGE\bfseries\color{esenNavy}\@title}\\[0.45cm]
       \rule{\textwidth}{1.5pt}\\[0.6cm]
 
-      {\normalsize\itshape Rapport présenté en vue de la validation du module}\\[0.1cm]
-      {\normalsize\bfseries\color{esenNavy}\@pgProg}\\[0.6cm]
+      {\normalsize\itshape Rapport réalisé dans le cadre du module}\\[0.1cm]
+      {\normalsize\bfseries\color{esenNavy}\@pgProg}\\[0.7cm]
 
-      \begin{tcolorbox}[colback=esenLightBlue,colframe=esenBlue,width=0.92\textwidth,arc=3pt,boxrule=0.8pt]
+      \begin{tcolorbox}[colback=esenLightBlue,colframe=esenBlue,width=0.75\textwidth,arc=3pt,boxrule=0.8pt]
         \centering
-        {\bfseries\color{esenNavy} Équipe de réalisation : Groupe TunisPack}\\[0.2cm]
-        \begin{tabular}{ll}
-          \bfseries \@stuNameA & (\@stuUSNA) \\
-          \bfseries \@stuNameB & (\@stuUSNB) \\
-          \bfseries \@stuNameC & (\@stuUSNC) \\
-        \end{tabular}
+        {\bfseries\color{esenNavy} Équipe de réalisation : Groupe TunisPack}\\[0.3cm]
+        {\bfseries \@stuNameA}\\[0.15cm]
+        {\bfseries \@stuNameB}\\[0.15cm]
+        {\bfseries \@stuNameC}
       \end{tcolorbox}
-      \vspace{0.5cm}
-
-      {\normalsize\bfseries\color{esenNavy} Encadrement académique :}\\[0.15cm]
-      {\normalsize \@guideNameA, \@guideDesigA, \@guideOrgA}\\[0.5cm]
-
-      {\small\color{esenAmber}\bfseries Mention de transparence : Cas fictif, données synthétiques déterministes (Exercice 2025, graine 20250101).}\\[0.4cm]
 
       \vfill
       {\normalsize\bfseries\color{esenNavy} Année universitaire : \@acadYear}

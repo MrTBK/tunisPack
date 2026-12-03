@@ -1,79 +1,78 @@
 % ==============================================================================
-% Chapitre 3 — Conception et architecture
+% Chapitre 3 — Architecture et modèle de données
 % ==============================================================================
-\chapter{Conception et architecture}
+\chapter{Architecture et modèle de données}
 \label{ch:conception}
 
-\section{Architecture décisionnelle en quatre couches}
-L'architecture cible découpe le traitement en quatre couches indépendantes pour supprimer les ressaisies sans serveur externe (Figure~\ref{fig:arch_bi}) :
+\section{Architecture en quatre couches}
+La chaîne de traitement découpe le projet en quatre couches indépendantes (Figure~\ref{fig:arch_bi}) :
 \begin{enumerate}[leftmargin=1.2cm]
-  \item La couche Sources stocke les fichiers \acrshort{csv} \acrshort{utf8} bruts ($4\,195$ lignes de faits), six référentiels dimensionnels, le calendrier machines et les cibles \acrshort{kpi}.
-  \item La couche Préparation (\acrshort{etl} Power Query M) passe chaque source par une requête intermédiaire (\texttt{stg\_*}) non chargée afin de normaliser les formats, dédupliquer et bloquer les erreurs.
-  \item La couche Modèle \& Calcul héberge les six faits nettoyés ($4\,167$ lignes), la capacité mensuelle (\texttt{FAIT\_OUVERTURE\_MACHINE}), les six dimensions, \texttt{SYNTHÈSE\_QUALITÉ\_DONNÉES} et les mesures \acrshort{dax}.
-  \item La couche Restitution affiche cinq pages filtrées par des segments synchronisés en thème clair.
+  \item \textbf{Sources :} fichiers \acrshort{csv} \acrshort{utf8} bruts ($4\,195$ lignes de faits), six tables de dimensions, calendrier machine et cibles \acrshort{kpi}.
+  \item \textbf{Préparation (Power Query M) :} cinq requêtes intermédiaires (\texttt{stg\_*}) non chargées qui normalisent les formats, dédupliquent les clés et écartent les erreurs bloquantes.
+  \item \textbf{Modèle \& Calculs :} six tables de faits nettoyées ($4\,167$ lignes), \texttt{FAIT\_OUVERTURE\_MACHINE}, six dimensions, \texttt{SYNTHÈSE\_QUALITÉ\_DONNÉES} et $12$ indicateurs \acrshort{dax}.
+  \item \textbf{Restitution :} prototype interactif HTML et cinq vues de maquette en thème clair (prêts pour assemblage \texttt{.pbix} sous Windows Power BI Desktop).
 \end{enumerate}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.98\textwidth]{fig05_architecture_bi.png}
-  \caption{Architecture décisionnelle en quatre couches retenue pour TunisPack Industries.}
+  \includegraphics[width=\textwidth]{fig05_architecture_bi.png}
+  \caption{Architecture décisionnelle en quatre couches.}
   \label{fig:arch_bi}
 \end{figure}
 
-\section{Flux d'information et boucle de rétroaction PDCA}
-Six flux (\texttt{F1} à \texttt{F6}) relient l'atelier au pilotage mensuel (Figure~\ref{fig:flux_info}). Chaque semaine, les services déposent leurs saisies terrain (\texttt{F1}) dans un dossier partagé (\texttt{F2}), le sas Power Query filtre les anomalies (\texttt{F3}) et charge le modèle en étoile (\texttt{F4}). Les tableaux de bord (\texttt{F5}) orientent ensuite le comité mensuel \acrshort{pdca} (\texttt{F6}) qui corrige les erreurs directement dans les fichiers sources.
+Chaque semaine, les services déposent leurs fichiers dans un dossier partagé ; Power Query filtre les anomalies et alimente le modèle en étoile afin de guider les actions correctives sur le terrain (Figure~\ref{fig:flux_info}).
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.98\textwidth]{fig04_flux_information.png}
-  \caption{Cartographie des six flux d'information et boucle corrective \acrshort{pdca}.}
+  \includegraphics[width=\textwidth]{fig04_flux_information.png}
+  \caption{Flux d'information entre l'atelier et le pilotage mensuel.}
   \label{fig:flux_info}
 \end{figure}
 
-\section{Conception du modèle dimensionnel}
-Nous gardons les six tables de faits séparées, sans fusion en table plate, pour éviter tout produit cartésien et toute inflation des sommes \cite{kimball2013data,microsoft_star_schema}. Chaque table conserve son grain atomique :
+\section{Modèle en étoile à six tables de faits}
+Nous conservons les six tables de faits séparées (sans fusion en table plate) pour éviter tout produit cartésien et toute duplication des sommes lors des jointures [1, 4]. Chaque table garde son grain propre :
 \begin{itemize}[leftmargin=1.2cm]
   \item \texttt{FAIT\_PRODUCTION} ($1\,239$ lignes) : un ordre de fabrication journalier par poste, produit et ligne.
-  \item \texttt{FAIT\_QUALITÉ} ($615$ lignes) : un contrôle par échantillonnage lié à un \acrshort{of} et un produit.
+  \item \texttt{FAIT\_QUALITÉ} ($615$ lignes) : un contrôle qualité par échantillon lié à un ordre et un produit.
   \item \texttt{FAIT\_MAINTENANCE} ($227$ lignes) : une intervention corrective ou préventive sur une machine.
-  \item \texttt{FAIT\_OUVERTURE\_MACHINE} ($96$ lignes) : la capacité planifiée mensuelle par machine ($8 \times 12$ mois $= 31\,744\text{ h}$).
+  \item \texttt{FAIT\_OUVERTURE\_MACHINE} ($96$ lignes) : les heures d'ouverture mensuelles planifiées ($8 \times 12$ mois $= 31\,744\text{ h}$).
   \item \texttt{FAIT\_STOCK\_MOUVEMENT} ($1\,657$ lignes) : un mouvement signé (Entrée, Sortie, Ajustement) par article et date.
-  \item \texttt{FAIT\_COMMANDE} ($429$ lignes) : une ligne de commande fournisseur (dates commande, promesse et réception).
+  \item \texttt{FAIT\_COMMANDE} ($429$ lignes) : une ligne de commande fournisseur (dates commande, promesse, réception).
 \end{itemize}
 
-Toutes les relations utilisent la cardinalité $1:*$ et le filtrage unidirectionnel des dimensions vers les faits (Figures~\ref{fig:modele_etoile} et \ref{fig:modele_dim}). Seule \texttt{DIM\_LIGNE} filtre à la fois \texttt{FAIT\_PRODUCTION} et \texttt{DIM\_MACHINE}, qui filtre ensuite \texttt{FAIT\_MAINTENANCE} et \texttt{FAIT\_OUVERTURE\_MACHINE}. La table \texttt{DIM\_DATE} ($457$ jours du \texttt{01/11/2024} au \texttt{31/01/2026}) sert de table de dates officielle.
+Toutes les relations utilisent la cardinalité $1:*$ avec filtrage unidirectionnel des six dimensions vers les faits (Figure~\ref{fig:modele_etoile}, Figure~\ref{fig:modele_dim}). Seule \texttt{DIM\_LIGNE} filtre à la fois \texttt{FAIT\_PRODUCTION} et \texttt{DIM\_MACHINE}, qui filtre ensuite \texttt{FAIT\_MAINTENANCE} et \texttt{FAIT\_OUVERTURE\_MACHINE}. La table \texttt{DIM\_DATE} ($457$ jours du \texttt{01/11/2024} au \texttt{31/01/2026}) sert de table de dates commune.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.98\textwidth]{fig06_modele_etoile.png}
-  \caption{Schéma en étoile/flocon Power BI : six dimensions partagées et six tables de faits à grains distincts.}
+  \includegraphics[width=\textwidth]{fig06_modele_etoile.png}
+  \caption{Modèle en étoile Power BI : six dimensions partagées et six tables de faits.}
   \label{fig:modele_etoile}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.98\textwidth]{fig07_modele_dimensionnel.png}
+  \includegraphics[width=\textwidth]{fig07_modele_dimensionnel.png}
   \caption{Modèle dimensionnel détaillé précisant clés primaires (\acrshort{pk}), clés étrangères (\acrshort{fk}) et attributs.}
   \label{fig:modele_dim}
 \end{figure}
 
-\section{Justification des choix technologiques}
-Le Tableau~\ref{tab:choix_tech} associe chaque composant technique à sa justification selon le périmètre Power BI et la norme \acrshort{iso} 22400-2 \cite{iso22400_kpi}.
+\section{Outils techniques retenus}
+Le Tableau~\ref{tab:choix_tech} résume les choix techniques utilisés dans le projet.
 
 \begin{table}[H]
   \centering
-  \caption{Choix technologiques et justifications méthodologiques.}
+  \caption{Outils techniques utilisés dans le projet.}
   \label{tab:choix_tech}
   \scriptsize
-  \begin{tabularx}{\textwidth}{@{}p{3.0cm}p{3.5cm}X@{}}
+  \begin{tabularx}{\textwidth}{@{}p{3.2cm}p{3.8cm}X@{}}
     \toprule
-    \textbf{Composant} & \textbf{Technologie retenue} & \textbf{Justification technique et académique} \\
+    \textbf{Étape} & \textbf{Outil} & \textbf{Rôle} \\
     \midrule
-    Stockage brut & CSV \acrshort{utf8} (virgule, point décimal) & Format universel, lisible nativement par Power Query (code page \texttt{65001}) et versionnable sous Git. \\
-    Préparation \acrshort{etl} & Power Query (langage M) & Intégré à Power BI Desktop, traçable par étapes nommées, évite tout outil tiers. \\
-    Modélisation & Schéma en étoile multi-faits ($1:*$) & Sépare les six grains, supprime les filtres bidirectionnels et stabilise les mesures \acrshort{dax}. \\
-    Calculs \acrshort{kpi} & \acrshort{dax} avec \texttt{DIVIDE()} & Retourne \texttt{BLANK()} en cas de dénominateur nul ; garantit l'homogénéité des unités (pièce, TND). \\
-    Génération \& Validation & Python 3, JSON réconcilié, HTML & Permet la génération déterministe (graine \texttt{20250101}), l'audit automatisé et l'aperçu sans Windows. \\
+    Fichiers sources & CSV \acrshort{utf8} & Format universel, lisible directement par Power Query (code page \texttt{65001}). \\
+    Nettoyage (\acrshort{etl}) & Power Query (langage M) [2] & Intégré à Power BI, conserve la trace exacte de chaque étape de transformation. \\
+    Modélisation & Schéma en étoile ($1:*$) [1] & Sépare les six tables de faits pour éviter les doubles comptages. \\
+    Calculs \acrshort{kpi} & \acrshort{dax} avec \texttt{DIVIDE()} [3, 5] & Évite les divisions par zéro et respecte les unités (pièce, TND). \\
+    Vérification & Python 3, JSON, HTML & Contrôle les calculs de façon déterministe et fournit le prototype interactif sous Linux. \\
     \bottomrule
   \end{tabularx}
 \end{table}
