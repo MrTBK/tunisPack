@@ -133,7 +133,9 @@
             .deck-controls,
             .edit-hotzone,
             .edit-toggle,
-            .notes-drawer {
+            .notes-drawer,
+            .overview-drawer,
+            .slide-action-link {
                 display: none !important;
             }
         }
@@ -281,30 +283,6 @@
             align-items: center;
             gap: 16px;
         }
-
-        .speaker-badge {
-            font-family: var(--font-mono);
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--ink);
-            background: var(--surface);
-            border: 1px solid var(--hairline);
-            padding: 6px 14px;
-            border-radius: 999px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .speaker-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--copper);
-        }
-
-        .speaker-dot.s2 { background: var(--teal); }
-        .speaker-dot.s3 { background: var(--steel); }
 
         .slide-stamp {
             font-family: var(--font-mono);
@@ -716,6 +694,23 @@
             border-radius: 8px;
         }
 
+        .proto-embed-box {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #F7F5F0;
+        }
+
+        .proto-embed-box iframe {
+            width: 1520px;
+            height: 860px;
+            border: 0;
+            transform: scale(0.65);
+            transform-origin: 0 0;
+        }
+
         /* ===========================================
            ENTRANCE ANIMATIONS (.slide.visible .reveal)
            =========================================== */
@@ -812,6 +807,149 @@
             border-color: #f97316;
             color: #ffffff;
         }
+
+        .proto-link {
+            background: #f97316;
+            border: 1px solid #fb923c;
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.18s ease, transform 0.12s ease;
+            white-space: nowrap;
+        }
+
+        .proto-link:hover {
+            background: #ea580c;
+        }
+
+        .proto-link:active {
+            transform: scale(0.96);
+        }
+
+        .timer-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #e5e7eb;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease;
+        }
+
+        .timer-btn.running {
+            border-color: #22c55e;
+            color: #86efac;
+        }
+
+        .timer-btn.warn {
+            border-color: #f59e0b;
+            color: #fcd34d;
+        }
+
+        .timer-btn.done {
+            border-color: #ef4444;
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.22);
+        }
+
+        .slide-action-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--steel);
+            background: var(--steel-bg);
+            border: 1px solid var(--steel-border);
+            padding: 7px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: background 0.18s ease, transform 0.12s ease;
+        }
+
+        .slide-action-link:hover {
+            background: #dbeafe;
+        }
+
+        .slide-action-link:active {
+            transform: scale(0.97);
+        }
+
+        .overview-drawer {
+            position: fixed;
+            inset: 0;
+            background: rgba(19, 26, 36, 0.72);
+            backdrop-filter: blur(8px);
+            z-index: 1050;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .overview-drawer.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .overview-panel {
+            width: min(1040px, 92vw);
+            max-height: 82vh;
+            overflow-y: auto;
+            background: var(--slide-bg);
+            border: 1px solid var(--hairline-strong);
+            border-radius: 16px;
+            padding: 24px 28px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .overview-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 820px) {
+            .overview-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .overview-item {
+            text-align: left;
+            background: var(--surface);
+            border: 1px solid var(--hairline);
+            border-radius: 10px;
+            padding: 12px 14px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            transition: border-color 0.15s ease, transform 0.12s ease;
+        }
+
+        .overview-item:hover { border-color: var(--copper); }
+        .overview-item:active { transform: scale(0.98); }
+        .overview-item.current { border: 1.5px solid var(--copper); background: var(--copper-bg); }
+        .overview-num { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--copper); }
+        .overview-title { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-top: 4px; line-height: 1.3; }
+        .overview-crumb { font-size: 11.5px; color: var(--ink-soft); margin-top: 4px; }
 
         .notes-drawer {
             position: fixed;
@@ -923,8 +1061,8 @@
             <!-- =================================================================
                  SLIDE 01 : PAGE DE TITRE
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 1 (0:45) - Med Aziz Tabakh. Accueil du jury, présentation équipe & encadrante, rappel du jeu simulé 2025 (graine 20250101). -->
-            <section class="slide active visible" data-speaker="Med Aziz Tabakh" data-note="Diapo 1 (0:45) · Med Aziz Tabakh : Accueillir le jury, situer le module Information & Digital Systems Management à l'ESEN Manouba et souligner le caractère 100 % synthétique du cas TunisPack 2025 (graine 20250101).">
+            <!-- NOTE ORATEUR: Diapo 1 (0:45). Accueil du jury, présentation du module et rappel du jeu simulé 2025 (graine 20250101). -->
+            <section class="slide active visible" data-note="Diapo 1 (0:45) : Accueillir le jury, situer le module Information and Digital Systems Management à l'ESEN Manouba et souligner le caractère 100 % synthétique du cas TunisPack 2025 (graine 20250101).">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -1013,8 +1151,8 @@
             <!-- =================================================================
                  SLIDE 02 : CONTEXTE INDUSTRIEL
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 2 (0:50) - Med Aziz Tabakh. Présenter TunisPack Industries (Ben Arous, ~80 salariés), 3 lignes, 8 machines, 6 produits, 15 articles, 10 fournisseurs. -->
-            <section class="slide" data-speaker="Med Aziz Tabakh" data-note="Diapo 2 (0:50) · Med Aziz Tabakh : Dimensionnement de TunisPack Industries (PME plasturgie fictive à Ben Arous, ~80 salariés) et articulation des 5 services opérationnels.">
+            <!-- NOTE ORATEUR: Diapo 2 (0:50). Présenter TunisPack Industries (Ben Arous, ~80 salariés), 3 lignes, 8 machines, 6 produits, 15 articles, 10 fournisseurs. -->
+            <section class="slide" data-note="Diapo 2 (0:50) : Dimensionnement de TunisPack Industries (PME plasturgie fictive à Ben Arous, ~80 salariés) et articulation des 5 services opérationnels.">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -1022,9 +1160,6 @@
                     <div class="topbar-left">
                         <span class="brand-pill">TUNISPACK</span>
                         <span class="section-crumb">01 · Contexte Industriel</span>
-                    </div>
-                    <div class="topbar-right">
-                        <span class="speaker-badge"><span class="speaker-dot"></span>Med Aziz Tabakh</span>
                     </div>
                 </header>
 
@@ -1134,8 +1269,8 @@
             <!-- =================================================================
                  SLIDE 03 : PROBLÉMATIQUE & AUDIT SI
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 3 (0:55) - Med Aziz Tabakh. Audit SI : 4 familles de dysfonctionnements (Shadow IT sur 5 tableurs, manque d'intégration, complexité, défaut d'appropriation) + conformité loi 2004-63 (INPDP). -->
-            <section class="slide" data-speaker="Med Aziz Tabakh" data-note="Diapo 3 (0:55) · Med Aziz Tabakh : Exposer les 4 familles de dysfonctionnements relevées lors de l'audit SI et la garantie éthique liée à la loi tunisienne n° 2004-63 (INPDP).">
+            <!-- NOTE ORATEUR: Diapo 3 (0:55). Audit SI : 4 familles de dysfonctionnements (Shadow IT sur 5 tableurs, manque d'intégration, complexité, défaut d'appropriation) + conformité loi 2004-63 (INPDP). -->
+            <section class="slide" data-note="Diapo 3 (0:55) : Exposer les 4 familles de dysfonctionnements relevées lors de l'audit SI et la garantie éthique liée à la loi tunisienne n° 2004-63 (INPDP).">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -1144,55 +1279,52 @@
                         <span class="brand-pill">TUNISPACK</span>
                         <span class="section-crumb">01 · Problématique &amp; Audit SI</span>
                     </div>
-                    <div class="topbar-right">
-                        <span class="speaker-badge"><span class="speaker-dot"></span>Med Aziz Tabakh</span>
-                    </div>
                 </header>
 
                 <div class="slide-body">
                     <div class="slide-header reveal d1">
                         <h2 class="slide-title" data-editable>Audit SI : sortir de <em>5 tableurs isolés</em></h2>
-                        <p class="slide-subtitle" data-editable>Quatre familles de dysfonctionnements empêchent de relier pannes machines, rebuts qualité et ruptures de stock.</p>
+                        <p class="slide-subtitle" data-editable>Quatre blocages empêchent de relier pannes, rebuts et ruptures de stock.</p>
                     </div>
 
                     <div class="grid-2 reveal d2" style="gap:20px;">
                         <div class="card card-copper spotlight">
                             <div class="card-head">
-                                <span class="card-title">1. Shadow IT sur 5 tableurs isolés</span>
+                                <span class="card-title">1. Shadow IT sur 5 tableurs</span>
                                 <span class="pill pill-copper">Silos</span>
                             </div>
                             <p style="font-size:19px;line-height:1.45;color:var(--ink-muted);">
-                                Chaque service gère ses propres fichiers Excel locaux sans référentiel partagé ni source unique de vérité pour la direction.
+                                Fichiers Excel locaux par service, sans source unique de vérité.
                             </p>
                         </div>
 
                         <div class="card spotlight">
                             <div class="card-head">
-                                <span class="card-title">2. Manque d'intégration &amp; clés</span>
+                                <span class="card-title">2. Clés et formats cassés</span>
                                 <span class="pill pill-danger">Doublons</span>
                             </div>
                             <p style="font-size:19px;line-height:1.45;color:var(--ink-muted);">
-                                Casses hétérogènes (« l2 », « p03 »), formats de dates incohérents et absence de clé maître empêchant le croisement inter-services.
+                                Casses mixtes (« l2 », « p03 »), dates incohérentes, 9 doublons.
                             </p>
                         </div>
 
                         <div class="card spotlight">
                             <div class="card-head">
-                                <span class="card-title">3. Complexité des unités &amp; grains</span>
+                                <span class="card-title">3. Unités et grains mêlés</span>
                                 <span class="pill pill-steel">Hétérogénéité</span>
                             </div>
                             <p style="font-size:19px;line-height:1.45;color:var(--ink-muted);">
-                                Mélange d'unités physiques (pièces, heures, kg, litres, rouleaux) et fusion risquée d'événements à grains incompatibles.
+                                Pièces, heures, kg, litres, rouleaux et grains non alignés.
                             </p>
                         </div>
 
                         <div class="card spotlight">
                             <div class="card-head">
-                                <span class="card-title">4. Défaut d'appropriation terrain</span>
+                                <span class="card-title">4. Saisie libre non contrôlée</span>
                                 <span class="pill">Saisie libre</span>
                             </div>
                             <p style="font-size:19px;line-height:1.45;color:var(--ink-muted);">
-                                Champs laissés vides, valeurs métier impossibles (rebuts supérieurs au fabriqué) et absence de responsables de données identifiés.
+                                Champs vides, rebuts &gt; fabriqué, aucun data owner nommé.
                             </p>
                         </div>
                     </div>
@@ -1204,8 +1336,8 @@
                             <path d="m9 12 2 2 4-4"/>
                         </svg>
                         <div>
-                            <div style="font-size:21px;font-weight:700;color:var(--ink);">Conformité éthique et réglementaire : Loi organique tunisienne n° 2004-63 (INPDP)</div>
-                            <div style="font-size:17px;color:var(--ink-muted);margin-top:4px;">Aucune donnée personnelle ou nominative (opérateur, contrôleur, technicien) n'est collectée. Tous les KPI sont agrégés par ligne (L1-L3), machine (M01-M08) ou poste.</div>
+                            <div style="font-size:21px;font-weight:700;color:var(--ink);">Loi organique tunisienne n° 2004-63 (INPDP)</div>
+                            <div style="font-size:17px;color:var(--ink-muted);margin-top:4px;">Agrégation stricte par ligne (L1-L3) et machine (M01-M08), sans suivi nominatif.</div>
                         </div>
                         <span class="pill pill-teal">Zéro donnée nominative</span>
                     </div>
@@ -1220,8 +1352,8 @@
             <!-- =================================================================
                  SLIDE 04 : SIX DÉCISIONS MANAGÉRIALES CIBLÉES
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 4 (0:50) - Med Aziz Tabakh. Expliquer pourquoi les moyennes d'usine lissent la réalité et formuler les 6 décisions managériales ciblées. -->
-            <section class="slide" data-speaker="Med Aziz Tabakh" data-note="Diapo 4 (0:50) · Med Aziz Tabakh : Montrer le paradoxe des moyennes globales (vertes en apparence) et présenter les 6 questions décisionnelles auxquelles la BI répond.">
+            <!-- NOTE ORATEUR: Diapo 4 (0:50). Expliquer pourquoi les moyennes d'usine lissent la réalité et formuler les 6 décisions managériales ciblées. -->
+            <section class="slide" data-note="Diapo 4 (0:50) : Montrer le paradoxe des moyennes globales (vertes en apparence) et présenter les 6 questions décisionnelles auxquelles la BI répond.">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -1230,77 +1362,74 @@
                         <span class="brand-pill">TUNISPACK</span>
                         <span class="section-crumb">01 · Décisions Managériales</span>
                     </div>
-                    <div class="topbar-right">
-                        <span class="speaker-badge"><span class="speaker-dot"></span>Med Aziz Tabakh</span>
-                    </div>
                 </header>
 
                 <div class="slide-body">
                     <div class="slide-header reveal d1">
-                        <h2 class="slide-title" data-editable>Six décisions ciblées contre <em>l'illusion des moyennes</em></h2>
-                        <p class="slide-subtitle" data-editable>Une usine à 95,98 % de réalisation et 96,71 % de disponibilité peut cacher un goulot critique localisé.</p>
+                        <h2 class="slide-title" data-editable>Six décisions contre <em>l'illusion des moyennes</em></h2>
+                        <p class="slide-subtitle" data-editable>95,98 % de réalisation et 96,71 % de disponibilité peuvent masquer un goulot critique.</p>
                     </div>
 
                     <div class="card card-copper reveal d2" style="padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
                         <div style="font-size:20px;font-weight:600;color:var(--ink);">
-                            Pourquoi désagréger ? Deux lignes à 97,5 % compensent une ligne à 92,75 % ; sept machines saines masquent une souffleuse à 86,81 %.
+                            L1/L3 à ~97,5 % compensent L2 à 92,75 % ; 7 machines saines masquent M04 à 86,81 %.
                         </div>
-                        <span class="pill pill-copper">Principe de granularité</span>
+                        <span class="pill pill-copper">Granularité</span>
                     </div>
 
                     <div class="grid-3x2 reveal d3">
                         <div class="card spotlight">
                             <div class="card-head">
-                                <span class="pill pill-steel">Décision 01</span>
+                                <span class="pill pill-steel">01</span>
                                 <span style="font-family:var(--font-mono);font-size:14px;color:var(--ink-soft);">Production</span>
                             </div>
-                            <div class="card-title" style="margin-bottom:8px;">Rééquilibrer la charge inter-lignes</div>
-                            <p style="font-size:17px;line-height:1.45;color:var(--ink-muted);">Comparer atteinte du plan et cadence horaire entre L1, L2 et L3.</p>
+                            <div class="card-title" style="margin-bottom:8px;">Rééquilibrer les lignes</div>
+                            <p style="font-size:17px;line-height:1.45;color:var(--ink-muted);">Comparer atteinte et cadence entre L1, L2 et L3.</p>
                         </div>
 
                         <div class="card spotlight">
                             <div class="card-head">
-                                <span class="pill pill-copper">Décision 02</span>
+                                <span class="pill pill-copper">02</span>
                                 <span style="font-family:var(--font-mono);font-size:14px;color:var(--ink-soft);">Maintenance</span>
                             </div>
-                            <div class="card-title" style="margin-bottom:8px;">Cibler la maintenance préventive</div>
-                            <p style="font-size:17px;line-height:1.45;color:var(--ink-muted);">Isoler les équipements qui concentrent pannes, arrêts et MTTR élevé.</p>
+                            <div class="card-title" style="margin-bottom:8px;">Cibler le préventif</div>
+                            <p style="font-size:17px;line-height:1.45;color:var(--ink-muted);">Isoler les machines concentrant arrêts et MTTR.</p>
                         </div>
 
                         <div class="card spotlight">
                             <div class="card-head">
-                                <span class="pill pill-teal">Décision 03</span>
+                                <span class="pill pill-teal">03</span>
                                 <span style="font-family:var(--font-mono);font-size:14px;color:var(--ink-soft);">Qualité</span>
                             </div>
-                            <div class="card-title" style="margin-bottom:8px;">Réduire les rebuts à la source</div>
-                            <p style="font-size:17px;line-height:1.45;color:var(--ink-muted);">Prioriser les réglages moules sur les causes dominantes du Pareto.</p>
+                            <div class="card-title" style="margin-bottom:8px;">Réduire les rebuts</div>
+                            <p style="font-size:17px;line-height:1.45;color:var(--ink-muted);">Régler les moules sur le top 3 du Pareto.</p>
                         </div>
 
                         <div class="card spotlight">
                             <div class="card-head">
-                                <span class="pill pill-danger">Décision 04</span>
+                                <span class="pill pill-danger">04</span>
                                 <span style="font-family:var(--font-mono);font-size:14px;color:var(--ink-soft);">Stocks</span>
                             </div>
-                            <div class="card-title" style="margin-bottom:8px;">Arbitrer ruptures et surstocks</div>
-                            <p style="font-size:17px;line-height:1.45;color:var(--ink-muted);">Sécuriser les articles critiques et libérer le BFR immobilisé.</p>
+                            <div class="card-title" style="margin-bottom:8px;">Arbitrer ruptures / BFR</div>
+                            <p style="font-size:17px;line-height:1.45;color:var(--ink-muted);">Sécuriser A02/A15 et réduire les surstocks.</p>
                         </div>
 
                         <div class="card spotlight">
                             <div class="card-head">
-                                <span class="pill pill-copper">Décision 05</span>
+                                <span class="pill pill-copper">05</span>
                                 <span style="font-family:var(--font-mono);font-size:14px;color:var(--ink-soft);">Achats</span>
                             </div>
-                            <div class="card-title" style="margin-bottom:8px;">Piloter les panels fournisseurs</div>
-                            <p style="font-size:17px;line-height:1.45;color:var(--ink-muted);">Réallouer les commandes selon le taux OTIF réel constaté.</p>
+                            <div class="card-title" style="margin-bottom:8px;">Piloter par l'OTIF</div>
+                            <p style="font-size:17px;line-height:1.45;color:var(--ink-muted);">Réallouer les commandes selon le service réel.</p>
                         </div>
 
                         <div class="card spotlight">
                             <div class="card-head">
-                                <span class="pill pill-teal">Décision 06</span>
+                                <span class="pill pill-teal">06</span>
                                 <span style="font-family:var(--font-mono);font-size:14px;color:var(--ink-soft);">Gouvernance</span>
                             </div>
-                            <div class="card-title" style="margin-bottom:8px;">Fiabiliser la donnée à l'entrée</div>
-                            <p style="font-size:17px;line-height:1.45;color:var(--ink-muted);">Verrouiller les saisies Excel et les contrôles automatisés Power Query.</p>
+                            <div class="card-title" style="margin-bottom:8px;">Fiabiliser la saisie</div>
+                            <p style="font-size:17px;line-height:1.45;color:var(--ink-muted);">Verrouiller Excel et les rejets Power Query.</p>
                         </div>
                     </div>
                 </div>
@@ -1314,8 +1443,8 @@
             <!-- =================================================================
                  SLIDE 05 : ARCHITECTURE BI EN 4 COUCHES
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 5 (0:50) - Med Aziz Tabakh. Présenter l'architecture BI en 4 couches + boucle PDCA, puis passer la parole à Wissal Jaafer. -->
-            <section class="slide" data-speaker="Med Aziz Tabakh" data-note="Diapo 5 (0:50) · Med Aziz Tabakh : Décrire le découplage en 4 couches (CSV UTF-8 -> Power Query M -> Étoile & DAX -> Power BI 5 pages) et la boucle PDCA, puis transition vers Wissal Jaafer.">
+            <!-- NOTE ORATEUR: Diapo 5 (0:50). Présenter l'architecture BI en 4 couches + boucle PDCA. -->
+            <section class="slide" data-note="Diapo 5 (0:50) : Décrire le découplage en 4 couches (CSV UTF-8 -> Power Query M -> Étoile et DAX -> Power BI 5 pages) et la boucle PDCA.">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -1323,9 +1452,6 @@
                     <div class="topbar-left">
                         <span class="brand-pill">TUNISPACK</span>
                         <span class="section-crumb">02 · Architecture Décisionnelle</span>
-                    </div>
-                    <div class="topbar-right">
-                        <span class="speaker-badge"><span class="speaker-dot"></span>Med Aziz Tabakh</span>
                     </div>
                 </header>
 
@@ -1422,7 +1548,7 @@
                 </div>
 
                 <footer class="slide-footer reveal d4">
-                    <span>Architecture technique · Transition vers la qualité des données (Wissal Jaafer)</span>
+                    <span>Architecture technique · Chaîne ETL et modélisation en étoile</span>
                     <span class="folio">05 / 16</span>
                 </footer>
             </section>
@@ -1430,8 +1556,8 @@
             <!-- =================================================================
                  SLIDE 06 : PIPELINE ETL & QUALITÉ DES DONNÉES (KPI 10)
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 6 (1:00) - Wissal Jaafer. Règle 1-10-100, passage de 4 195 lignes brutes à 4 167 propres (100 % validité), 28 bloquantes (9 doublons, 19 invalides) et 20 formats/manquants corrigés. -->
-            <section class="slide" data-speaker="Wissal Jaafer" data-note="Diapo 6 (1:00) · Wissal Jaafer : Détailler le sas Power Query M selon la règle 1-10-100 : 4 195 lignes brutes -> 28 bloquantes écartées (9 doublons, 19 invalides) + 20 anomalies mineures corrigées -> 4 167 lignes valides.">
+            <!-- NOTE ORATEUR: Diapo 6 (1:00). Règle 1-10-100, passage de 4 195 lignes brutes à 4 167 propres (100 % validité), 28 bloquantes (9 doublons, 19 invalides) et 20 formats/manquants corrigés. -->
+            <section class="slide" data-note="Diapo 6 (1:00) : Détailler le sas Power Query M selon la règle 1-10-100 : 4 195 lignes brutes -> 28 bloquantes écartées (9 doublons, 19 invalides) + 20 anomalies mineures corrigées -> 4 167 lignes valides.">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -1440,56 +1566,53 @@
                         <span class="brand-pill">TUNISPACK</span>
                         <span class="section-crumb">03 · Pipeline ETL &amp; Qualité (KPI 10)</span>
                     </div>
-                    <div class="topbar-right">
-                        <span class="speaker-badge"><span class="speaker-dot s2"></span>Wissal Jaafer</span>
-                    </div>
                 </header>
 
                 <div class="slide-body">
                     <div class="slide-header reveal d1">
                         <h2 class="slide-title" data-editable>Pipeline ETL : <em>100 %</em> de validité en sortie</h2>
-                        <p class="slide-subtitle" data-editable>Règle 1-10-100 : intercepter chaque erreur en staging Power Query (M) avant le modèle dimensionnel.</p>
+                        <p class="slide-subtitle" data-editable>Sas Power Query (M) selon la règle 1-10-100.</p>
                     </div>
 
                     <!-- 4 KPI Tiles -->
                     <div class="grid-4 reveal d2">
                         <div class="card spotlight" style="padding:20px 24px;">
-                            <div style="font-family:var(--font-mono);font-size:13px;color:var(--ink-muted);text-transform:uppercase;">Lignes brutes CSV</div>
+                            <div style="font-family:var(--font-mono);font-size:13px;color:var(--ink-muted);text-transform:uppercase;">Lignes brutes</div>
                             <div class="big-num" style="margin-top:8px;">4 195</div>
-                            <div style="font-size:15px;color:var(--ink-muted);margin-top:6px;">Qualité initiale : 99,33 % (5 tables)</div>
+                            <div style="font-size:15px;color:var(--ink-muted);margin-top:6px;">99,33 % initial (5 CSV)</div>
                         </div>
                         <div class="card card-danger spotlight" style="padding:20px 24px;">
-                            <div style="font-family:var(--font-mono);font-size:13px;color:var(--danger);text-transform:uppercase;">Bloquantes écartées</div>
+                            <div style="font-family:var(--font-mono);font-size:13px;color:var(--danger);text-transform:uppercase;">Quarantaine</div>
                             <div class="big-num danger" style="margin-top:8px;">28</div>
-                            <div style="font-size:15px;color:var(--ink-muted);margin-top:6px;">9 doublons PK + 19 règles métier</div>
+                            <div style="font-size:15px;color:var(--ink-muted);margin-top:6px;">9 doublons + 19 rejets</div>
                         </div>
                         <div class="card card-copper spotlight" style="padding:20px 24px;">
-                            <div style="font-family:var(--font-mono);font-size:13px;color:var(--copper);text-transform:uppercase;">Formats &amp; vides corrigés</div>
+                            <div style="font-family:var(--font-mono);font-size:13px;color:var(--copper);text-transform:uppercase;">Normalisées</div>
                             <div class="big-num copper" style="margin-top:8px;">20</div>
-                            <div style="font-size:15px;color:var(--ink-muted);margin-top:6px;">15 formats/casses + 5 « Non renseigné »</div>
+                            <div style="font-size:15px;color:var(--ink-muted);margin-top:6px;">15 formats + 5 vides</div>
                         </div>
                         <div class="card card-teal spotlight" style="padding:20px 24px;">
-                            <div style="font-family:var(--font-mono);font-size:13px;color:var(--teal);text-transform:uppercase;">Lignes chargées propres</div>
+                            <div style="font-family:var(--font-mono);font-size:13px;color:var(--teal);text-transform:uppercase;">Chargées</div>
                             <div class="big-num teal" style="margin-top:8px;">4 167</div>
-                            <div style="font-size:15px;color:var(--teal);font-weight:700;margin-top:6px;">100,00 % validité modèle</div>
+                            <div style="font-size:15px;color:var(--teal);font-weight:700;margin-top:6px;">100,00 % valides</div>
                         </div>
                     </div>
 
                     <div class="grid-asymmetric-left reveal d3">
                         <div class="card spotlight">
                             <div class="card-head">
-                                <span class="card-title">Bilan d'audit par table de faits</span>
-                                <span class="pill">0 % erreur résiduelle</span>
+                                <span class="card-title">Bilan par table</span>
+                                <span class="pill">0 % résiduel</span>
                             </div>
                             <table class="data-table">
                                 <thead>
                                     <tr>
-                                        <th>Table CSV</th>
+                                        <th>Table</th>
                                         <th class="num">Brutes</th>
-                                        <th class="num">Doublons</th>
-                                        <th class="num">Invalides</th>
-                                        <th class="num">Mineures</th>
-                                        <th class="num">Nettoyées</th>
+                                        <th class="num">Doubl.</th>
+                                        <th class="num">Inval.</th>
+                                        <th class="num">Min.</th>
+                                        <th class="num">Valides</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -1541,16 +1664,16 @@
                             <div>
                                 <div class="card-head">
                                     <span class="card-title">Règle 1 - 10 - 100</span>
-                                    <span class="pill pill-copper">Coût qualité</span>
+                                    <span class="pill pill-copper">Coût</span>
                                 </div>
                                 <ul class="clean-list">
-                                    <li><strong>1 TND :</strong> bloquer l'anomalie à la saisie Excel (listes déroulantes, formats ISO).</li>
-                                    <li><strong>10 TND :</strong> dédupliquer et isoler en quarantaine Power Query (19 violations : rebut &gt; fab., durées &lt; 0, orphelins).</li>
-                                    <li><strong>100 TND :</strong> corriger une décision prise sur un KPI faussé en comité direction.</li>
+                                    <li><strong>1 TND :</strong> bloquer à la saisie Excel (listes, ISO).</li>
+                                    <li><strong>10 TND :</strong> quarantaine Power Query (19 rejets métier).</li>
+                                    <li><strong>100 TND :</strong> décider sur un KPI faussé en comité.</li>
                                 </ul>
                             </div>
                             <div style="background:var(--surface-alt);border-radius:10px;padding:12px 16px;font-family:var(--font-mono);font-size:14px;color:var(--ink);">
-                                Staging : 5 requêtes stg_* (Load off) + quarantaine traçable
+                                5 requêtes stg_* (Load off) + quarantaine
                             </div>
                         </div>
                     </div>
@@ -1565,8 +1688,8 @@
             <!-- =================================================================
                  SLIDE 07 : MODÉLISATION DIMENSIONNELLE
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 7 (1:00) - Wissal Jaafer. Schéma en étoile/flocon séparant 6 tables de faits à grains distincts et 6 dimensions partagées (filtrage unidirectionnel 1:*). -->
-            <section class="slide" data-speaker="Wissal Jaafer" data-note="Diapo 7 (1:00) · Wissal Jaafer : Justifier le refus de la table plate unique : 6 tables de faits à grains distincts autour de 6 dimensions partagées avec relations 1:* unidirectionnelles.">
+            <!-- NOTE ORATEUR: Diapo 7 (1:00). Schéma en étoile/flocon séparant 6 tables de faits à grains distincts et 6 dimensions partagées (filtrage unidirectionnel 1:*). -->
+            <section class="slide" data-note="Diapo 7 (1:00) : Justifier le refus de la table plate unique : 6 tables de faits à grains distincts autour de 6 dimensions partagées avec relations 1:* unidirectionnelles.">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -1574,9 +1697,6 @@
                     <div class="topbar-left">
                         <span class="brand-pill">TUNISPACK</span>
                         <span class="section-crumb">03 · Modélisation Dimensionnelle</span>
-                    </div>
-                    <div class="topbar-right">
-                        <span class="speaker-badge"><span class="speaker-dot s2"></span>Wissal Jaafer</span>
                     </div>
                 </header>
 
@@ -1634,8 +1754,8 @@
             <!-- =================================================================
                  SLIDE 08 : MESURES DAX & PRINCIPE D'ÉQUILIBRE
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 8 (0:55) - Wissal Jaafer. 12 KPI protégés par DIVIDE() et appariés pour éviter l'effet Goodhart + règles d'exclusion explicites. -->
-            <section class="slide" data-speaker="Wissal Jaafer" data-note="Diapo 8 (0:55) · Wissal Jaafer : Présenter les 12 KPI DAX sécurisés par DIVIDE(..., BLANK()) et le principe d'appariement anti-Goodhart qui empêche d'optimiser un indicateur au détriment d'un autre.">
+            <!-- NOTE ORATEUR: Diapo 8 (0:55). 12 KPI protégés par DIVIDE() et appariés pour éviter l'effet Goodhart + règles d'exclusion explicites. -->
+            <section class="slide" data-note="Diapo 8 (0:55) : Présenter les 12 KPI DAX sécurisés par DIVIDE(..., BLANK()) et le principe d'appariement anti-Goodhart qui empêche d'optimiser un indicateur au détriment d'un autre.">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -1644,49 +1764,46 @@
                         <span class="brand-pill">TUNISPACK</span>
                         <span class="section-crumb">03 · Mesures DAX &amp; Principe d'Équilibre</span>
                     </div>
-                    <div class="topbar-right">
-                        <span class="speaker-badge"><span class="speaker-dot s2"></span>Wissal Jaafer</span>
-                    </div>
                 </header>
 
                 <div class="slide-body">
                     <div class="slide-header reveal d1">
-                        <h2 class="slide-title" data-editable>12 KPI DAX protégés et <em>anti-effet Goodhart</em></h2>
-                        <p class="slide-subtitle" data-editable>Chaque indicateur est sécurisé par DIVIDE() et apparié à un garde-fou opérationnel.</p>
+                        <h2 class="slide-title" data-editable>12 KPI DAX et <em>garde-fous anti-Goodhart</em></h2>
+                        <p class="slide-subtitle" data-editable>Protégés par DIVIDE() et appariés par paires d'équilibre.</p>
                     </div>
 
                     <!-- 3 Balanced Pairs -->
                     <div class="grid-bento-3 reveal d2" style="grid-template-columns: repeat(3, 1fr);">
                         <div class="card spotlight">
                             <div class="card-head">
-                                <span class="card-title">Paire 1 · Cadence vs Qualité</span>
-                                <span class="pill pill-teal">Fabrication</span>
+                                <span class="card-title">Cadence vs Qualité</span>
+                                <span class="pill pill-teal">Atelier</span>
                             </div>
                             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;">
                                 <div style="background:var(--surface-alt);padding:16px;border-radius:10px;">
                                     <div style="font-size:14px;color:var(--ink-muted);">Productivité</div>
                                     <div class="big-num" style="font-size:32px;margin-top:6px;">3 029,6</div>
-                                    <div style="font-size:13px;color:var(--ink-soft);">pcs / heure</div>
+                                    <div style="font-size:13px;color:var(--ink-soft);">pcs / h</div>
                                 </div>
                                 <div style="background:var(--copper-bg);padding:16px;border-radius:10px;">
-                                    <div style="font-size:14px;color:var(--copper);">Garde-fou défauts</div>
+                                    <div style="font-size:14px;color:var(--copper);">Défauts</div>
                                     <div class="big-num copper" style="font-size:32px;margin-top:6px;">2,06 %</div>
-                                    <div style="font-size:13px;color:var(--ink-muted);">Rebut : 2,62 %</div>
+                                    <div style="font-size:13px;color:var(--ink-muted);">Rebut 2,62 %</div>
                                 </div>
                             </div>
-                            <p style="font-size:16px;color:var(--ink-muted);margin-top:14px;line-height:1.45;">
-                                Empêche d'accélérer les presses au prix d'une hausse des bavures ou des rebuts.
+                            <p style="font-size:16px;color:var(--ink-muted);margin-top:12px;">
+                                Freine la surcadence génératrice de bavures.
                             </p>
                         </div>
 
                         <div class="card spotlight">
                             <div class="card-head">
-                                <span class="card-title">Paire 2 · Vitesse vs Fiabilité</span>
+                                <span class="card-title">Vitesse vs Fiabilité</span>
                                 <span class="pill pill-copper">Maintenance</span>
                             </div>
                             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;">
                                 <div style="background:var(--surface-alt);padding:16px;border-radius:10px;">
-                                    <div style="font-size:14px;color:var(--ink-muted);">MTTR correctif</div>
+                                    <div style="font-size:14px;color:var(--ink-muted);">MTTR</div>
                                     <div class="big-num" style="font-size:32px;margin-top:6px;">3,96 h</div>
                                     <div style="font-size:13px;color:var(--ink-soft);">194 clôturées</div>
                                 </div>
@@ -1696,52 +1813,52 @@
                                     <div style="font-size:13px;color:var(--ink-muted);">M04 : 86,81 %</div>
                                 </div>
                             </div>
-                            <p style="font-size:16px;color:var(--ink-muted);margin-top:14px;line-height:1.45;">
-                                Évite les dépannages hâtifs qui raccourcissent le MTTR mais multiplient les récidives.
+                            <p style="font-size:16px;color:var(--ink-muted);margin-top:12px;">
+                                Évite les réparations hâtives et récidives.
                             </p>
                         </div>
 
                         <div class="card spotlight">
                             <div class="card-head">
-                                <span class="card-title">Paire 3 · BFR vs Continuité</span>
-                                <span class="pill pill-steel">Stocks &amp; Achats</span>
+                                <span class="card-title">BFR vs Continuité</span>
+                                <span class="pill pill-steel">Stocks</span>
                             </div>
                             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;">
                                 <div style="background:var(--surface-alt);padding:16px;border-radius:10px;">
-                                    <div style="font-size:14px;color:var(--ink-muted);">Rotation valeur</div>
+                                    <div style="font-size:14px;color:var(--ink-muted);">Rotation</div>
                                     <div class="big-num" style="font-size:32px;margin-top:6px;">2,56 /an</div>
-                                    <div style="font-size:13px;color:var(--ink-soft);">Valorisé en TND</div>
+                                    <div style="font-size:13px;color:var(--ink-soft);">Base TND</div>
                                 </div>
                                 <div style="background:var(--danger-bg);padding:16px;border-radius:10px;">
                                     <div style="font-size:14px;color:var(--danger);">Sous seuil</div>
                                     <div class="big-num danger" style="font-size:32px;margin-top:6px;">13,33 %</div>
-                                    <div style="font-size:13px;color:var(--ink-muted);">2 ruptures (A02, A15)</div>
+                                    <div style="font-size:13px;color:var(--ink-muted);">2 ruptures</div>
                                 </div>
                             </div>
-                            <p style="font-size:16px;color:var(--ink-muted);margin-top:14px;line-height:1.45;">
-                                Interdit de réduire les stocks sans distinction au risque de bloquer les lignes.
+                            <p style="font-size:16px;color:var(--ink-muted);margin-top:12px;">
+                                Équilibre réduction BFR et sécurité atelier.
                             </p>
                         </div>
                     </div>
 
                     <!-- DAX Formulas & Exclusions -->
                     <div class="grid-asymmetric-left reveal d3">
-                        <div class="card" style="background:var(--ink);color:#f9fafb;padding:22px 26px;">
-                            <div style="font-family:var(--font-mono);font-size:13px;color:#fb923c;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;">
-                                Patron DAX normalisé · Protection systématique par DIVIDE()
+                        <div class="card" style="background:var(--ink);color:#f9fafb;padding:20px 24px;">
+                            <div style="font-family:var(--font-mono);font-size:13px;color:#fb923c;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;">
+                                Patron DAX · DIVIDE()
                             </div>
-                            <pre style="font-family:var(--font-mono);font-size:15px;line-height:1.55;color:#e5e7eb;white-space:pre-wrap;">Disponibilité % = DIVIDE( [Heures Ouverture] - [Heures Arrêt Non Plan.], [Heures Ouverture], BLANK() )
-OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temps & Complet" ), [Lignes Échues], BLANK() )</pre>
+                            <pre style="font-family:var(--font-mono);font-size:15px;line-height:1.5;color:#e5e7eb;white-space:pre-wrap;">Dispo % = DIVIDE( [Heures Ouverture] - [Heures Arrêt], [Heures Ouverture], BLANK() )
+OTIF %  = DIVIDE( [Lignes À temps & Complet], [Lignes Échues], BLANK() )</pre>
                         </div>
 
-                        <div class="card card-steel spotlight" style="padding:22px 26px;">
-                            <div class="card-head" style="margin-bottom:10px;">
-                                <span class="card-title" style="font-size:20px;">Exclusions documentées</span>
-                                <span class="pill pill-steel">Rigueur</span>
+                        <div class="card card-steel spotlight" style="padding:20px 24px;">
+                            <div class="card-head" style="margin-bottom:8px;">
+                                <span class="card-title" style="font-size:20px;">Exclusions</span>
+                                <span class="pill pill-steel">Périmètre</span>
                             </div>
                             <ul class="clean-list steel-dots" style="gap:8px;">
-                                <li style="font-size:16px;"><strong>MTTR (3,96 h) :</strong> 194 pannes clôturées, 2 interventions en cours exclues.</li>
-                                <li style="font-size:16px;"><strong>OTIF (79,71 %) :</strong> 414 échues retenues (12 annulées + 3 promises janv. 2026 exclues).</li>
+                                <li style="font-size:16px;"><strong>MTTR :</strong> 2 pannes en cours exclues (194 retenues).</li>
+                                <li style="font-size:16px;"><strong>OTIF :</strong> 12 annulées + 3 janv. 2026 exclues (414).</li>
                             </ul>
                         </div>
                     </div>
@@ -1756,8 +1873,8 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
             <!-- =================================================================
                  SLIDE 09 : ILLUSION DES MOYENNES (SYNTHÈSE 2025)
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 9 (1:05) - Wissal Jaafer. Comparaison Réalisé vs Cibles : Réalisation 95,98 %, Conformité 97,94 %, Disponibilité 96,71 %, OTIF 79,71 % + vue Page 1 Synthèse Direction. -->
-            <section class="slide" data-speaker="Wissal Jaafer" data-note="Diapo 9 (1:05) · Wissal Jaafer : Démontrer le biais des moyennes consolidées sur la Page 1 Power BI : 3 KPI verts en apparence masquent le creux d'été et l'alerte OTIF à 79,71 %.">
+            <!-- NOTE ORATEUR: Diapo 9 (1:05). Comparaison Réalisé vs Cibles : Réalisation 95,98 %, Conformité 97,94 %, Disponibilité 96,71 %, OTIF 79,71 % + vue Page 1 Synthèse Direction. -->
+            <section class="slide" data-note="Diapo 9 (1:05) : Démontrer le biais des moyennes consolidées sur la Page 1 Power BI : 3 KPI verts en apparence masquent le creux d'été et l'alerte OTIF à 79,71 %.">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -1767,7 +1884,7 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                         <span class="section-crumb">04 · Synthèse 2025 : L'Illusion des Moyennes</span>
                     </div>
                     <div class="topbar-right">
-                        <span class="speaker-badge"><span class="speaker-dot s2"></span>Wissal Jaafer</span>
+                        <a class="slide-action-link" href="../03_Dashboard/Tableau_de_Bord_TunisPack.html" target="_blank" rel="noopener">Ouvrir le prototype interactif -&gt;</a>
                     </div>
                 </header>
 
@@ -1816,24 +1933,26 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                     </div>
 
                     <div class="grid-asymmetric-left reveal d3">
-                        <div class="asset-frame">
-                            <img src="assets/Dashboard_Page1_Synthese_Direction.png" alt="Page 1 du tableau de bord Power BI Synthèse Direction">
+                        <div class="asset-frame" style="padding:10px;">
+                            <div class="proto-embed-box">
+                                <iframe src="../03_Dashboard/Tableau_de_Bord_TunisPack.html#p1" title="Prototype interactif TunisPack Page 1" loading="lazy"></iframe>
+                            </div>
                         </div>
 
                         <div class="card spotlight" style="display:flex;flex-direction:column;justify-content:space-between;">
                             <div>
                                 <div class="card-head">
-                                    <span class="card-title">Ce que révèle la Page 1</span>
-                                    <span class="pill pill-copper">Signal faible</span>
+                                    <span class="card-title">Signaux Page 1</span>
+                                    <span class="pill pill-copper">Prototype live</span>
                                 </div>
                                 <ul class="clean-list">
-                                    <li><strong>Décrochage estival :</strong> de juin à septembre, le taux de réalisation passe sous les 95 % (creux à 94,20 % en sept.).</li>
-                                    <li><strong>Panneau d'alertes :</strong> la colonne de droite isole immédiatement L2, M04, F04/F07 et les 2 ruptures A02/A15.</li>
-                                    <li><strong>Segments synchronisés :</strong> 5 filtres croisés permettent d'investiguer en un clic.</li>
+                                    <li><strong>Creux estival :</strong> réalisation &lt; 95 % de juin à sept. (94,20 % en sept.).</li>
+                                    <li><strong>Goulots isolés :</strong> M04, L2, F04/F07 et ruptures A02/A15.</li>
+                                    <li><strong>5 filtres croisés :</strong> exploration interactive par clic.</li>
                                 </ul>
                             </div>
                             <div style="background:var(--copper-bg);border:1px solid var(--copper-border);border-radius:10px;padding:14px 16px;font-size:16px;font-weight:600;color:var(--ink);">
-                                Le pilotage par la moyenne valide à tort une situation fragile.
+                                La moyenne globale valide à tort une situation fragile.
                             </div>
                         </div>
                     </div>
@@ -1848,8 +1967,8 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
             <!-- =================================================================
                  SLIDE 10 : DÉSAGRÉGATION PRODUCTION & QUALITÉ
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 10 (1:00) - Wissal Jaafer. Chute de L2 (92,75 % réal., 3,79 % rebut) et Pareto des défauts (78,9 % sur 3 causes : bavure 37,4 %, épaisseur 26,7 %, déformation thermique 14,8 %), puis transition vers Ikbel. -->
-            <section class="slide" data-speaker="Wissal Jaafer" data-note="Diapo 10 (1:00) · Wissal Jaafer : Comparer L1/L3 vs L2 et lire le Pareto des 3 causes à 78,9 % des défauts, puis passer la parole à Ikbel Matmati pour Maintenance, Stocks et Plan d'action.">
+            <!-- NOTE ORATEUR: Diapo 10 (1:00). Chute de L2 (92,75 % réal., 3,79 % rebut) et Pareto des défauts (78,9 % sur 3 causes : bavure 37,4 %, épaisseur 26,7 %, déformation thermique 14,8 %). -->
+            <section class="slide" data-note="Diapo 10 (1:00) : Comparer L1/L3 vs L2 et lire le Pareto des 3 causes à 78,9 % des défauts avant le diagnostic Maintenance, Stocks et Plan d'action.">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -1857,9 +1976,6 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                     <div class="topbar-left">
                         <span class="brand-pill">TUNISPACK</span>
                         <span class="section-crumb">05 · Désagrégation Production &amp; Qualité</span>
-                    </div>
-                    <div class="topbar-right">
-                        <span class="speaker-badge"><span class="speaker-dot s2"></span>Wissal Jaafer</span>
                     </div>
                 </header>
 
@@ -1951,7 +2067,7 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                 </div>
 
                 <footer class="slide-footer reveal d3">
-                    <span>1 908 238 pièces inspectées sur 615 lots · Transition vers Ikbel Matmati</span>
+                    <span>1 908 238 pièces inspectées sur 615 lots · 726 040 pièces rebutées</span>
                     <span class="folio">10 / 16</span>
                 </footer>
             </section>
@@ -1959,8 +2075,8 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
             <!-- =================================================================
                  SLIDE 11 : DIAGNOSTIC MAINTENANCE
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 11 (1:05) - Ikbel Matmati. Concentration critique sur la souffleuse M04 (523,38 h soit 50,2 % du parc, disponibilité 86,81 %, MTTR 6,21 h, pic estival juin-août). -->
-            <section class="slide" data-speaker="Ikbel Matmati" data-note="Diapo 11 (1:05) · Ikbel Matmati : Démontrer la concentration extrême des pannes sur la souffleuse M04 (523,38 h = 50,2 % du parc) et le pic estival de juin à août.">
+            <!-- NOTE ORATEUR: Diapo 11 (1:05). Concentration critique sur la souffleuse M04 (523,38 h soit 50,2 % du parc, disponibilité 86,81 %, MTTR 6,21 h, pic estival juin-août). -->
+            <section class="slide" data-note="Diapo 11 (1:05) : Démontrer la concentration extrême des pannes sur la souffleuse M04 (523,38 h = 50,2 % du parc) et le pic estival de juin à août.">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -1968,9 +2084,6 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                     <div class="topbar-left">
                         <span class="brand-pill">TUNISPACK</span>
                         <span class="section-crumb">05 · Diagnostic Maintenance</span>
-                    </div>
-                    <div class="topbar-right">
-                        <span class="speaker-badge"><span class="speaker-dot s3"></span>Ikbel Matmati</span>
                     </div>
                 </header>
 
@@ -2053,26 +2166,37 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                                     <span class="card-title">Pic estival (Juin-Août)</span>
                                     <span class="pill pill-copper">461,5 h / 3 mois</span>
                                 </div>
-                                <svg viewBox="0 0 540 155" width="100%" height="130" role="img" aria-label="Saisonnalité mensuelle des heures d'arrêt">
+                                <svg viewBox="0 0 540 165" width="100%" height="138" role="img" aria-label="Saisonnalité mensuelle des heures d'arrêt">
+                                    <line x1="12" y1="116" x2="512" y2="116" stroke="rgba(19,26,36,0.18)" stroke-width="1"/>
+                                    <line x1="12" y1="60" x2="512" y2="60" stroke="rgba(19,26,36,0.10)" stroke-width="1" stroke-dasharray="4 4"/>
                                     <!-- Monthly bars Jan-Dec -->
-                                    <rect x="16" y="72" width="26" height="44" rx="3" fill="#94a3b8"/>
-                                    <rect x="58" y="67" width="26" height="49" rx="3" fill="#94a3b8"/>
-                                    <rect x="100" y="64" width="26" height="52" rx="3" fill="#94a3b8"/>
-                                    <rect x="142" y="86" width="26" height="30" rx="3" fill="#94a3b8"/>
-                                    <rect x="184" y="89" width="26" height="27" rx="3" fill="#94a3b8"/>
-                                    <rect x="226" y="42" width="26" height="74" rx="3" fill="#c2410c"/>
-                                    <rect x="268" y="16" width="26" height="100" rx="3" fill="#b91c1c"/>
-                                    <rect x="310" y="22" width="26" height="94" rx="3" fill="#b91c1c"/>
-                                    <rect x="352" y="62" width="26" height="54" rx="3" fill="#94a3b8"/>
-                                    <rect x="394" y="63" width="26" height="53" rx="3" fill="#94a3b8"/>
-                                    <rect x="436" y="84" width="26" height="32" rx="3" fill="#94a3b8"/>
-                                    <rect x="478" y="92" width="26" height="24" rx="3" fill="#94a3b8"/>
+                                    <rect x="16" y="72" width="26" height="44" rx="3" fill="#94a3b8"><title>Janvier : 69,2 h</title></rect>
+                                    <rect x="58" y="67" width="26" height="49" rx="3" fill="#94a3b8"><title>Février : 78,1 h</title></rect>
+                                    <rect x="100" y="64" width="26" height="52" rx="3" fill="#94a3b8"><title>Mars : 82,8 h</title></rect>
+                                    <rect x="142" y="86" width="26" height="30" rx="3" fill="#94a3b8"><title>Avril : 48,2 h</title></rect>
+                                    <rect x="184" y="89" width="26" height="27" rx="3" fill="#94a3b8"><title>Mai : 42,5 h</title></rect>
+                                    <rect x="226" y="42" width="26" height="74" rx="3" fill="#c2410c"><title>Juin : 122,0 h</title></rect>
+                                    <rect x="268" y="16" width="26" height="100" rx="3" fill="#b91c1c"><title>Juillet : 176,8 h</title></rect>
+                                    <rect x="310" y="22" width="26" height="94" rx="3" fill="#b91c1c"><title>Août : 162,7 h</title></rect>
+                                    <rect x="352" y="62" width="26" height="54" rx="3" fill="#94a3b8"><title>Septembre : 86,5 h</title></rect>
+                                    <rect x="394" y="63" width="26" height="53" rx="3" fill="#94a3b8"><title>Octobre : 85,5 h</title></rect>
+                                    <rect x="436" y="84" width="26" height="32" rx="3" fill="#94a3b8"><title>Novembre : 50,2 h</title></rect>
+                                    <rect x="478" y="92" width="26" height="24" rx="3" fill="#94a3b8"><title>Décembre : 38,5 h</title></rect>
+                                    <text x="29" y="133" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#4b5565">Jan</text>
+                                    <text x="71" y="133" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#4b5565">Fév</text>
+                                    <text x="113" y="133" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#4b5565">Mar</text>
+                                    <text x="155" y="133" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#4b5565">Avr</text>
+                                    <text x="197" y="133" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#4b5565">Mai</text>
                                     <text x="239" y="133" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#c2410c">Juin</text>
-                                    <text x="239" y="148" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#c2410c">122h</text>
+                                    <text x="239" y="150" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#c2410c">122h</text>
                                     <text x="281" y="133" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#b91c1c">Juil</text>
-                                    <text x="281" y="148" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#b91c1c">177h</text>
+                                    <text x="281" y="150" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#b91c1c">177h</text>
                                     <text x="323" y="133" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#b91c1c">Août</text>
-                                    <text x="323" y="148" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#b91c1c">163h</text>
+                                    <text x="323" y="150" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#b91c1c">163h</text>
+                                    <text x="365" y="133" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#4b5565">Sep</text>
+                                    <text x="407" y="133" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#4b5565">Oct</text>
+                                    <text x="449" y="133" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#4b5565">Nov</text>
+                                    <text x="491" y="133" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" fill="#4b5565">Déc</text>
                                 </svg>
                             </div>
                             <ul class="clean-list" style="gap:7px;">
@@ -2093,8 +2217,8 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
             <!-- =================================================================
                  SLIDE 12 : STOCKS & FIABILITÉ FOURNISSEURS
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 12 (1:00) - Ikbel Matmati. 2 ruptures totales au 31/12 (A02 Résine HDPE et A15 Joint haute pression), surstocks immobilisant le BFR (rotation 2,56/an, valeur 984 282 TND) et retards critiques F04 (44,68 %) et F07 (53,33 %). -->
-            <section class="slide" data-speaker="Ikbel Matmati" data-note="Diapo 12 (1:00) · Ikbel Matmati : Expliquer le paradoxe stocks (984 282 TND en clôture, rotation 2,56/an vs 6,0, mais 2 ruptures totales A02 & A15) causé par F04 (44,68 % OTIF) et F07 (53,33 % OTIF).">
+            <!-- NOTE ORATEUR: Diapo 12 (1:00). 2 ruptures totales au 31/12 (A02 Résine HDPE et A15 Joint haute pression), surstocks immobilisant le BFR (rotation 2,56/an, valeur 984 282 TND) et retards critiques F04 (44,68 %) et F07 (53,33 %). -->
+            <section class="slide" data-note="Diapo 12 (1:00) : Expliquer le paradoxe stocks (984 282 TND en clôture, rotation 2,56/an vs 6,0, mais 2 ruptures totales A02 et A15) causé par F04 (44,68 % OTIF) et F07 (53,33 % OTIF).">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -2102,9 +2226,6 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                     <div class="topbar-left">
                         <span class="brand-pill">TUNISPACK</span>
                         <span class="section-crumb">05 · Stocks &amp; Fiabilité Fournisseurs</span>
-                    </div>
-                    <div class="topbar-right">
-                        <span class="speaker-badge"><span class="speaker-dot s3"></span>Ikbel Matmati</span>
                     </div>
                 </header>
 
@@ -2225,8 +2346,8 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
             <!-- =================================================================
                  SLIDE 13 : PLAN D'ACTION PRIORISÉ (PDCA & MATRICE EFFORT/IMPACT)
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 13 (1:05) - Ikbel Matmati. Matrice Effort/Impact et 5 actions concrètes (verrouillage saisies M1, stock sécurité & réallocation M1-M2, préventif M04 M3, standardisation moules L2 M2-M4, gouvernance PDCA M3-M6). -->
-            <section class="slide" data-speaker="Ikbel Matmati" data-note="Diapo 13 (1:05) · Ikbel Matmati : Présenter la matrice Effort/Impact et les 5 actions concrètes de M1 à M6 avec leurs cibles mesurables.">
+            <!-- NOTE ORATEUR: Diapo 13 (1:05). Matrice Effort/Impact et 5 actions concrètes (verrouillage saisies M1, stock sécurité & réallocation M1-M2, préventif M04 M3, standardisation moules L2 M2-M4, gouvernance PDCA M3-M6). -->
+            <section class="slide" data-note="Diapo 13 (1:05) : Présenter la matrice Effort/Impact et les 5 actions concrètes de M1 à M6 avec leurs cibles mesurables.">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -2234,9 +2355,6 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                     <div class="topbar-left">
                         <span class="brand-pill">TUNISPACK</span>
                         <span class="section-crumb">06 · Plan d'Action Priorisé (PDCA)</span>
-                    </div>
-                    <div class="topbar-right">
-                        <span class="speaker-badge"><span class="speaker-dot s3"></span>Ikbel Matmati</span>
                     </div>
                 </header>
 
@@ -2356,8 +2474,8 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
             <!-- =================================================================
                  SLIDE 14 : ESTIMATION FINANCIÈRE INDICATIVE (3 ANS)
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 14 (0:55) - Ikbel Matmati. Estimation financière indicative sur 3 ans : CAPEX 38 500 TND, OPEX 6 000 TND/an, gains bruts 65 500 TND/an, payback 0,65 an, ROI 363,6 %, VAN +109 471 TND. -->
-            <section class="slide" data-speaker="Ikbel Matmati" data-note="Diapo 14 (0:55) · Ikbel Matmati : Présenter les ordres de grandeur financiers indicatifs sur 3 ans (CAPEX 38 500 TND, OPEX 6 000 TND/an, gains 65 500 TND/an -> Payback 0,65 an, ROI 363,6 %, VAN +109 471 TND) en précisant qu'il s'agit d'une estimation à valider par pilote.">
+            <!-- NOTE ORATEUR: Diapo 14 (0:55). Estimation financière indicative sur 3 ans : CAPEX 38 500 TND, OPEX 6 000 TND/an, gains bruts 65 500 TND/an, payback 0,65 an, ROI 363,6 %, VAN +109 468 TND. -->
+            <section class="slide" data-note="Diapo 14 (0:55) : Présenter les ordres de grandeur financiers indicatifs sur 3 ans (CAPEX 38 500 TND, OPEX 6 000 TND/an, gains 65 500 TND/an -> Payback 0,65 an, ROI 363,6 %, VAN +109 468 TND) en précisant qu'il s'agit d'une estimation à valider par pilote.">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -2365,9 +2483,6 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                     <div class="topbar-left">
                         <span class="brand-pill">TUNISPACK</span>
                         <span class="section-crumb">06 · Estimation Financière (3 Ans)</span>
-                    </div>
-                    <div class="topbar-right">
-                        <span class="speaker-badge"><span class="speaker-dot s3"></span>Ikbel Matmati</span>
                     </div>
                 </header>
 
@@ -2395,7 +2510,7 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                         </div>
                         <div class="card card-steel spotlight" style="padding:20px 24px;">
                             <div style="font-family:var(--font-mono);font-size:13px;color:var(--steel);font-weight:700;">VAN (TAUX 10 %)</div>
-                            <div class="big-num steel" style="margin-top:8px;font-size:42px;">+109 471</div>
+                            <div class="big-num steel" style="margin-top:8px;font-size:42px;">+109 468</div>
                             <div style="font-size:15px;color:var(--ink-muted);margin-top:6px;">TND · ROI cumulé 3 ans : 363,6 %</div>
                         </div>
                     </div>
@@ -2446,14 +2561,14 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                                 </ul>
                             </div>
                             <div style="font-family:var(--font-mono);font-size:13px;color:var(--copper);background:var(--surface);padding:12px 14px;border-radius:8px;border:1px solid var(--copper-border);">
-                                Avertissement : chiffrage indicatif pédagogique issu du cas simulé 2025.
+                                Projection soutenance (hors chiffrage rapport), à valider par pilote.
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <footer class="slide-footer reveal d4">
-                    <span>Formule ROI = (178 500 net cumulé - 38 500 CAPEX) / 38 500 = 363,6 % · VAN (10 %) = +109 471 TND</span>
+                    <span>Formule ROI = (178 500 net cumulé - 38 500 CAPEX) / 38 500 = 363,6 % · VAN (10 %) = +109 468 TND</span>
                     <span class="folio">14 / 16</span>
                 </footer>
             </section>
@@ -2461,8 +2576,8 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
             <!-- =================================================================
                  SLIDE 15 : LIMITES & PERSPECTIVES
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 15 (0:45) - Ikbel Matmati. Prudence corrélation vs causalité, données simulées, assemblage .pbix sous Windows et pilote PDCA 3 mois. -->
-            <section class="slide" data-speaker="Ikbel Matmati" data-note="Diapo 15 (0:45) · Ikbel Matmati : Adopter une posture critique honnête sur les 4 limites (corrélation vs causalité, simulation, réception unique, .pbix Windows) et tracer les 3 perspectives opérationnelles.">
+            <!-- NOTE ORATEUR: Diapo 15 (0:45). Prudence corrélation vs causalité, données simulées, assemblage .pbix sous Windows et pilote PDCA 3 mois. -->
+            <section class="slide" data-note="Diapo 15 (0:45) : Adopter une posture critique honnête sur les 4 limites (corrélation vs causalité, simulation, réception unique, .pbix Windows) et tracer les 3 perspectives opérationnelles.">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -2471,66 +2586,40 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                         <span class="brand-pill">TUNISPACK</span>
                         <span class="section-crumb">06 · Limites &amp; Perspectives</span>
                     </div>
-                    <div class="topbar-right">
-                        <span class="speaker-badge"><span class="speaker-dot s3"></span>Ikbel Matmati</span>
-                    </div>
                 </header>
 
                 <div class="slide-body">
                     <div class="slide-header reveal d1">
-                        <h2 class="slide-title" data-editable>Rigueur critique : <em>limites</em> et suite du projet</h2>
-                        <p class="slide-subtitle" data-editable>Distinguer corrélation observée et preuve causale avant de généraliser le dispositif.</p>
+                        <h2 class="slide-title" data-editable>Rigueur critique : <em>limites</em> et perspectives</h2>
+                        <p class="slide-subtitle" data-editable>Séparer corrélation et causalité avant le déploiement atelier.</p>
                     </div>
 
                     <div class="grid-2 reveal d2">
                         <div class="card card-copper spotlight">
                             <div class="card-head">
-                                <span class="card-title">Limites méthodologiques assumées</span>
+                                <span class="card-title">Limites assumées</span>
                                 <span class="pill pill-copper">Prudence</span>
                             </div>
-                            <ul class="clean-list" style="gap:16px;margin-top:8px;">
-                                <li>
-                                    <strong>Corrélation vs causalité :</strong> la concomitance estivale entre pannes M04 et rebuts L2 est une corrélation forte, pas une preuve causale sans essai contrôlé.
-                                </li>
-                                <li>
-                                    <strong>Données 100 % simulées :</strong> exercice 2025 généré de façon déterministe (graine 20250101) ; les gains restent indicatifs.
-                                </li>
-                                <li>
-                                    <strong>Granularité achats :</strong> une date de réception unique par ligne de commande ne modélise pas encore les livraisons partielles multiples.
-                                </li>
-                                <li>
-                                    <strong>Environnement .pbix :</strong> scripts M, DAX et maquette validés sous Linux ; assemblage final du fichier .pbix à exécuter sous Windows Desktop.
-                                </li>
+                            <ul class="clean-list" style="gap:18px;margin-top:10px;">
+                                <li><strong>Corrélation != causalité :</strong> lien M04 / L2 à confirmer sur machine.</li>
+                                <li><strong>Données simulées :</strong> exercice 2025 déterministe (graine 20250101).</li>
+                                <li><strong>Achats :</strong> 1 date de réception finale par ligne de commande.</li>
+                                <li><strong>Livrable Linux :</strong> prototype HTML livré ; .pbix à assembler sous Windows.</li>
                             </ul>
                         </div>
 
                         <div class="card card-teal spotlight">
                             <div class="card-head">
-                                <span class="card-title">Perspectives concrètes</span>
+                                <span class="card-title">Perspectives</span>
                                 <span class="pill pill-teal">Déploiement</span>
                             </div>
-                            <ul class="clean-list teal-dots" style="gap:16px;margin-top:8px;">
-                                <li>
-                                    <strong>Assemblage Windows (.pbix) :</strong> importer les 5 requêtes M et mesures DAX selon le guide d'installation fourni.
-                                </li>
-                                <li>
-                                    <strong>Pilote PDCA de 3 mois :</strong> tester le préventif M04 et les standards moules L2 sur des données réelles d'atelier avant généralisation.
-                                </li>
-                                <li>
-                                    <strong>Enrichissement achats :</strong> scinder la table des commandes en en-tête et bons de réception pour suivre les livraisons partielles.
-                                </li>
-                                <li>
-                                    <strong>Gouvernance pérenne :</strong> maintenir l'anonymisation stricte conforme à la loi n° 2004-63 (INPDP).
-                                </li>
+                            <ul class="clean-list teal-dots" style="gap:18px;margin-top:10px;">
+                                <li><strong>Assemblage .pbix :</strong> importer les scripts M et DAX sous Windows.</li>
+                                <li><strong>Pilote 3 mois :</strong> valider préventif M04 et standards moules L2.</li>
+                                <li><strong>Réceptions multiples :</strong> scinder commandes et bons de réception.</li>
+                                <li><strong>Gouvernance :</strong> maintenir l'anonymisation loi n° 2004-63 (INPDP).</li>
                             </ul>
                         </div>
-                    </div>
-
-                    <div class="card spotlight reveal d3" style="padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
-                        <div style="font-size:19px;font-weight:600;color:var(--ink);">
-                            Livrables prêts dans le dépôt : CSV sources, scripts M &amp; DAX, maquette interactive 5 pages, rapport LaTeX et guide Windows.
-                        </div>
-                        <span class="pill pill-steel">Reproductibilité 100 %</span>
                     </div>
                 </div>
 
@@ -2543,8 +2632,8 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
             <!-- =================================================================
                  SLIDE 16 : CONCLUSION & QUESTIONS
                  ================================================================= -->
-            <!-- NOTE ORATEUR: Diapo 16 (0:45) - Ikbel Matmati. Synthèse des apports et remerciements au jury. -->
-            <section class="slide" data-speaker="Ikbel Matmati" data-note="Diapo 16 (0:45) · Ikbel Matmati : Récapituler les 3 apports clés du projet et ouvrir la séance de questions avec le jury.">
+            <!-- NOTE ORATEUR: Diapo 16 (0:45). Synthèse des apports et remerciements au jury. -->
+            <section class="slide" data-note="Diapo 16 (0:45) : Récapituler les 3 apports clés du projet et ouvrir la séance de questions avec le jury.">
                 <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div>
                 <div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
 
@@ -2554,7 +2643,7 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                         <span class="section-crumb">06 · Conclusion &amp; Questions</span>
                     </div>
                     <div class="topbar-right">
-                        <span class="speaker-badge"><span class="speaker-dot s3"></span>Ikbel Matmati</span>
+                        <a class="slide-action-link" href="../03_Dashboard/Tableau_de_Bord_TunisPack.html" target="_blank" rel="noopener">Démonstration Prototype BI -&gt;</a>
                     </div>
                 </header>
 
@@ -2627,6 +2716,16 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
         <span id="notesText"></span>
     </div>
 
+    <div class="overview-drawer" id="overviewDrawer" role="dialog" aria-modal="true" aria-label="Plan des diapositives">
+        <div class="overview-panel">
+            <div class="overview-head">
+                <strong style="font-size:18px;color:var(--ink);">Navigation rapide (16 diapositives)</strong>
+                <button class="notes-btn" id="closeOverviewBtn" style="color:var(--ink);border-color:var(--hairline-strong);">Fermer (Esc)</button>
+            </div>
+            <div class="overview-grid" id="overviewGrid"></div>
+        </div>
+    </div>
+
     <nav class="deck-controls" aria-label="Navigation de la présentation">
         <button class="nav-btn" id="prevBtn" aria-label="Diapositive précédente">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
@@ -2639,6 +2738,10 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
         </button>
         <button class="notes-btn" id="notesBtn" title="Afficher/masquer les notes orateur (N)">Notes (N)</button>
+        <button class="notes-btn" id="overviewBtn" title="Afficher toutes les diapositives (G)">Index (G)</button>
+        <button class="timer-btn" id="timerBtn" title="Chrono 15 min (clic : démarrer/pause, double-clic : reset)">15:00</button>
+        <button class="notes-btn" id="fsBtn" title="Plein écran (F)">F</button>
+        <a class="proto-link" href="../03_Dashboard/Tableau_de_Bord_TunisPack.html" target="_blank" rel="noopener" title="Ouvrir le tableau de bord interactif">Prototype BI -&gt;</a>
     </nav>
 
     <script>
@@ -2657,6 +2760,13 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                 this.notesSpeaker = document.getElementById('notesSpeaker');
                 this.notesText = document.getElementById('notesText');
                 this.notesBtn = document.getElementById('notesBtn');
+                this.overviewDrawer = document.getElementById('overviewDrawer');
+                this.overviewGrid = document.getElementById('overviewGrid');
+                this.overviewBtn = document.getElementById('overviewBtn');
+                this.timerBtn = document.getElementById('timerBtn');
+                this.fsBtn = document.getElementById('fsBtn');
+                this.timerLeft = 15 * 60;
+                this.timerId = null;
                 this.wheelLocked = false;
 
                 this.setupStageScale();
@@ -2664,6 +2774,8 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                 this.setupWheelNav();
                 this.setupTouchNav();
                 this.setupButtons();
+                this.setupOverview();
+                this.setupTimer();
                 this.setupSpotlightCards();
                 this.showSlide(0);
             }
@@ -2698,6 +2810,15 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                         this.showSlide(this.slides.length - 1);
                     } else if (e.key === 'n' || e.key === 'N') {
                         this.toggleNotes();
+                    } else if (e.key === 'g' || e.key === 'G') {
+                        this.toggleOverview();
+                    } else if (e.key === 'f' || e.key === 'F') {
+                        this.toggleFullscreen();
+                    } else if (e.key === 'Escape') {
+                        this.overviewDrawer.classList.remove('open');
+                        this.overviewBtn.classList.remove('active');
+                        this.notesDrawer.classList.remove('open');
+                        this.notesBtn.classList.remove('active');
                     }
                 });
             }
@@ -2729,6 +2850,80 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                 document.getElementById('prevBtn').addEventListener('click', () => this.showSlide(this.currentSlide - 1));
                 document.getElementById('nextBtn').addEventListener('click', () => this.showSlide(this.currentSlide + 1));
                 this.notesBtn.addEventListener('click', () => this.toggleNotes());
+                this.overviewBtn.addEventListener('click', () => this.toggleOverview());
+                this.fsBtn.addEventListener('click', () => this.toggleFullscreen());
+                document.getElementById('closeOverviewBtn').addEventListener('click', () => this.toggleOverview(false));
+                this.overviewDrawer.addEventListener('click', (e) => {
+                    if (e.target === this.overviewDrawer) this.toggleOverview(false);
+                });
+            }
+
+            setupOverview() {
+                this.overviewGrid.innerHTML = '';
+                this.slides.forEach((slide, i) => {
+                    const num = String(i + 1).padStart(2, '0');
+                    const titleEl = slide.querySelector('.slide-title, .cover-title');
+                    const crumbEl = slide.querySelector('.section-crumb');
+                    const title = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : `Diapositive ${num}`;
+                    const crumb = crumbEl ? crumbEl.textContent.trim() : 'Soutenance';
+                    const btn = document.createElement('button');
+                    btn.className = 'overview-item';
+                    btn.innerHTML = `<div class="overview-num">${num} / ${this.slides.length}</div><div class="overview-title">${title}</div><div class="overview-crumb">${crumb}</div>`;
+                    btn.addEventListener('click', () => {
+                        this.showSlide(i);
+                        this.toggleOverview(false);
+                    });
+                    this.overviewGrid.appendChild(btn);
+                });
+            }
+
+            toggleOverview(forceState) {
+                const open = typeof forceState === 'boolean' ? forceState : !this.overviewDrawer.classList.contains('open');
+                this.overviewDrawer.classList.toggle('open', open);
+                this.overviewBtn.classList.toggle('active', open);
+            }
+
+            toggleFullscreen() {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen?.().catch(() => {});
+                } else {
+                    document.exitFullscreen?.().catch(() => {});
+                }
+            }
+
+            setupTimer() {
+                const draw = () => {
+                    const m = String(Math.floor(this.timerLeft / 60)).padStart(2, '0');
+                    const s = String(this.timerLeft % 60).padStart(2, '0');
+                    this.timerBtn.textContent = `${m}:${s}`;
+                    this.timerBtn.classList.toggle('warn', this.timerLeft > 0 && this.timerLeft <= 120);
+                    this.timerBtn.classList.toggle('done', this.timerLeft === 0);
+                };
+                this.timerBtn.addEventListener('click', () => {
+                    if (this.timerId) {
+                        clearInterval(this.timerId);
+                        this.timerId = null;
+                        this.timerBtn.classList.remove('running');
+                    } else {
+                        this.timerBtn.classList.add('running');
+                        this.timerId = setInterval(() => {
+                            if (this.timerLeft > 0) this.timerLeft -= 1;
+                            draw();
+                            if (this.timerLeft === 0) {
+                                clearInterval(this.timerId);
+                                this.timerId = null;
+                                this.timerBtn.classList.remove('running');
+                            }
+                        }, 1000);
+                    }
+                });
+                this.timerBtn.addEventListener('dblclick', () => {
+                    clearInterval(this.timerId);
+                    this.timerId = null;
+                    this.timerLeft = 15 * 60;
+                    this.timerBtn.classList.remove('running', 'warn', 'done');
+                    draw();
+                });
             }
 
             setupSpotlightCards() {
@@ -2761,8 +2956,11 @@ OTIF %          = DIVIDE( CALCULATE( COUNTROWS(FAIT_COMMANDE), Statut = "À temp
                 this.progressFill.style.width = `${((this.currentSlide + 1) / total) * 100}%`;
 
                 const activeSlide = this.slides[this.currentSlide];
-                this.notesSpeaker.textContent = activeSlide.dataset.speaker || 'Notes';
+                this.notesSpeaker.textContent = `Notes orateur (${num} / ${total})`;
                 this.notesText.textContent = activeSlide.dataset.note || '';
+                Array.from(this.overviewGrid.children).forEach((item, i) => {
+                    item.classList.toggle('current', i === this.currentSlide);
+                });
             }
         }
 

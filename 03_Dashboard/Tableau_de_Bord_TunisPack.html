@@ -3,349 +3,572 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TunisPack Industries — Tableau de Bord Power BI (Thème Clair)</title>
+  <title>TunisPack BI | Prototype 2025</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #FFFFFF;
-      --bg-canvas: #F8FAFC;
-      --bg-card: #FFFFFF;
-      --text-main: #172B4D;
-      --text-sec: #64748B;
-      --blue: #2563EB;
-      --blue-sec: #60A5FA;
-      --blue-light: #DBEAFE;
-      --blue-soft: #EFF6FF;
-      --green: #16A34A;
-      --green-bg: #DCFCE7;
-      --amber: #D97706;
-      --amber-bg: #FEF3C7;
-      --amber-text: #92400E;
-      --red: #DC2626;
-      --red-bg: #FEE2E2;
-      --border: #E2E8F0;
-      --sep: #F1F5F9;
+      --bg-canvas: #F7F5F0;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F0EDE5;
+      --ink: #131A24;
+      --ink-sec: #4B5565;
+      --ink-soft: #6B7485;
+      --steel: #1D4ED8;
+      --steel-soft: #EFF4FF;
+      --steel-border: rgba(29, 78, 216, 0.22);
+      --teal: #0F766E;
+      --teal-soft: #EFFCF9;
+      --teal-border: rgba(15, 118, 110, 0.24);
+      --copper: #C2410C;
+      --copper-soft: #FFF5ED;
+      --copper-border: rgba(194, 65, 12, 0.26);
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --danger-border: rgba(185, 28, 28, 0.24);
+      --border: rgba(19, 26, 36, 0.10);
+      --border-strong: rgba(19, 26, 36, 0.22);
+      --sep: rgba(19, 26, 36, 0.06);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --shadow-card: 0 2px 8px rgba(19, 26, 36, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-float: 0 12px 28px rgba(19, 26, 36, 0.14);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: rgba(194, 65, 12, 0.18); color: var(--ink); }
+
     body {
-      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-canvas);
-      color: var(--text-main);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 92% 4%, rgba(29, 78, 216, 0.04) 0%, transparent 36%),
+        radial-gradient(circle at 6% 86%, rgba(15, 118, 110, 0.035) 0%, transparent 40%),
+        var(--bg-canvas);
+      color: var(--ink);
       min-height: 100vh;
-      line-height: 1.45;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
     }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg-subtle); }
+    ::-webkit-scrollbar-thumb { background: rgba(19, 26, 36, 0.18); border-radius: 999px; }
+
     .num, .mono {
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
       font-variant-numeric: tabular-nums;
     }
-    /* En-tête Thème Clair strict avec filet supérieur bleu #2563EB */
+
+    /* En-tête + navigation unifiés */
     .top-header {
-      background: var(--bg-main);
-      border-top: 4px solid var(--blue);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 1px 4px rgba(23, 43, 77, 0.04);
     }
+
     .top-header-inner {
       max-width: 1480px;
       margin: 0 auto;
-      padding: 12px 24px 10px;
+      padding: 10px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
     }
-    .brand h1 {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--text-main);
-      text-wrap: balance;
-      letter-spacing: -0.01em;
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .brand p {
-      font-size: 12.5px;
-      color: var(--text-sec);
-      margin-top: 2px;
-      text-wrap: pretty;
-    }
-    .sim-pill {
-      background: var(--amber-bg);
-      border: 1px solid #FCD34D;
-      color: var(--amber-text);
-      font-size: 11.5px;
+
+    .brand-mark {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
       font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 8px;
+      letter-spacing: 0.08em;
+      padding: 5px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 600;
+      color: var(--ink-sec);
+      cursor: pointer;
+      transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out), transform 0.1s var(--ease-out);
       white-space: nowrap;
     }
 
-    /* Barre de segments (Slicers) */
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn:active { transform: scale(0.98); }
+    .tab-btn:focus-visible { outline: 2px solid var(--steel); outline-offset: 1px; }
+    .tab-btn.active {
+      background: var(--bg-surface);
+      color: var(--ink);
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(19, 26, 36, 0.08);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sim-pill {
+      background: var(--copper-soft);
+      border: 1px solid var(--copper-border);
+      color: var(--copper);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .deck-link {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 11.8px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: border-color 0.15s var(--ease-out), background-color 0.15s var(--ease-out), transform 0.1s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .deck-link:hover { border-color: var(--steel); background: var(--steel-soft); color: var(--steel); }
+    .deck-link:active { transform: scale(0.98); }
+
+    /* Barre de filtres compacte */
     .slicers-wrap {
       max-width: 1480px;
-      margin: 14px auto 12px;
+      margin: 12px auto 12px;
       padding: 0 24px;
     }
+
     .slicers {
-      background: var(--bg-main);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-radius: 12px;
+      padding: 10px 12px;
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       align-items: flex-end;
-      box-shadow: 0 1px 2px rgba(23, 43, 77, 0.03);
+      box-shadow: var(--shadow-card);
     }
+
     .slicer-group {
       display: flex;
       flex-direction: column;
       gap: 3px;
-      flex: 1 1 170px;
+      flex: 1 1 160px;
     }
+
     .slicer-group label {
-      font-size: 10.5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-sec);
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
     }
+
     select {
       font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 7px 10px;
+      font-size: 12.2px;
+      font-weight: 600;
+      padding: 7px 9px;
       border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--bg-canvas);
-      color: var(--text-main);
+      color: var(--ink);
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s var(--ease-out);
     }
-    select:focus { outline: 2px solid var(--blue-light); border-color: var(--blue); background: var(--bg-main); }
-    button.reset-btn {
+
+    select:hover { border-color: var(--border-strong); }
+    select:focus-visible { outline: 2px solid var(--steel); outline-offset: 1px; background: var(--bg-surface); }
+
+    .btn-ghost {
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 7px 12px;
       border-radius: 7px;
-      border: 1px solid var(--blue-sec);
-      background: var(--blue-light);
-      color: var(--blue);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink);
       cursor: pointer;
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      transition: background-color 0.15s var(--ease-out), transform 0.1s var(--ease-out);
       white-space: nowrap;
     }
-    button.reset-btn:hover { background: #BFDBFE; }
-    button.reset-btn:active, .tab-btn:active { transform: scale(0.98); }
 
-    /* Navigation 5 pages Power BI */
-    nav.tabs {
-      max-width: 1480px;
-      margin: 0 auto 14px;
-      padding: 0 24px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      flex: 1 1 200px;
-      border: 1px solid var(--border);
-      background: var(--bg-main);
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 12.8px;
-      font-weight: 600;
-      color: var(--text-sec);
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
-    }
-    .tab-btn:hover { border-color: var(--blue-sec); color: var(--text-main); }
-    .tab-btn.active {
-      background: var(--blue-light);
-      color: var(--blue);
-      border: 1.5px solid var(--blue);
-      font-weight: 700;
-    }
+    .btn-ghost:hover { background: var(--steel-soft); color: var(--steel); border-color: var(--steel-border); }
+    .btn-ghost:active { transform: scale(0.98); }
 
-    main {
-      max-width: 1480px;
-      margin: 0 auto 36px;
-      padding: 0 24px;
-    }
-    .page { display: none; }
-    .page.active { display: block; }
-
-    .question-bar {
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--blue);
-      padding: 10px 14px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-      font-size: 12.8px;
-      color: var(--text-main);
-      display: flex;
+    .chips-bar {
+      display: none;
+      align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
+      margin-top: 8px;
     }
-    .question-bar .lvl { color: var(--blue); font-weight: 700; font-size: 12px; }
+    .chips-bar.has-filters { display: flex; }
+
+    .chips-list { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border: none;
+      cursor: pointer;
+    }
+    .filter-chip:active { transform: scale(0.97); }
+    .scope-note { font-size: 11px; color: var(--ink-sec); }
+
+    main {
+      max-width: 1480px;
+      margin: 0 auto 32px;
+      padding: 0 24px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .empty-banner {
+      background: var(--copper-soft);
+      border: 1px solid var(--copper-border);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+    }
 
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
+
     .card {
       position: relative;
-      background: var(--bg-card);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 14px 16px;
-      box-shadow: 0 1px 3px rgba(23, 43, 77, 0.04);
+      box-shadow: var(--shadow-card);
       overflow: hidden;
     }
+
+    .card.spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      background: radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(29, 78, 216, 0.045), transparent 60%);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .card.spotlight:hover::after { opacity: 1; }
+    }
+
     .kpi-card {
-      border-top: 3px solid var(--blue);
-      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
     }
-    .kpi-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-sec);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .kpi-value {
-      font-size: clamp(18px, 1.35vw, 22px);
-      font-weight: 800;
-      margin: 6px 0 6px;
-      color: var(--text-main);
-      white-space: nowrap;
-    }
-    .kpi-meta {
-      font-size: 11.5px;
-      color: var(--text-sec);
+
+    .kpi-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
     }
+
+    .kpi-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .kpi-dot.ok { background: var(--teal); }
+    .kpi-dot.warn { background: var(--copper); }
+    .kpi-dot.bad { background: var(--danger); }
+    .kpi-dot.info { background: var(--steel); }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-meta {
+      font-size: 11.2px;
+      color: var(--ink-sec);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
     .pill {
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.8px;
       font-weight: 700;
       display: inline-block;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
-    .pill.ok { background: var(--green-bg); color: #166534; }
-    .pill.warn { background: var(--amber-bg); color: var(--amber-text); }
-    .pill.bad { background: var(--red-bg); color: #991B1B; }
-    .pill.info { background: var(--blue-light); color: var(--blue); }
+    .pill.ok { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal-border); }
+    .pill.warn { background: var(--copper-soft); color: var(--copper); border: 1px solid var(--copper-border); }
+    .pill.bad { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+    .pill.info { background: var(--steel-soft); color: var(--steel); border: 1px solid var(--steel-border); }
 
     .bento-2 {
       display: grid;
       grid-template-columns: 7fr 5fr;
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 12px;
     }
+
     .bento-equal {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 12px;
     }
-    @media (max-width: 1000px) {
+
+    @media (max-width: 1020px) {
       .bento-2, .bento-equal { grid-template-columns: 1fr; }
     }
 
-    .card h3 {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 3px;
-      text-wrap: balance;
-    }
-    .card .sub {
-      font-size: 11.5px;
-      color: var(--text-sec);
-      margin-bottom: 12px;
-      text-wrap: pretty;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-    th {
-      text-align: left;
-      padding: 8px 9px;
-      background: var(--blue-light);
-      color: var(--text-main);
-      font-weight: 700;
-      border-bottom: 1.5px solid var(--blue-sec);
-    }
-    td {
-      padding: 7px 9px;
-      border-bottom: 1px solid var(--sep);
-      vertical-align: middle;
-    }
-    tbody tr:nth-child(even) td { background: var(--bg-canvas); }
-    tbody tr:hover td { background: var(--blue-soft); }
-    .right { text-align: right; }
-
-    .alert-item {
-      background: var(--bg-canvas);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 12px;
+    .card-title-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       margin-bottom: 8px;
     }
-    .alert-item strong { font-size: 12.5px; color: var(--text-main); display: block; }
-    .alert-item span.det { font-size: 11.5px; color: var(--text-sec); }
 
-    .synth-box {
-      background: var(--blue-soft);
-      border: 1px solid var(--blue-sec);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 12.2px;
-      color: var(--text-main);
-      margin-top: 10px;
+    .card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      text-wrap: balance;
     }
-    .synth-box h4 { font-size: 12.5px; color: var(--blue); margin-bottom: 6px; }
-    .synth-box ul { padding-left: 16px; display: grid; gap: 4px; }
 
-    svg.chart { width: 100%; height: auto; display: block; }
-    .bar-row { margin-bottom: 9px; }
-    .bar-row-hd { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; gap: 8px; }
-    .bar-track { background: var(--sep); height: 10px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
-    .tooltip-note { font-size: 11px; color: var(--text-sec); margin-top: 8px; font-style: italic; }
+    .card .sub {
+      font-size: 11.4px;
+      color: var(--ink-sec);
+      margin-bottom: 8px;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--ink-sec);
+      margin-bottom: 6px;
+      align-items: center;
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch-box { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+    .swatch-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .swatch-dash { width: 12px; height: 0; border-top: 2px dashed; display: inline-block; }
+
+    svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+    .svg-click { cursor: pointer; transition: opacity 0.14s ease; }
+    .svg-click:hover { opacity: 0.82; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 11.8px; }
+    th {
+      text-align: left;
+      padding: 7px 8px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1.5px solid var(--border-strong);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    td { padding: 7px 8px; border-bottom: 1px solid var(--sep); vertical-align: middle; }
+    tbody tr.clickable-row { cursor: pointer; transition: background-color 0.12s ease; }
+    tbody tr:nth-child(even) td { background: rgba(247, 245, 240, 0.5); }
+    tbody tr:hover td { background: var(--steel-soft); }
+    tbody tr.selected-row td { background: #DBEAFE; font-weight: 600; }
+    .right { text-align: right; }
+
+    .alert-item {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      cursor: pointer;
+      transition: border-color 0.14s var(--ease-out), background-color 0.14s var(--ease-out), transform 0.1s var(--ease-out);
+    }
+    .alert-item:hover { border-color: var(--steel); background: var(--steel-soft); }
+    .alert-item:active { transform: scale(0.99); }
+    .alert-item strong { font-size: 12.2px; color: var(--ink); display: block; }
+    .alert-item span.det { font-size: 11.2px; color: var(--ink-sec); }
+
+    .synth-line {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--steel-soft);
+      border: 1px solid var(--steel-border);
+      font-size: 11.8px;
+      color: var(--ink);
+    }
+
+    .bar-row {
+      margin-bottom: 8px;
+      padding: 4px 6px;
+      border-radius: 7px;
+      transition: background-color 0.12s ease;
+    }
+    .bar-row.interactive { cursor: pointer; }
+    .bar-row.interactive:hover { background: var(--steel-soft); }
+    .bar-row.active-bar { background: #DBEAFE; }
+    .bar-row-hd { display: flex; justify-content: space-between; font-size: 11.8px; margin-bottom: 4px; gap: 8px; }
+    .bar-track { background: var(--bg-subtle); height: 9px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); position: relative; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.22s var(--ease-out); }
+    .bar-target { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); opacity: 0.7; }
+
+    .seg-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+    .seg-btn {
+      font-family: inherit;
+      font-size: 11.2px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--ink-sec);
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .seg-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .seg-btn:active { transform: scale(0.97); }
+    .seg-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    .tooltip-note { font-size: 11px; color: var(--ink-soft); margin-top: 8px; }
+
+    #chartTooltip {
+      position: fixed;
+      z-index: 999;
+      pointer-events: none;
+      background: rgba(19, 26, 36, 0.96);
+      color: #F9FAFB;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      line-height: 1.38;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      transform: translateY(4px) scale(0.97);
+      transition: opacity 0.12s var(--ease-out), transform 0.12s var(--ease-out);
+      max-width: 260px;
+    }
+    #chartTooltip.visible { opacity: 1; transform: translateY(0) scale(1); }
+    #chartTooltip .tt-title { font-weight: 700; margin-bottom: 2px; color: #FFFFFF; }
+    #chartTooltip .tt-row { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #D1D5DB; }
+
     footer.page-footer {
       max-width: 1480px;
       margin: 0 auto 24px;
-      padding: 0 24px;
-      font-size: 11.5px;
-      color: var(--text-sec);
+      padding: 10px 24px 0;
+      border-top: 1px solid var(--border);
+      font-size: 11.2px;
+      color: var(--ink-soft);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -353,289 +576,264 @@
 
 <header class="top-header">
   <div class="top-header-inner">
-    <div class="brand">
-      <h1>TunisPack Industries — Pilotage Décisionnel Industriel</h1>
-      <p>ESEN Manouba (2026–2027) · Groupe TunisPack : Med Aziz Tabakh, Wissal Jaafer, Ikbel Matmati · Encadrante : Ibtihel Jlassi · Actualisation : 31/12/2025</p>
+    <div class="brand-row">
+      <span class="brand-mark">TunisPack</span>
+      <div class="brand">
+        <h1>Pilotage BI 2025</h1>
+      </div>
     </div>
-    <div class="sim-pill">Cas fictif — Données simulées à des fins pédagogiques — Exercice 2025</div>
+
+    <nav class="tabs" role="tablist" aria-label="Pages du tableau de bord">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-page="p1">1. Synthèse</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-page="p2">2. Production &amp; Qualité</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-page="p3">3. Maintenance</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-page="p4">4. Stocks &amp; Achats</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-page="p5">5. Données &amp; PDCA</button>
+    </nav>
+
+    <div class="header-actions">
+      <span class="sim-pill">Simulé 2025 (TND)</span>
+      <a class="deck-link" href="../02_Presentation/presentation.html">&lt;- Diapos</a>
+    </div>
   </div>
 </header>
 
 <div class="slicers-wrap">
-  <div class="slicers">
+  <div class="slicers" role="region" aria-label="Filtres croisés">
     <div class="slicer-group">
-      <label for="fMois">Exercice / Mois (2025)</label>
-      <select id="fMois"><option value="ALL">2025 complet (Jan–Déc)</option></select>
+      <label for="fMois">Mois</label>
+      <select id="fMois"><option value="ALL">2025 (Jan à Déc)</option></select>
     </div>
     <div class="slicer-group">
-      <label for="fLigne">Ligne de fabrication</label>
+      <label for="fLigne">Ligne</label>
       <select id="fLigne">
-        <option value="ALL">Toutes (L1, L2, L3)</option>
-        <option value="L1">L1 — Extrusion & Thermo.</option>
-        <option value="L2">L2 — Injection & Soufflage</option>
-        <option value="L3">L3 — Bouchonnerie</option>
+        <option value="ALL">Toutes (L1 à L3)</option>
+        <option value="L1">L1 : Extrusion</option>
+        <option value="L2">L2 : Inj. &amp; Soufflage</option>
+        <option value="L3">L3 : Bouchonnerie</option>
       </select>
     </div>
     <div class="slicer-group">
-      <label for="fProd">Produit fini</label>
-      <select id="fProd"><option value="ALL">Tous (P01–P06)</option></select>
+      <label for="fProd">Produit</label>
+      <select id="fProd"><option value="ALL">Tous (P01 à P06)</option></select>
     </div>
     <div class="slicer-group">
       <label for="fMach">Machine</label>
-      <select id="fMach"><option value="ALL">Toutes (M01–M08)</option></select>
+      <select id="fMach"><option value="ALL">Toutes (M01 à M08)</option></select>
     </div>
     <div class="slicer-group">
-      <label for="fFourn">Fournisseur (fictif)</label>
-      <select id="fFourn"><option value="ALL">Tous (F01–F10)</option></select>
+      <label for="fFourn">Fournisseur</label>
+      <select id="fFourn"><option value="ALL">Tous (F01 à F10)</option></select>
     </div>
-    <button class="reset-btn" id="btnReset">Effacer filtres</button>
+    <button class="btn-ghost" id="btnReset" type="button">Réinitialiser</button>
+  </div>
+  <div class="chips-bar" id="chipsBar">
+    <div class="chips-list" id="activeChips"></div>
+    <span class="scope-note" id="scopeNote"></span>
   </div>
 </div>
 
-<nav class="tabs" role="tablist">
-  <button class="tab-btn active" data-page="p1">1. Synthèse Direction</button>
-  <button class="tab-btn" data-page="p2">2. Production & Qualité</button>
-  <button class="tab-btn" data-page="p3">3. Maintenance & Machines</button>
-  <button class="tab-btn" data-page="p4">4. Stocks & Approvisionnement</button>
-  <button class="tab-btn" data-page="p5">5. Qualité Données & Décisions</button>
-</nav>
-
 <main>
-  <!-- PAGE 1 : SYNTHÈSE DIRECTION -->
+  <div id="emptyStateContainer"></div>
+
+  <!-- PAGE 1 : SYNTHÈSE -->
   <section id="p1" class="page active">
-    <div class="question-bar">
-      <span><strong>Page 1 — Synthèse Direction :</strong> Les indicateurs consolidés respectent-ils les cibles ou masquent-ils des dérives critiques sur certaines lignes, machines ou fournisseurs ?</span>
-      <span class="lvl mono">Niveau Stratégique</span>
-    </div>
     <div class="kpi-grid" id="p1-kpis"></div>
     <div class="bento-2">
-      <div class="card">
-        <h3>Production planifiée vs réalisée & Taux de réalisation mensuel (2025)</h3>
-        <div class="sub">Unité homogène : millions de pièces · Ligne pointillée verte = cible 95 % (décrochage estival juin–sept. sur L2 / M04)</div>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>Production mensuelle vs Plan (cible 95 %)</h3>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="swatch-box" style="background:#DBEAFE;border:1px solid #60A5FA;"></span>Planifié (M pcs)</span>
+          <span class="legend-item"><span class="swatch-box" style="background:#1D4ED8;"></span>Réalisé (M pcs)</span>
+          <span class="legend-item"><span class="swatch-dot" style="background:#B91C1C;"></span>Réalisation (%)</span>
+          <span class="legend-item"><span class="swatch-dash" style="border-color:#0F766E;"></span>95 %</span>
+        </div>
         <div id="chart-p1-prod"></div>
       </div>
-      <div class="card">
-        <h3>Alertes prioritaires & Interprétation Direction</h3>
-        <div class="sub">Pourquoi les moyennes globales ne doivent pas masquer les écarts locaux</div>
-        <div class="alert-item">
-          <div><strong>Ligne L2 (P01, P02, P03)</strong><span class="det">92,75 % réalisation | 3,79 % rebut | 2 396 pcs/h</span></div>
-          <span class="pill bad">ÉCART</span>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>Alertes locales</h3>
+          <span class="pill warn" id="p1-alert-count">0 alerte</span>
         </div>
-        <div class="alert-item">
-          <div><strong>Machine M04 (Souffleuse S1)</strong><span class="det">86,81 % disponibilité | 523,4 h d'arrêt (50,2 % du total)</span></div>
-          <span class="pill bad">CRITIQUE</span>
-        </div>
-        <div class="alert-item">
-          <div><strong>Fournisseurs F04 & F07</strong><span class="det">OTIF 44,68 % (F04) et 53,33 % (F07)</span></div>
-          <span class="pill bad">CRITIQUE</span>
-        </div>
-        <div class="alert-item">
-          <div><strong>Stocks A02 & A15 (31/12/2025)</strong><span class="det">Rupture complète (0 en stock) en résine HDPE et joints</span></div>
-          <span class="pill bad">RUPTURE</span>
-        </div>
-        <div class="alert-item">
-          <div><strong>Qualité L2 (P01, P02, P03)</strong><span class="det">NC 3,05 % (P01), 2,55 % (P02) &gt; 2,5 % · 3,44 % (P03) &gt; 3,0 %</span></div>
-          <span class="pill warn">VIGILANCE</span>
-        </div>
-        <div class="synth-box">
-          <h4>Synthèse analytique :</h4>
-          <ul>
-            <li>Les taux consolidés (95,98 % réal., 97,94 % conformité, 96,71 % dispo.) atteignent les cibles.</li>
-            <li>La désagrégation révèle 3 goulots : <strong>M04</strong> (50,2 % des arrêts usine), la dérive estivale de <strong>L2</strong>, et les retards <strong>F04/F07</strong> provoquant 2 ruptures fin décembre (A02, A15).</li>
-            <li>Priorité : préventif M04, sécurisation A02/A15 et réallocation F04/F07.</li>
-          </ul>
-        </div>
+        <div id="p1-alerts"></div>
+        <div class="synth-line" id="p1-synth"></div>
       </div>
     </div>
   </section>
 
   <!-- PAGE 2 : PRODUCTION & QUALITÉ -->
   <section id="p2" class="page">
-    <div class="question-bar">
-      <span><strong>Page 2 — Production & Qualité :</strong> Quelles lignes, quels produits et quelles causes de non-conformité expliquent les écarts de volume et les pertes matière ?</span>
-      <span class="lvl mono">Production & Contrôle Qualité</span>
-    </div>
     <div class="kpi-grid" id="p2-kpis"></div>
     <div class="bento-equal">
-      <div class="card">
-        <h3>Réalisation (%), Rebut (%) & Productivité (pcs/h) par ligne</h3>
-        <div class="sub">L1 (3 063 pcs/h) et L3 (4 152 pcs/h) tiennent &gt; 97,4 % ; L2 chute à 92,75 % (2 396 pcs/h)</div>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>Performance par ligne (cible 95 %)</h3>
+        </div>
         <div id="chart-p2-lines"></div>
       </div>
-      <div class="card">
-        <h3>Pareto des causes de non-conformité (FAIT_QUALITÉ)</h3>
-        <div class="sub">Les 3 premières causes (bavures, épaisseur, déformation thermique) cumulent 78,9 % des défauts</div>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>Pareto des non-conformités</h3>
+          <span class="pill warn" id="p2-pareto-badge">Top 3</span>
+        </div>
         <div id="chart-p2-pareto"></div>
       </div>
     </div>
     <div class="bento-equal">
-      <div class="card">
-        <h3>Détail par produit fini (Unité homogène : pièce)</h3>
-        <div class="sub">Distinction entre Taux de rebut ligne (sur fabriqué) et Défauts contrôle (sur inspecté)</div>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>Produits finis (pièces)</h3>
+        </div>
         <div id="table-p2-prod"></div>
       </div>
-      <div class="card">
-        <h3>Évolution mensuelle du taux de défauts (%) & rebuts (%)</h3>
-        <div class="sub">Dégradation estivale marquée de juin à septembre (jusqu'à 2,45 % de défauts en juin)</div>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>Rebut (%) et défauts (%) par mois</h3>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="swatch-dot" style="background:#C2410C;"></span>Rebut (%)</span>
+          <span class="legend-item"><span class="swatch-dot" style="background:#1D4ED8;"></span>Défauts (%)</span>
+          <span class="legend-item"><span class="swatch-dash" style="border-color:#B91C1C;"></span>Seuil 2,5 %</span>
+        </div>
         <div id="chart-p2-trend"></div>
       </div>
     </div>
   </section>
 
-  <!-- PAGE 3 : MAINTENANCE & MACHINES -->
+  <!-- PAGE 3 : MAINTENANCE -->
   <section id="p3" class="page">
-    <div class="question-bar">
-      <span><strong>Page 3 — Maintenance & Machines :</strong> Quelles machines concentrent les arrêts non planifiés et quel est le délai moyen de réparation (MTTR) ?</span>
-      <span class="lvl mono">Maintenance & Fiabilité</span>
-    </div>
     <div class="kpi-grid" id="p3-kpis"></div>
     <div class="bento-equal">
-      <div class="card">
-        <h3>Heures d'arrêt non planifiées par machine (2025)</h3>
-        <div class="sub">M04 (Souffleuse S1, mise en service 2016) concentre 50,2 % des arrêts totaux</div>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>Arrêts non planifiés par machine</h3>
+        </div>
+        <div class="sub" id="sub-p3-mach"></div>
         <div id="chart-p3-mach"></div>
       </div>
-      <div class="card">
-        <h3>Tendance mensuelle des arrêts (h) & Disponibilité (%)</h3>
-        <div class="sub">Pic estival juin–août (176,8 h en juillet ; 162,7 h en août ; dispo. usine 93,31 % en août)</div>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>Arrêts (h) et Disponibilité (%)</h3>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="swatch-box" style="background:#FEE2E2;border:1px solid #B91C1C;"></span>Pic &gt; 100 h</span>
+          <span class="legend-item"><span class="swatch-box" style="background:#DBEAFE;border:1px solid #1D4ED8;"></span>Arrêts (h)</span>
+          <span class="legend-item"><span class="swatch-dot" style="background:#0F766E;"></span>Dispo (%)</span>
+          <span class="legend-item"><span class="swatch-dash" style="border-color:#0F766E;"></span>90 %</span>
+        </div>
         <div id="chart-p3-trend"></div>
       </div>
     </div>
     <div class="bento-2">
-      <div class="card">
-        <h3>Classement des 8 machines par criticité</h3>
-        <div class="sub">Disponibilité calculée sur dénominateur fiable Calendrier_Ouverture (3 968 h/machine/an) · Coûts simulés (TND)</div>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>Parc machines (base 3 968 h/an)</h3>
+        </div>
         <div id="table-p3-mach"></div>
       </div>
-      <div class="card">
-        <h3>Répartition des arrêts par type de panne corrective</h3>
-        <div class="sub">Surchauffes moteur, capteurs, usure moule et fuites hydrauliques dominent</div>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>Causes d'arrêt correctif</h3>
+        </div>
         <div id="chart-p3-causes"></div>
-        <p class="tooltip-note">Note méthodologique : 2 interventions correctives « En cours » au 31/12/2025 sont exclues du MTTR (194 clôturées retenues).</p>
+        <p class="tooltip-note">MTTR sur 194 clôturées (2 interventions en cours exclues).</p>
       </div>
     </div>
   </section>
 
-  <!-- PAGE 4 : STOCKS & APPROVISIONNEMENT -->
+  <!-- PAGE 4 : STOCKS & ACHATS -->
   <section id="p4" class="page">
-    <div class="question-bar">
-      <span><strong>Page 4 — Stocks & Approvisionnement :</strong> Quels articles sont en rupture ou surstockage, et quels fournisseurs dégradent le taux OTIF ?</span>
-      <span class="lvl mono">Magasin & Achats</span>
-    </div>
     <div class="kpi-grid" id="p4-kpis"></div>
     <div class="bento-equal">
-      <div class="card">
-        <h3>Couverture stock de clôture vs Seuil minimum (Top 7 tendus)</h3>
-        <div class="sub">A02 (résine HDPE) et A15 (joint buse) tombent à 0 % fin décembre</div>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>Couverture vs seuil mini (Top 7 tendus)</h3>
+        </div>
         <div id="chart-p4-cov"></div>
       </div>
-      <div class="card">
-        <h3>Performance livraison fournisseurs : OTIF (%) sur lignes échues</h3>
-        <div class="sub">Exclut les 12 lignes annulées et les 3 commandes à promesse en janvier 2026 (cible ≥ 90 %)</div>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>OTIF fournisseurs (cible 90 %)</h3>
+          <span class="pill info">414 échues</span>
+        </div>
         <div id="chart-p4-otif"></div>
       </div>
     </div>
     <div class="bento-equal">
-      <div class="card">
-        <h3>Consommation mensuelle valorisée (milliers TND) & État des 15 articles</h3>
-        <div class="sub">Valorisation homogène en TND (évite d'additionner kg, litres, pièces et rouleaux)</div>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>Consommation et valeur stock (kTND)</h3>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="swatch-box" style="background:#DBEAFE;border:1px solid #1D4ED8;"></span>Conso. (kTND)</span>
+          <span class="legend-item"><span class="swatch-dot" style="background:#C2410C;"></span>Stock clôture (kTND)</span>
+        </div>
         <div id="chart-p4-conso"></div>
-        <div id="table-p4-stock" style="max-height:240px;overflow:auto;margin-top:10px;"></div>
+        <div class="card-title-row" style="margin-top:10px;margin-bottom:6px;">
+          <span class="mono" style="font-size:11px;font-weight:700;color:var(--ink-soft);">15 ARTICLES</span>
+          <div class="seg-pills" id="stockStatusFilters">
+            <button type="button" class="seg-btn active" data-status="ALL">Tous</button>
+            <button type="button" class="seg-btn" data-status="RUPTURE">Ruptures</button>
+            <button type="button" class="seg-btn" data-status="SURSTOCK">Surstock</button>
+            <button type="button" class="seg-btn" data-status="OK">Normal</button>
+          </div>
+        </div>
+        <div id="table-p4-stock" style="max-height:220px;overflow:auto;"></div>
       </div>
-      <div class="card">
-        <h3>Détail des 10 fournisseurs fictifs (2025)</h3>
-        <div class="sub" id="sub-p4-comp">Complétude globale des quantités commandées : 98,45 %</div>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>Panel fournisseurs (fictifs)</h3>
+          <span class="pill info" id="sub-p4-comp">Qté : 98,45 %</span>
+        </div>
         <div id="table-p4-fourn"></div>
       </div>
     </div>
   </section>
 
-  <!-- PAGE 5 : QUALITÉ DES DONNÉES & DÉCISIONS -->
+  <!-- PAGE 5 : QUALITÉ DONNÉES & PDCA -->
   <section id="p5" class="page">
-    <div class="question-bar">
-      <span><strong>Page 5 — Qualité des Données & Décisions :</strong> Les sources sont-elles fiables après Power Query et quelles actions prioriser ?</span>
-      <span class="lvl mono">Gouvernance & Plan d'Action PDCA</span>
-    </div>
     <div class="kpi-grid" id="p5-kpis"></div>
     <div class="bento-2">
-      <div class="card">
-        <h3>Audit de la qualité des données par table source (Avant vs Après Power Query)</h3>
-        <div class="sub">4 195 lignes brutes → 9 doublons et 19 erreurs métier mis en quarantaine → 4 167 lignes valides (100,00 %)</div>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>Audit Power Query (4 195 -&gt; 4 167 lignes)</h3>
+        </div>
         <div id="table-p5-dq"></div>
       </div>
-      <div class="card">
-        <h3>Cadre éthique, limites et gouvernance</h3>
-        <div class="sub">Conformité ESEN Manouba et Loi organique tunisienne n° 2004-63 (INPDP)</div>
-        <ul style="font-size:12.2px;padding-left:18px;display:grid;gap:7px;color:var(--text-main);">
-          <li><strong>Données 100 % simulées :</strong> Entreprise fictive, graine fixe <code>20250101</code>, coûts et cibles pédagogiques en TND.</li>
-          <li><strong>Règle 1-10-100 :</strong> Aucune correction silencieuse des valeurs substantielles ; les 19 violations métier restent tracées en quarantaine.</li>
-          <li><strong>Corrélation ≠ Causalité :</strong> La coïncidence M04 ↔ dérive L2 est une hypothèse forte à confirmer par audit mécanique terrain.</li>
-          <li><strong>Loi 2004-63 (INPDP) :</strong> Agrégation stricte par ligne, machine ou poste sans suivi nominatif des opérateurs.</li>
+      <div class="card spotlight">
+        <div class="card-title-row">
+          <h3>Gouvernance &amp; Limites</h3>
+        </div>
+        <ul style="font-size:12px;padding-left:16px;display:grid;gap:8px;color:var(--ink);">
+          <li><strong>Simulation :</strong> graine <code>20250101</code>, coûts en TND.</li>
+          <li><strong>Règle 1-10-100 :</strong> 19 erreurs métier isolées en quarantaine.</li>
+          <li><strong>Causalité :</strong> lien M04 / L2 à confirmer par audit terrain.</li>
+          <li><strong>Loi 2004-63 (INPDP) :</strong> zéro suivi nominatif opérateur.</li>
         </ul>
       </div>
     </div>
-    <div class="card">
-      <h3>Matrice d'aide à la décision et plan d'action priorisé</h3>
-      <div class="sub">Ordonnancement Effort / Impact : Quick Wins (M1–M2) suivis des projets structurants (M2–M6) — Estimation financière indicative (Payback simulé ~0,65 an)</div>
-      <table>
-        <thead>
-          <tr><th>Priorité</th><th>Problème identifié (2025)</th><th>Action corrective recommandée</th><th>Service resp.</th><th>Horizon</th><th>Bénéfice attendu</th><th>KPI suivi</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="pill bad">P1 · Quick Win</span></td>
-            <td class="num">28 err. bloq. + 20 mineures</td>
-            <td>Listes contrôlées Excel, formats ISO, champs obligatoires + règles Power Query</td>
-            <td>Analyste BI & Services</td>
-            <td>1 mois</td>
-            <td>0 erreur bloquante ; fin des ressaisies</td>
-            <td><strong>KPI10 Validité = 100 %</strong></td>
-          </tr>
-          <tr>
-            <td><span class="pill bad">P1 · Urgent</span></td>
-            <td class="num">Ruptures A02/A15 ; OTIF F04 44,7 % / F07 53,3 %</td>
-            <td>Rehausser stock sécurité A02/A15 + réallouer 40 % achats vers F01/F03/F06</td>
-            <td>Achats & Magasinier</td>
-            <td>1–2 mois</td>
-            <td>0 rupture ; sécurisation approvisionnements</td>
-            <td><strong>Ruptures = 0 ; OTIF ≥ 90 %</strong></td>
-          </tr>
-          <tr>
-            <td><span class="pill warn">P2 · Structurant</span></td>
-            <td class="num">M04 : 523,4 h arrêt (50,2 %), Dispo 86,81 %, MTTR 6,21 h</td>
-            <td>Plan préventif mensuel M04 (hydraulique / refroidissement) + kit joints A15</td>
-            <td>Maintenance</td>
-            <td>3 mois</td>
-            <td>Dispo M04 ≥ 92 % ; reprise cadence L2</td>
-            <td><strong>Dispo ≥ 92 % ; MTTR ≤ 4 h</strong></td>
-          </tr>
-          <tr>
-            <td><span class="pill warn">P2 · Qualité</span></td>
-            <td class="num">Rebut L2 3,79 % ; 78,9 % défauts (3 causes)</td>
-            <td>Standardiser T°/pression moules L2 (P01, P02, P03) et contrôle 1ère pièce</td>
-            <td>Qualité & Chef L2</td>
-            <td>2–4 mois</td>
-            <td>Rebut L2 ≤ 2,8 % ; baisse non-conformités</td>
-            <td><strong>Défauts ≤ 2,5 %</strong></td>
-          </tr>
-          <tr>
-            <td><span class="pill info">P3 · Gouvernance</span></td>
-            <td class="num">Surstock A04/A06 ; moyennes globales trompeuses</td>
-            <td>Réajuster plafonds A04/A06 ; nommer 1 data owner/service et revue mensuelle PDCA</td>
-            <td>Direction & Chefs</td>
-            <td>3–6 mois</td>
-            <td>Réduction BFR et pilotage pérenne</td>
-            <td><strong>Rotation 6,0 /an (zone 4–10) ; Adoption ≥ 90 %</strong></td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="card spotlight">
+      <div class="card-title-row">
+        <h3>Plan d'action PDCA (payback indicatif ~0,65 an)</h3>
+        <div class="seg-pills" id="pdcaPriorityFilters">
+          <button type="button" class="seg-btn active" data-prio="ALL">Toutes</button>
+          <button type="button" class="seg-btn" data-prio="P1">P1</button>
+          <button type="button" class="seg-btn" data-prio="P2">P2</button>
+          <button type="button" class="seg-btn" data-prio="P3">P3</button>
+        </div>
+      </div>
+      <div id="table-p5-pdca"></div>
     </div>
   </section>
 </main>
 
+<div id="chartTooltip" role="status" aria-live="polite"></div>
+
 <footer class="page-footer">
-  <span>TunisPack Industries — Cas fictif — Données simulées à des fins pédagogiques — Exercice 2025 (graine 20250101)</span>
-  <span>ESEN Manouba · Information and Digital Systems Management · 2026–2027</span>
+  <span>TunisPack Industries (Cas fictif 2025, graine 20250101)</span>
+  <span>ESEN Manouba · 2026-2027</span>
 </footer>
 
 <script>
@@ -652,48 +850,204 @@ const MOIS_ABBR = {
   "2025-09":"Sep","2025-10":"Oct","2025-11":"Nov","2025-12":"Déc"
 };
 
+const PDCA_ACTIONS = [
+  { prio: "P1", badge: "bad", label: "P1 | Saisie", pb: "28 bloquantes + 20 mineures", act: "Listes Excel + règles Power Query", resp: "BI & Services", hor: "M1", kpi: "Validité = 100 %" },
+  { prio: "P1", badge: "bad", label: "P1 | Stocks", pb: "Ruptures A02/A15 ; F04 44,7 % / F07 53,3 %", act: "Stock sécu A02/A15 + 40 % vers F01/F03/F06", resp: "Achats & Magasin", hor: "M1-M2", kpi: "0 rupture ; OTIF >= 90 %" },
+  { prio: "P2", badge: "warn", label: "P2 | M04", pb: "523,4 h arrêt (50,2 %), dispo 86,81 %", act: "Préventif mensuel M04 + kit joints A15", resp: "Maintenance", hor: "M3", kpi: "Dispo >= 92 % ; MTTR <= 4 h" },
+  { prio: "P2", badge: "warn", label: "P2 | L2", pb: "Rebut L2 3,79 % ; 78,9 % sur 3 causes", act: "Standard T°/pression moules + 1re pièce", resp: "Qualité & L2", hor: "M2-M4", kpi: "Défauts <= 2,5 %" },
+  { prio: "P3", badge: "info", label: "P3 | PDCA", pb: "Surstock A04/A06 ; moyennes lissées", act: "Plafonds A04/A06 + data owners + revue mensuelle", resp: "Direction", hor: "M3-M6", kpi: "Rotation 6,0 /an" }
+];
+
+let stockStatusFilter = "ALL";
+let pdcaPrioFilter = "ALL";
+
+function cleanLabel(s) {
+  return String(s || "").replace(/\s*[\u2013\u2014]\s*/g, " : ");
+}
+
 const selMois = document.getElementById("fMois");
 Object.entries(MOIS_NOMS).forEach(([k, v]) => {
-  const o = document.createElement("option"); o.value = k; o.textContent = v + " 2025"; selMois.appendChild(o);
+  const o = document.createElement("option");
+  o.value = k;
+  o.textContent = `${v} 2025`;
+  selMois.appendChild(o);
 });
+
 const selProd = document.getElementById("fProd");
 Object.entries(DB.dim_prod).forEach(([k, v]) => {
-  const o = document.createElement("option"); o.value = k; o.textContent = `${k} — ${v.LibelléProduit} (${v.LignePrincipale})`; selProd.appendChild(o);
+  const o = document.createElement("option");
+  o.value = k;
+  o.textContent = `${k} : ${v.LibelléProduit}`;
+  o.dataset.ligne = v.LignePrincipale;
+  selProd.appendChild(o);
 });
+
 const selMach = document.getElementById("fMach");
 Object.entries(DB.dim_mach).forEach(([k, v]) => {
-  const o = document.createElement("option"); o.value = k; o.textContent = `${k} — ${v.LibelléMachine} (${v.LigneID})`; selMach.appendChild(o);
+  const o = document.createElement("option");
+  o.value = k;
+  o.textContent = `${k} : ${v.LibelléMachine}`;
+  o.dataset.ligne = v.LigneID;
+  selMach.appendChild(o);
 });
+
 const selFourn = document.getElementById("fFourn");
 Object.entries(DB.dim_fourn).forEach(([k, v]) => {
-  const o = document.createElement("option"); o.value = k; o.textContent = `${k} — ${v.NomFournisseurFictif}`; selFourn.appendChild(o);
+  const o = document.createElement("option");
+  o.value = k;
+  o.textContent = `${k} : ${v.NomFournisseurFictif.replace(" (fictif)", "")}`;
+  selFourn.appendChild(o);
 });
+
+function fmtInt(n) { return n == null || isNaN(n) ? "N.D." : Math.round(n).toLocaleString("fr-FR"); }
+function fmtDec(n, d = 2) { return n == null || isNaN(n) ? "N.D." : n.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+function pill(cls, txt) { return `<span class="pill ${cls}">${txt}</span>`; }
+
+function kpiCard(title, value, sub, statusCls, badgeTxt) {
+  return `<div class="card spotlight kpi-card">
+    <div class="kpi-head">
+      <div class="kpi-label">${title}</div>
+      <span class="kpi-dot ${statusCls}" aria-hidden="true"></span>
+    </div>
+    <div class="kpi-value num">${value}</div>
+    <div class="kpi-meta"><span>${sub}</span>${pill(statusCls, badgeTxt)}</div>
+  </div>`;
+}
+
+const ttEl = document.getElementById("chartTooltip");
+function showTooltip(evt, title, rows) {
+  ttEl.innerHTML = `<div class="tt-title">${title}</div>` + rows.map(r => `<div class="tt-row">${r}</div>`).join("");
+  const pad = 12;
+  ttEl.classList.add("visible");
+  const w = ttEl.offsetWidth || 190;
+  const h = ttEl.offsetHeight || 54;
+  let left = evt.clientX + pad;
+  let top = evt.clientY - h - 10;
+  if (left + w > window.innerWidth - 10) left = evt.clientX - w - pad;
+  if (top < 10) top = evt.clientY + 16;
+  ttEl.style.left = `${left}px`;
+  ttEl.style.top = `${top}px`;
+}
+function hideTooltip() { ttEl.classList.remove("visible"); }
+
+function bindTooltips(container) {
+  container.querySelectorAll("[data-tt-title]").forEach(el => {
+    el.addEventListener("mousemove", e => {
+      const rows = (el.dataset.ttRows || "").split("|").filter(Boolean);
+      showTooltip(e, el.dataset.ttTitle, rows);
+    });
+    el.addEventListener("mouseleave", hideTooltip);
+  });
+}
+
+function bindSpotlights(root = document) {
+  root.querySelectorAll(".card.spotlight").forEach(card => {
+    if (card.dataset.spotBound) return;
+    card.dataset.spotBound = "1";
+    card.addEventListener("mousemove", e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mouse-x", `${((e.clientX - r.left) / r.width) * 100}%`);
+      card.style.setProperty("--mouse-y", `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+  });
+}
+
+function animateActiveTab(pid) {
+  const sec = document.getElementById(pid);
+  if (!sec || !window.gsap) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cards = sec.querySelectorAll(".card");
+  gsap.killTweensOf(cards);
+  gsap.fromTo(cards,
+    { y: 6, opacity: 0.94 },
+    { y: 0, opacity: 1, duration: 0.18, stagger: 0.02, ease: "power2.out", clearProps: "transform,opacity" }
+  );
+}
 
 function activatePage(pid) {
   if (!document.getElementById(pid)) pid = "p1";
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.page === pid));
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    const active = b.dataset.page === pid;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-selected", active ? "true" : "false");
+  });
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === pid));
+  hideTooltip();
+  animateActiveTab(pid);
 }
+
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     activatePage(btn.dataset.page);
     if (history.replaceState) history.replaceState(null, "", "#" + btn.dataset.page);
   });
 });
+
 window.addEventListener("hashchange", () => {
-  const h = (location.hash || "#p1").replace("#", "");
-  activatePage(h);
+  activatePage((location.hash || "#p1").replace("#", ""));
 });
 
-function fmtInt(n) { return n == null ? "N.D." : Math.round(n).toLocaleString("fr-FR"); }
-function fmtDec(n, d=2) { return n == null || isNaN(n) ? "N.D." : n.toLocaleString("fr-FR", {minimumFractionDigits: d, maximumFractionDigits: d}); }
-function pill(cls, txt) { return `<span class="pill ${cls}">${txt}</span>`; }
-function kpiCard(title, value, sub, statusCls, badgeTxt) {
-  return `<div class="card kpi-card">
-    <div class="kpi-label">${title}</div>
-    <div class="kpi-value num">${value}</div>
-    <div class="kpi-meta"><span>${sub}</span>${pill(statusCls, badgeTxt)}</div>
-  </div>`;
+function toggleFilter(id, value) {
+  const el = document.getElementById(id);
+  el.value = el.value === value ? "ALL" : value;
+  renderAll();
+}
+
+function jumpToDetail(pageId, filterUpdates = {}) {
+  Object.entries(filterUpdates).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.value = val;
+  });
+  renderAll();
+  activatePage(pageId);
+  if (history.replaceState) history.replaceState(null, "", "#" + pageId);
+}
+
+function updateCascadingOptions(fL) {
+  Array.from(selProd.options).forEach(o => {
+    if (o.value === "ALL") return;
+    const match = fL === "ALL" || o.dataset.ligne === fL || (o.value === "P03" && fL === "L1");
+    o.disabled = !match;
+  });
+  Array.from(selMach.options).forEach(o => {
+    if (o.value === "ALL") return;
+    o.disabled = !(fL === "ALL" || o.dataset.ligne === fL);
+  });
+}
+
+function renderFilterChips(fM, fL, fP, fMa, fF) {
+  const chips = [];
+  if (fM !== "ALL") chips.push({ id: "fMois", label: `${MOIS_ABBR[fM]} 2025` });
+  if (fL !== "ALL") chips.push({ id: "fLigne", label: fL });
+  if (fP !== "ALL") chips.push({ id: "fProd", label: fP });
+  if (fMa !== "ALL") chips.push({ id: "fMach", label: fMa });
+  if (fF !== "ALL") chips.push({ id: "fFourn", label: fF });
+
+  const bar = document.getElementById("chipsBar");
+  const chipsEl = document.getElementById("activeChips");
+  if (!chips.length) {
+    bar.classList.remove("has-filters");
+    chipsEl.innerHTML = "";
+    document.getElementById("scopeNote").textContent = "";
+    return;
+  }
+
+  bar.classList.add("has-filters");
+  chipsEl.innerHTML = chips.map(c =>
+    `<button type="button" class="filter-chip" data-clear="${c.id}">${c.label} ×</button>`
+  ).join("");
+  chipsEl.querySelectorAll(".filter-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById(btn.dataset.clear).value = "ALL";
+      renderAll();
+    });
+  });
+
+  const notes = [];
+  if (fMa !== "ALL") notes.push("Machine -> Maintenance");
+  if (fP !== "ALL") notes.push("Produit -> Production/Qualité");
+  if (fF !== "ALL") notes.push("Fournisseur -> Achats/Articles");
+  document.getElementById("scopeNote").textContent = notes.length ? "Périmètre : " + notes.join(" | ") : "";
 }
 
 function renderAll() {
@@ -702,6 +1056,9 @@ function renderAll() {
   const fP = document.getElementById("fProd").value;
   const fMa = document.getElementById("fMach").value;
   const fF = document.getElementById("fFourn").value;
+
+  updateCascadingOptions(fL);
+  renderFilterChips(fM, fL, fP, fMa, fF);
 
   const prodF = DB.prod_agg.filter(r =>
     (fM === "ALL" || r.m === fM) && (fL === "ALL" || r.l === fL) && (fP === "ALL" || r.p === fP)
@@ -750,239 +1107,46 @@ function renderAll() {
   const sumQRec = echues.reduce((s, r) => s + r.qrec, 0);
   const compPct = sumQCmd > 0 ? sumQRec / sumQCmd * 100 : null;
 
-  const k6 = DB.resume.kpi.KPI06_Couverture_sous_seuil_pct;
-  const k7 = DB.resume.kpi.KPI07_Rotation_stock_valeur;
-  const k10 = DB.resume.kpi.KPI10_Taux_erreurs_donnees_avant_pct;
+  const emptyBanner = document.getElementById("emptyStateContainer");
+  const incompatibleProd = (fL !== "ALL" && fP !== "ALL" && sumPlan === 0);
+  const incompatibleMach = (fL !== "ALL" && fMa !== "ALL" && sumOuv === 0);
+  if (incompatibleProd || incompatibleMach) {
+    emptyBanner.innerHTML = `<div class="empty-banner">
+      <span><strong>Combinaison vide :</strong> ${incompatibleProd ? `${fP} absent sur ${fL}.` : `${fMa} absent sur ${fL}.`}</span>
+      <button type="button" class="btn-ghost" id="btnFixIncompatible">Effacer</button>
+    </div>`;
+    document.getElementById("btnFixIncompatible").addEventListener("click", () => {
+      if (incompatibleProd) document.getElementById("fProd").value = "ALL";
+      if (incompatibleMach) document.getElementById("fMach").value = "ALL";
+      renderAll();
+    });
+  } else {
+    emptyBanner.innerHTML = "";
+  }
 
-  // PAGE 1 KPIs (6 cartes alignées avec Capture Page 1)
-  document.getElementById("p1-kpis").innerHTML =
-    kpiCard("Total Production", fmtInt(sumFab) + " pcs", `Planifié : ${fmtDec(sumPlan/1e6, 2)} M pcs`, pctAtt >= 95 ? "ok" : "bad", fmtDec(pctAtt) + " %") +
-    kpiCard("Taux de Réalisation", fmtDec(pctAtt) + " %", `Prod : ${fmtDec(prodH, 0)} pcs/h`, pctAtt >= 95 ? "ok" : "bad", pctAtt >= 95 ? "Cible ≥ 95 %" : "< 95 %") +
-    kpiCard("Non-Conformité", fmtDec(pctNC) + " %", `Conf. : ${fmtDec(pctConf)} % (${fmtInt(sumDef)} déf.)`, pctNC <= 2.5 ? "ok" : "bad", pctNC <= 2.5 ? "Cible ≤ 2,5 %" : "> 2,5 %") +
-    kpiCard("Arrêts Machines", fmtDec(sumArr, 1) + " h", `Dispo : ${fmtDec(pctDispo)} % (MTTR ${fmtDec(mttr)} h)`, pctDispo >= 90 ? "warn" : "bad", fMa === "ALL" ? "M04 : 523,4 h" : fMa) +
-    kpiCard("Ruptures de Stock", k6.nb_rupture + " articles", `Sous seuil : ${fmtDec(k6.valeur)} % (A02, A15)`, "bad", "Cible : 0") +
-    kpiCard("Livraison à Temps", fmtDec(pctPonc) + " %", `OTIF : ${fmtDec(pctOTIF)} % (${otifN}/${echues.length})`, pctOTIF >= 90 ? "ok" : "bad", "Cible ≥ 90 %");
-
-  // Chart Page 1 : Planifié vs Fabriqué + Courbe Réalisation %
-  const mKeys = Object.keys(MOIS_NOMS);
-  const mStats = mKeys.map(mk => {
-    const rows = DB.prod_agg.filter(r => r.m === mk && (fL === "ALL" || r.l === fL) && (fP === "ALL" || r.p === fP));
-    const p = rows.reduce((s, r) => s + r.plan, 0);
-    const f = rows.reduce((s, r) => s + r.fab, 0);
-    return { mk, lbl: MOIS_ABBR[mk], p, f, att: p>0 ? f/p*100 : 0 };
-  });
-  const maxV = Math.max(...mStats.map(x => Math.max(x.p, x.f)), 1);
-  const minAtt = Math.min(...mStats.map(x => x.att), 91) - 1;
-  const maxAtt = Math.max(...mStats.map(x => x.att), 99) + 0.5;
-  const attY = v => 185 - ((v - minAtt) / Math.max(maxAtt - minAtt, 1)) * 145;
-  let svg1 = `<svg class="chart" viewBox="0 0 740 250">`;
-  [92, 94, 96, 98].forEach(g => {
-    const yg = attY(g);
-    if (yg >= 25 && yg <= 190) {
-      svg1 += `<line x1="42" y1="${yg}" x2="700" y2="${yg}" stroke="#F1F5F9" stroke-width="1"/>`;
-    }
-  });
-  const y95 = attY(95);
-  svg1 += `<line x1="42" y1="${y95}" x2="700" y2="${y95}" stroke="#16A34A" stroke-width="1.5" stroke-dasharray="5,4"/>`;
-  let pts1 = [];
-  mStats.forEach((d, i) => {
-    const x0 = 50 + i * 54;
-    const hp = (d.p / maxV) * 155;
-    const hf = (d.f / maxV) * 155;
-    const active = (fM === "ALL" || fM === d.mk) ? 1 : 0.35;
-    svg1 += `<g opacity="${active}">
-      <rect x="${x0}" y="${185-hp}" width="16" height="${hp}" rx="2" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1"><title>${d.lbl} Planifié : ${fmtInt(d.p)} pcs</title></rect>
-      <rect x="${x0+18}" y="${185-hf}" width="16" height="${hf}" rx="2" fill="#2563EB"><title>${d.lbl} Réalisé : ${fmtInt(d.f)} pcs (${fmtDec(d.att)} %)</title></rect>
-      <text x="${x0+17}" y="203" text-anchor="middle" font-size="10.5" fill="#64748B">${d.lbl}</text>
-      <text x="${x0+17}" y="218" text-anchor="middle" font-size="9.5" font-weight="700" fill="${d.att < 95 ? '#DC2626' : '#16A34A'}">${d.att.toFixed(1)}%</text>
-    </g>`;
-    pts1.push(`${x0+17},${attY(d.att)}`);
-  });
-  svg1 += `<polyline fill="none" stroke="#DC2626" stroke-width="2.2" points="${pts1.join(' ')}"/>`;
-  pts1.forEach((pt, idx) => {
-    const [cx, cy] = pt.split(",");
-    svg1 += `<circle cx="${cx}" cy="${cy}" r="3.6" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.2"><title>${mStats[idx].lbl} : ${fmtDec(mStats[idx].att)} %</title></circle>`;
-  });
-  svg1 += `<text x="50" y="240" font-size="10.5" fill="#64748B">■ Planifié (bleu clair)   ■ Réalisé (bleu)   ● Taux réalisation % (rouge)   -- Cible 95 % (vert)</text></svg>`;
-  document.getElementById("chart-p1-prod").innerHTML = svg1;
-
-  // PAGE 2 : Production & Qualité
-  document.getElementById("p2-kpis").innerHTML =
-    kpiCard("Volume Réalisé", fmtInt(sumFab) + " pcs", `${sumOF} ordres valides`, pctAtt >= 95 ? "ok" : "bad", fmtDec(pctAtt) + " %") +
-    kpiCard("Productivité", fmtDec(prodH, 1) + " pcs/h", `${fmtDec(sumHF, 1)} h fonctionnement`, prodH >= 3000 ? "ok" : "warn", "L3 : 4 152") +
-    kpiCard("Taux de Rebut Ligne", fmtDec(pctReb) + " %", `${fmtInt(sumReb)} pcs rebutées`, pctReb <= 3 ? "warn" : "bad", "Cible ≤ 3,0 %") +
-    kpiCard("Quantité Inspectée", fmtInt(sumCtrl) + " pcs", `${sumLots} contrôles de lots`, "info", "~50 % des OF") +
-    kpiCard("Taux de Conformité", fmtDec(pctConf) + " %", `Défauts : ${fmtDec(pctNC)} % (${fmtInt(sumDef)})`, pctNC <= 2.5 ? "ok" : "bad", "Cible ≥ 97,5 %");
-
-  const lignes = ["L1", "L2", "L3"];
-  const lineBarsHtml = lignes.map(lid => {
+  const lineStats = ["L1", "L2", "L3"].map(lid => {
     const lr = prodF.filter(r => r.l === lid);
-    const lp = lr.reduce((s,r)=>s+r.plan,0), lf = lr.reduce((s,r)=>s+r.fab,0), lrb = lr.reduce((s,r)=>s+r.reb,0), lh = lr.reduce((s,r)=>s+r.h,0);
-    if (lp === 0) return "";
-    const att = lf/lp*100, rbp = lrb/lf*100, ph = lh>0 ? lf/lh : 0;
-    const ok = att >= 95;
-    return `<div class="bar-row">
-      <div class="bar-row-hd">
-        <span><strong>${lid} — ${DB.dim_ligne[lid].LibelléLigne}</strong> (${fmtInt(ph)} pcs/h)</span>
-        <span class="num">Réal. <strong style="color:${ok?'#16A34A':'#DC2626'}">${fmtDec(att)} %</strong> · Rebut ${fmtDec(rbp)} %</span>
-      </div>
-      <div class="bar-track"><div class="bar-fill" style="width:${Math.min(att,100)}%;background:${ok?'#16A34A':'#DC2626'};"></div></div>
-    </div>`;
-  }).join("");
-  document.getElementById("chart-p2-lines").innerHTML = lineBarsHtml || "<p class='sub'>Aucune donnée pour cette sélection.</p>";
-
-  const causeTotals = {};
-  qualF.forEach(r => { if (r.def > 0) causeTotals[r.c] = (causeTotals[r.c] || 0) + r.def; });
-  const cSorted = Object.entries(causeTotals).sort((a,b) => b[1]-a[1]);
-  const maxC = cSorted.length ? cSorted[0][1] : 1;
-  const sumC = cSorted.reduce((s,x)=>s+x[1],0) || 1;
-  let cumC = 0;
-  document.getElementById("chart-p2-pareto").innerHTML = cSorted.map(([c, v]) => {
-    cumC += v;
-    const w = Math.round(v / maxC * 100);
-    return `<div class="bar-row">
-      <div class="bar-row-hd"><span><strong>${c}</strong></span><span class="num">${fmtInt(v)} pcs (${fmtDec(v/sumC*100,1)} % · Cumul ${fmtDec(cumC/sumC*100,1)} %)</span></div>
-      <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:#2563EB;"></div></div>
-    </div>`;
-  }).join("") || "<p class='sub'>Aucun défaut sur cette sélection.</p>";
-
-  const prodRowsHtml = Object.entries(DB.dim_prod).map(([pid, pinfo]) => {
-    const pr = prodF.filter(r => r.p === pid);
-    const qr = qualF.filter(r => r.p === pid);
-    const pl = pr.reduce((s,r)=>s+r.plan,0), fb = pr.reduce((s,r)=>s+r.fab,0), rb = pr.reduce((s,r)=>s+r.reb,0);
-    const ct = qr.reduce((s,r)=>s+r.ctrl,0), df = qr.reduce((s,r)=>s+r.def,0);
-    if (pl === 0) return "";
-    const att = fb/pl*100, rbp = rb/fb*100, ncp = ct>0 ? df/ct*100 : null;
-    return `<tr>
-      <td><strong>${pid}</strong> (${pinfo.LignePrincipale}) — ${pinfo.LibelléProduit}</td>
-      <td class="num right">${fmtInt(fb)}</td>
-      <td class="num right">${pill(att>=95?'ok':'bad', fmtDec(att)+"%")}</td>
-      <td class="num right">${pill(rbp<=3?'ok':'bad', fmtDec(rbp)+"%")}</td>
-      <td class="num right">${ncp==null?"N.D.":pill(ncp<=2.5?'ok':'bad', fmtDec(ncp)+"%")}</td>
-    </tr>`;
-  }).join("");
-  document.getElementById("table-p2-prod").innerHTML = `<table><thead><tr><th>Produit fini</th><th class="right">Fabriqué</th><th class="right">Réal.</th><th class="right">Rebut</th><th class="right">Défauts</th></tr></thead><tbody>${prodRowsHtml}</tbody></table>`;
-
-  const mqStats = mKeys.map(mk => {
-    const pr = DB.prod_agg.filter(r => r.m === mk && (fL === "ALL" || r.l === fL) && (fP === "ALL" || r.p === fP));
-    const qr = DB.qual_agg.filter(r => r.m === mk && (fL === "ALL" || r.l === fL) && (fP === "ALL" || r.p === fP));
-    const fb = pr.reduce((s,r)=>s+r.fab,0), rb = pr.reduce((s,r)=>s+r.reb,0);
-    const ct = qr.reduce((s,r)=>s+r.ctrl,0), df = qr.reduce((s,r)=>s+r.def,0);
-    return { lbl: MOIS_ABBR[mk], reb: fb>0?rb/fb*100:0, nc: ct>0?df/ct*100:0 };
-  });
-  const qy = v => 145 - ((v - 1.2) / 3.0) * 115;
-  let svg2 = `<svg class="chart" viewBox="0 0 600 185">`;
-  svg2 += `<line x1="36" y1="${qy(2.5)}" x2="575" y2="${qy(2.5)}" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4,4"/>`;
-  let ptsR = [], ptsN = [];
-  mqStats.forEach((d, i) => {
-    const cx = 54 + i * 46;
-    ptsR.push(`${cx},${qy(Math.min(Math.max(d.reb, 1.2), 4.2))}`);
-    ptsN.push(`${cx},${qy(Math.min(Math.max(d.nc, 1.2), 4.2))}`);
-    svg2 += `<text x="${cx}" y="164" text-anchor="middle" font-size="10" fill="#64748B">${d.lbl}</text>`;
-  });
-  svg2 += `<polyline fill="none" stroke="#D97706" stroke-width="2.2" points="${ptsR.join(' ')}"/>`;
-  svg2 += `<polyline fill="none" stroke="#2563EB" stroke-width="2.2" points="${ptsN.join(' ')}"/>`;
-  ptsR.forEach((pt, i) => {
-    const [cx, cy] = pt.split(",");
-    svg2 += `<circle cx="${cx}" cy="${cy}" r="3.4" fill="#D97706"><title>${mqStats[i].lbl} Rebut : ${fmtDec(mqStats[i].reb)} %</title></circle>`;
-  });
-  ptsN.forEach((pt, i) => {
-    const [cx, cy] = pt.split(",");
-    svg2 += `<circle cx="${cx}" cy="${cy}" r="3.4" fill="#2563EB"><title>${mqStats[i].lbl} Défauts : ${fmtDec(mqStats[i].nc)} %</title></circle>`;
-  });
-  svg2 += `<text x="36" y="180" font-size="10" fill="#64748B">● Rebut ligne % (ambre)   ● Défauts contrôle % (bleu)   -- Seuil NC 2,5 % (rouge)</text></svg>`;
-  document.getElementById("chart-p2-trend").innerHTML = svg2;
-
-  // PAGE 3 : Maintenance & Machines
-  document.getElementById("p3-kpis").innerHTML =
-    kpiCard("Pannes Correctives", fmtInt(corrF.length), `+ ${prevF.length} révisions préventives`, openCorr > 0 ? "warn" : "ok", `${openCorr} en cours`) +
-    kpiCard("Temps d'Arrêt Total", fmtDec(sumArr, 2) + " h", `Sur ${fmtInt(sumOuv)} h ouverture`, sumArr > 200 ? "bad" : "ok", fMa === "ALL" ? "M04 : 523,4 h" : fMa) +
-    kpiCard("Disponibilité Machines", fmtDec(pctDispo) + " %", "Dénominateur Calendrier_Ouv.", pctDispo >= 90 ? "ok" : "bad", pctDispo >= 90 ? "Cible ≥ 90 %" : "< 90 %") +
-    kpiCard("MTTR (Clôturées)", fmtDec(mttr) + " h", `${closedCorr.length} clôturées`, mttr <= 4 ? "ok" : "bad", mttr <= 4 ? "Cible ≤ 4,0 h" : "> 4,0 h") +
-    kpiCard("Coûts Simulés", fmtInt(coutMaint) + " TND", "Hypothèse pédagogique", "warn", "M04 : 48,8 %");
+    const lp = lr.reduce((s, r) => s + r.plan, 0);
+    const lf = lr.reduce((s, r) => s + r.fab, 0);
+    const lrb = lr.reduce((s, r) => s + r.reb, 0);
+    const lh = lr.reduce((s, r) => s + r.h, 0);
+    return { lid, lib: cleanLabel(DB.dim_ligne[lid].LibelléLigne), plan: lp, fab: lf, reb: lrb, att: lp > 0 ? lf / lp * 100 : null, rbp: lf > 0 ? lrb / lf * 100 : null, ph: lh > 0 ? lf / lh : null };
+  }).filter(x => x.plan > 0);
+  const topProdLine = [...lineStats].sort((a, b) => (b.ph || 0) - (a.ph || 0))[0];
 
   const machStats = Object.entries(DB.dim_mach).map(([mid, minfo]) => {
     if ((fL !== "ALL" && minfo.LigneID !== fL) || (fMa !== "ALL" && mid !== fMa)) return null;
     const mm = corrF.filter(r => r.mid === mid);
-    const om = ouvF.filter(r => r.mid === mid).reduce((s,r)=>s+r.h,0);
-    const ha = mm.reduce((s,r)=>s+r.arr,0);
+    const om = ouvF.filter(r => r.mid === mid).reduce((s, r) => s + r.h, 0);
+    const ha = mm.reduce((s, r) => s + r.arr, 0);
     const mc = mm.filter(r => r.st === "Clôturée" && r.rep > 0);
-    const mt = mc.length ? mc.reduce((s,r)=>s+r.rep,0)/mc.length : null;
-    const dp = om > 0 ? (om - ha)/om*100 : null;
-    const ct = maintF.filter(r => r.mid === mid).reduce((s,r)=>s+r.cout,0);
+    const mt = mc.length ? mc.reduce((s, r) => s + r.rep, 0) / mc.length : null;
+    const dp = om > 0 ? (om - ha) / om * 100 : null;
+    const ct = maintF.filter(r => r.mid === mid).reduce((s, r) => s + r.cout, 0);
     return { mid, minfo, nb: mm.length, ha, mt, dp, ct };
-  }).filter(Boolean).sort((a,b) => b.ha - a.ha);
-
-  const maxH = Math.max(...machStats.map(x => x.ha), 1);
-  let svg3m = `<svg class="chart" viewBox="0 0 600 190">`;
-  machStats.forEach((d, i) => {
-    const x0 = 36 + i * 68;
-    const h = (d.ha / maxH) * 128;
-    const col = d.mid === "M04" ? "#DC2626" : "#2563EB";
-    svg3m += `<rect x="${x0}" y="${154-h}" width="36" height="${h}" rx="3" fill="${col}"><title>${d.mid} : ${fmtDec(d.ha,1)} h</title></rect>
-      <text x="${x0+18}" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#172B4D">${d.mid}</text>
-      <text x="${x0+18}" y="${148-h}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${col}">${Math.round(d.ha)}h</text>`;
-  });
-  svg3m += `</svg>`;
-  document.getElementById("chart-p3-mach").innerHTML = svg3m;
-
-  const mMaint = mKeys.map(mk => {
-    const rows = DB.maint_agg.filter(r => r.m === mk && r.t === "Corrective" && (fL === "ALL" || r.l === fL) && (fMa === "ALL" || r.mid === fMa));
-    const om = DB.ouv_agg.filter(r => r.m === mk && (fL === "ALL" || r.l === fL) && (fMa === "ALL" || r.mid === fMa)).reduce((s,r)=>s+r.h,0);
-    const arr = rows.reduce((s,r)=>s+r.arr,0);
-    return { lbl: MOIS_ABBR[mk], arr, disp: om>0?(om-arr)/om*100:100 };
-  });
-  const maxArr = Math.max(...mMaint.map(x=>x.arr), 1);
-  let svg3t = `<svg class="chart" viewBox="0 0 600 190">`;
-  mMaint.forEach((d, i) => {
-    const x0 = 26 + i * 46;
-    const h = (d.arr / maxArr) * 125;
-    svg3t += `<rect x="${x0}" y="${152-h}" width="26" height="${h}" rx="3" fill="${d.arr > 100 ? '#FEE2E2' : '#DBEAFE'}" stroke="${d.arr > 100 ? '#DC2626' : '#2563EB'}"><title>${d.lbl} : ${fmtDec(d.arr,1)} h (Dispo ${fmtDec(d.disp)} %)</title></rect>
-      <text x="${x0+13}" y="170" text-anchor="middle" font-size="10" fill="#64748B">${d.lbl}</text>
-      <text x="${x0+13}" y="${147-h}" text-anchor="middle" font-size="9" font-weight="700" fill="${d.arr > 100 ? '#DC2626' : '#172B4D'}">${Math.round(d.arr)}</text>`;
-  });
-  svg3t += `</svg>`;
-  document.getElementById("chart-p3-trend").innerHTML = svg3t;
-
-  document.getElementById("table-p3-mach").innerHTML = `<table><thead><tr><th>Machine</th><th class="right">Pannes</th><th class="right">Arrêts</th><th class="right">Dispo.</th><th class="right">MTTR</th><th class="right">Coût simulé</th></tr></thead><tbody>${
-    machStats.map(d => `<tr>
-      <td><strong>${d.mid}</strong> — ${d.minfo.LibelléMachine} (${d.minfo.LigneID})</td>
-      <td class="num right">${d.nb}</td>
-      <td class="num right">${fmtDec(d.ha,1)} h</td>
-      <td class="num right">${pill(d.dp>=90?'ok':'bad', fmtDec(d.dp)+"%")}</td>
-      <td class="num right">${d.mt==null?"N.D.":fmtDec(d.mt)+" h"}</td>
-      <td class="num right">${fmtInt(d.ct)} TND</td>
-    </tr>`).join("")
-  }</tbody></table>`;
-
-  const causeArr = {};
-  corrF.forEach(r => { causeArr[r.cause] = (causeArr[r.cause] || 0) + r.arr; });
-  const caSorted = Object.entries(causeArr).sort((a,b)=>b[1]-a[1]);
-  const maxCA = caSorted.length ? caSorted[0][1] : 1;
-  document.getElementById("chart-p3-causes").innerHTML = caSorted.map(([c, h]) => `<div class="bar-row">
-    <div class="bar-row-hd"><span><strong>${c}</strong></span><span class="num">${fmtDec(h,1)} h</span></div>
-    <div class="bar-track"><div class="bar-fill" style="width:${Math.round(h/maxCA*100)}%;background:#2563EB;"></div></div>
-  </div>`).join("") || "<p class='sub'>Aucune panne corrective sur cette sélection.</p>";
-
-  // PAGE 4 : Stocks & Fournisseurs
-  document.getElementById("p4-kpis").innerHTML =
-    kpiCard("Valeur Stock (31/12)", fmtInt(k6.val_stock_cloture_tnd) + " TND", `Moy. : ${fmtInt(k7.stock_moy_tnd)} TND`, "warn", "Surstock A04/A06") +
-    kpiCard("Articles Sous Seuil", `${k6.nb_sous_seuil} / ${k6.den} (${fmtDec(k6.valeur,1)} %)`, "A02 (HDPE) & A15 (Joint)", "bad", "Cible ≤ 10 %") +
-    kpiCard("Incidents de Rupture", k6.nb_rupture + " ruptures", "Stock ≤ 0 au 31/12/2025", "bad", "Cible : 0") +
-    kpiCard("Rotation des Stocks", fmtDec(k7.valeur) + " tours/an", "Calcul homogène en TND", k7.valeur >= 4 ? "ok" : "warn", "Cible : 6,0 /an (4–10)") +
-    kpiCard("OTIF Fournisseurs", fmtDec(pctOTIF) + " %", `Ponctualité : ${fmtDec(pctPonc)} %`, pctOTIF >= 90 ? "ok" : "bad", fF === "ALL" ? "F04 : 44,68 %" : fF);
-
-  document.getElementById("sub-p4-comp").textContent = `Complétude des quantités commandées sur la sélection : ${fmtDec(compPct)} %`;
-
-  const covEntries = Object.entries(DB.resume.stock_par_article)
-    .map(([aid, a]) => ({ aid, nom: a.LibelléArticle, u: a.UnitéStock, pct: a.SeuilRéappro > 0 ? a.StockCloture / a.SeuilRéappro * 100 : 0 }))
-    .sort((a,b) => a.pct - b.pct)
-    .slice(0, 7);
-  const maxCov = Math.max(...covEntries.map(x => x.pct), 100);
-  document.getElementById("chart-p4-cov").innerHTML = covEntries.map(x => `<div class="bar-row">
-    <div class="bar-row-hd"><span><strong>${x.aid}</strong> (${x.u}) — ${x.nom}</span><span class="num" style="color:${x.pct<=100?'#DC2626':'#16A34A'}">${fmtInt(x.pct)} % du seuil</span></div>
-    <div class="bar-track"><div class="bar-fill" style="width:${Math.max(Math.round(x.pct/maxCov*100), x.pct===0?2:0)}%;background:${x.pct<=100?'#DC2626':'#16A34A'};"></div></div>
-  </div>`).join("");
+  }).filter(Boolean).sort((a, b) => b.ha - a.ha);
+  const topMach = machStats[0];
+  const topMachCostShare = topMach && coutMaint > 0 ? topMach.ct / coutMaint * 100 : 0;
 
   const fStats = Object.entries(DB.dim_fourn).map(([fid, finfo]) => {
     if (fF !== "ALL" && fid !== fF) return null;
@@ -990,70 +1154,587 @@ function renderAll() {
     const fr = fc.filter(r => r.st === "Reçue" || r.st === "Partielle");
     const fp = fc.filter(r => r.st === "Partielle").length;
     const fo = fc.filter(r => r.otif).length;
-    const otif = fc.length ? fo/fc.length*100 : null;
-    const ponc = fr.length ? fo/fr.length*100 : null;
-    return { fid, nom: finfo.NomFournisseurFictif, echues: fc.length, retards: fc.length - fo, part: fp, ponc, otif };
-  }).filter(Boolean).sort((a,b) => (a.otif??999) - (b.otif??999));
+    const otif = fc.length ? fo / fc.length * 100 : null;
+    const ponc = fr.length ? fo / fr.length * 100 : null;
+    return { fid, nom: finfo.NomFournisseurFictif.replace(" (fictif)", ""), echues: fc.length, retards: fc.length - fo, part: fp, ponc, otif };
+  }).filter(Boolean).sort((a, b) => (a.otif ?? 999) - (b.otif ?? 999));
+  const worstFourn = fStats.find(x => x.otif != null);
 
-  let svg4o = `<svg class="chart" viewBox="0 0 600 185">`;
-  const y90 = 152 - (90 / 105) * 126;
-  svg4o += `<line x1="28" y1="${y90}" x2="585" y2="${y90}" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="5,4"/>`;
-  fStats.forEach((d, i) => {
-    const x0 = 32 + i * 54;
-    const v = d.otif || 0;
-    const h = (v / 105) * 126;
-    const col = v >= 90 ? "#16A34A" : (v >= 80 ? "#D97706" : "#DC2626");
-    svg4o += `<rect x="${x0}" y="${152-h}" width="34" height="${h}" rx="3" fill="${col}"><title>${d.fid} : ${fmtDec(v)} % OTIF</title></rect>
-      <text x="${x0+17}" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#172B4D">${d.fid}</text>
-      <text x="${x0+17}" y="${146-h}" text-anchor="middle" font-size="9" font-weight="700" fill="${col}">${v.toFixed(1)}%</text>`;
-  });
-  svg4o += `</svg>`;
-  document.getElementById("chart-p4-otif").innerHTML = svg4o;
+  const k6 = DB.resume.kpi.KPI06_Couverture_sous_seuil_pct;
+  const k7 = DB.resume.kpi.KPI07_Rotation_stock_valeur;
+  const k10 = DB.resume.kpi.KPI10_Taux_erreurs_donnees_avant_pct;
 
-  const consoM = mKeys.map(mk => ({ lbl: MOIS_ABBR[mk], val: (DB.resume.stock_conso_mensuelle_tnd[mk] || 0) / 1000 }));
-  const maxCM = Math.max(...consoM.map(x => x.val), 1);
-  let svg4c = `<svg class="chart" viewBox="0 0 600 140">`;
-  let ptsC = [];
-  consoM.forEach((d, i) => {
-    const cx = 36 + i * 48;
-    const cy = 112 - (d.val / maxCM) * 86;
-    ptsC.push(`${cx},${cy}`);
-    svg4c += `<text x="${cx}" y="130" text-anchor="middle" font-size="10" fill="#64748B">${d.lbl}</text>`;
-  });
-  svg4c += `<polygon fill="#DBEAFE" opacity="0.55" points="36,112 ${ptsC.join(' ')} ${36 + 11*48},112"/>`;
-  svg4c += `<polyline fill="none" stroke="#2563EB" stroke-width="2.2" points="${ptsC.join(' ')}"/>`;
-  ptsC.forEach((pt, i) => {
-    const [cx, cy] = pt.split(",");
-    svg4c += `<circle cx="${cx}" cy="${cy}" r="3.4" fill="#2563EB"><title>${consoM[i].lbl} : ${fmtDec(consoM[i].val,1)} kTND</title></circle>`;
-  });
-  svg4c += `</svg>`;
-  document.getElementById("chart-p4-conso").innerHTML = svg4c;
+  // PAGE 1 : KPIs sobres
+  const p1ProdCls = pctAtt == null ? "info" : (pctAtt >= 95 ? "ok" : "bad");
+  const p1NcCls = pctNC == null ? "info" : (pctNC <= 2.5 ? "ok" : "bad");
+  const p1MaintCls = pctDispo == null ? "info" : (pctDispo >= 90 ? (topMach && topMach.dp < 90 ? "warn" : "ok") : "bad");
+  const p1OtifCls = pctOTIF == null ? "info" : (pctOTIF >= 90 ? "ok" : "bad");
 
-  const stRows = Object.entries(DB.resume.stock_par_article).map(([aid, a]) => {
-    const badge = a.EnRupture ? pill("bad", "RUPTURE") : (a.SousSeuil ? pill("warn", "Sous seuil") : (a.Surstock ? pill("info", "Surstock") : pill("ok", "OK")));
-    return `<tr><td><strong>${aid}</strong> — ${a.LibelléArticle}</td><td>${a.UnitéStock}</td><td class="num right">${fmtInt(a.StockCloture)}</td><td class="num right">${fmtInt(a.SeuilRéappro)}</td><td class="num right">${fmtDec(a.RotationAnnuelle)}</td><td>${badge}</td></tr>`;
+  document.getElementById("p1-kpis").innerHTML =
+    kpiCard("Production", sumFab > 0 ? fmtInt(sumFab) + " pcs" : "N.D.", `Plan ${fmtDec(sumPlan / 1e6, 2)} M`, p1ProdCls, pctAtt == null ? "N.D." : fmtDec(pctAtt) + " %") +
+    kpiCard("Atteinte Plan", pctAtt == null ? "N.D." : fmtDec(pctAtt) + " %", prodH ? `${fmtDec(prodH, 0)} pcs/h` : "N.D.", p1ProdCls, "Cible >= 95 %") +
+    kpiCard("Non-Conformité", pctNC == null ? "N.D." : fmtDec(pctNC) + " %", `Conf. ${pctConf != null ? fmtDec(pctConf) + " %" : "N.D."}`, p1NcCls, "Cible <= 2,5 %") +
+    kpiCard("Arrêts Parc", sumOuv > 0 ? fmtDec(sumArr, 1) + " h" : "N.D.", `Dispo ${pctDispo != null ? fmtDec(pctDispo) + " %" : "N.D."}`, p1MaintCls, topMach ? `${topMach.mid} : ${fmtDec(topMach.ha, 1)} h` : "N.D.") +
+    kpiCard("Ruptures Stock", `${k6.nb_rupture} / ${k6.den}`, "A02, A15 (31/12)", "bad", "Cible 0") +
+    kpiCard("OTIF Achats", pctOTIF == null ? "N.D." : fmtDec(pctOTIF) + " %", `${otifN}/${echues.length} échues`, p1OtifCls, worstFourn ? `${worstFourn.fid} : ${fmtDec(worstFourn.otif, 1)} %` : ">= 90 %");
+
+  // Chart Page 1
+  const mKeys = Object.keys(MOIS_NOMS);
+  const mStats = mKeys.map(mk => {
+    const rows = DB.prod_agg.filter(r => r.m === mk && (fL === "ALL" || r.l === fL) && (fP === "ALL" || r.p === fP));
+    const p = rows.reduce((s, r) => s + r.plan, 0);
+    const f = rows.reduce((s, r) => s + r.fab, 0);
+    return { mk, lbl: MOIS_ABBR[mk], p, f, att: p > 0 ? f / p * 100 : null };
+  });
+
+  if (sumPlan === 0) {
+    document.getElementById("chart-p1-prod").innerHTML = `<p class="sub" style="padding:20px 0;">Aucune donnée.</p>`;
+  } else {
+    const maxV = Math.max(...mStats.map(x => Math.max(x.p, x.f)), 1) * 1.1;
+    const validAtt = mStats.map(x => x.att).filter(v => v != null);
+    const minAtt = Math.min(...validAtt, 91) - 1;
+    const maxAtt = Math.max(...validAtt, 98.5) + 0.8;
+    const baseB = 186, topB = 16, plotH = baseB - topB;
+    const attY = v => baseB - ((v - minAtt) / Math.max(maxAtt - minAtt, 1)) * plotH;
+
+    let svg1 = `<svg class="chart" viewBox="0 0 760 238" role="img" aria-label="Production mensuelle">`;
+    [0, 0.25, 0.5, 0.75, 1].forEach(frac => {
+      const y = baseB - frac * plotH;
+      const valM = (frac * maxV) / 1e6;
+      const valPct = minAtt + frac * (maxAtt - minAtt);
+      svg1 += `<line x1="48" y1="${y}" x2="706" y2="${y}" stroke="rgba(19,26,36,0.08)" stroke-width="1"/>`;
+      svg1 += `<text x="42" y="${y + 3.5}" text-anchor="end" font-family="JetBrains Mono" font-size="9.5" fill="#6B7485">${valM.toFixed(1)}M</text>`;
+      svg1 += `<text x="712" y="${y + 3.5}" text-anchor="start" font-family="JetBrains Mono" font-size="9.5" fill="#6B7485">${valPct.toFixed(0)}%</text>`;
+    });
+
+    const y95 = attY(95);
+    if (y95 >= topB && y95 <= baseB) {
+      svg1 += `<line x1="48" y1="${y95}" x2="706" y2="${y95}" stroke="#0F766E" stroke-width="1.4" stroke-dasharray="5,4"/>`;
+    }
+
+    let pts1 = [];
+    mStats.forEach((d, i) => {
+      const x0 = 58 + i * 54;
+      const hp = (d.p / maxV) * plotH;
+      const hf = (d.f / maxV) * plotH;
+      const active = (fM === "ALL" || fM === d.mk) ? 1 : 0.35;
+      const attTxt = d.att != null ? `${fmtDec(d.att)} %` : "N.D.";
+      const ttRows = `Plan : ${fmtInt(d.p)}|Réal : ${fmtInt(d.f)}|Atteinte : ${attTxt}`;
+      svg1 += `<g class="svg-click" data-month="${d.mk}" data-tt-title="${MOIS_NOMS[d.mk]} 2025" data-tt-rows="${ttRows}" opacity="${active}">
+        <rect x="${x0}" y="${topB}" width="40" height="${plotH + 34}" fill="transparent"/>
+        <rect x="${x0}" y="${baseB - hp}" width="17" height="${hp}" rx="2.5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1"/>
+        <rect x="${x0 + 19}" y="${baseB - hf}" width="17" height="${hf}" rx="2.5" fill="#1D4ED8"/>
+        <text x="${x0 + 18}" y="204" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="${fM === d.mk ? "700" : "500"}" fill="${fM === d.mk ? "#1D4ED8" : "#4B5565"}">${d.lbl}</text>
+        <text x="${x0 + 18}" y="220" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="${d.att != null && d.att < 95 ? "#B91C1C" : "#0F766E"}">${d.att != null ? d.att.toFixed(1) + "%" : ""}</text>
+      </g>`;
+      if (d.att != null) pts1.push({ x: x0 + 18, y: attY(d.att) });
+    });
+
+    svg1 += `<polyline fill="none" stroke="#B91C1C" stroke-width="2.2" points="${pts1.map(p => `${p.x},${p.y}`).join(" ")}"/>`;
+    pts1.forEach(p => { svg1 += `<circle cx="${p.x}" cy="${p.y}" r="3.6" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.2" style="pointer-events:none;"/>`; });
+    svg1 += `</svg>`;
+    const c1 = document.getElementById("chart-p1-prod");
+    c1.innerHTML = svg1;
+    bindTooltips(c1);
+    c1.querySelectorAll("[data-month]").forEach(g => g.addEventListener("click", () => toggleFilter("fMois", g.dataset.month)));
+  }
+
+  // PAGE 1 : Alertes sobres
+  const dynAlerts = [];
+  lineStats.forEach(l => {
+    if (l.att < 95 || l.rbp > 3) {
+      dynAlerts.push({
+        cls: "bad", badge: "ÉCART",
+        title: `Ligne ${l.lid}`,
+        det: `${fmtDec(l.att)} % réal. | ${fmtDec(l.rbp)} % rebut | ${fmtInt(l.ph)} pcs/h`,
+        action: () => jumpToDetail("p2", { fLigne: l.lid })
+      });
+    }
+  });
+  machStats.forEach(m => {
+    if (m.dp != null && m.dp < 92) {
+      const share = sumArr > 0 ? m.ha / sumArr * 100 : 0;
+      dynAlerts.push({
+        cls: m.dp < 90 ? "bad" : "warn", badge: m.dp < 90 ? "CRITIQUE" : "VIGILANCE",
+        title: `${m.mid} · ${m.minfo.LibelléMachine}`,
+        det: `${fmtDec(m.dp)} % dispo | ${fmtDec(m.ha, 1)} h (${fmtDec(share, 1)} %)`,
+        action: () => jumpToDetail("p3", { fMach: m.mid })
+      });
+    }
+  });
+  const weakFourn = fStats.filter(f => f.otif != null && f.otif < 80);
+  if (weakFourn.length) {
+    dynAlerts.push({
+      cls: "bad", badge: "OTIF BAS",
+      title: `Fournisseurs ${weakFourn.map(f => f.fid).join(", ")}`,
+      det: weakFourn.map(f => `${f.fid} ${fmtDec(f.otif)} %`).join(" | "),
+      action: () => jumpToDetail("p4", { fFourn: weakFourn[0].fid })
+    });
+  }
+  if (fF === "ALL" || ["F04", "F07"].includes(fF)) {
+    dynAlerts.push({
+      cls: "bad", badge: "RUPTURE",
+      title: "Stocks A02 & A15 (31/12)",
+      det: "0 en stock : Résine HDPE & Joint buse",
+      action: () => jumpToDetail("p4", {})
+    });
+  }
+  const prodNCAlerts = Object.entries(DB.dim_prod).map(([pid, pinfo]) => {
+    const qr = qualF.filter(r => r.p === pid);
+    const ct = qr.reduce((s, r) => s + r.ctrl, 0);
+    const df = qr.reduce((s, r) => s + r.def, 0);
+    const nc = ct > 0 ? df / ct * 100 : null;
+    const target = Number(pinfo.SeuilQualitéCible) * 100;
+    return { pid, nc, target };
+  }).filter(x => x.nc != null && x.nc > x.target);
+  if (prodNCAlerts.length) {
+    dynAlerts.push({
+      cls: "warn", badge: "QUALITÉ",
+      title: `NC hors seuil (${prodNCAlerts.map(x => x.pid).join(", ")})`,
+      det: prodNCAlerts.map(x => `${x.pid} ${fmtDec(x.nc)} %`).join(" | "),
+      action: () => jumpToDetail("p2", { fProd: prodNCAlerts[0].pid })
+    });
+  }
+  if (!dynAlerts.length) {
+    dynAlerts.push({
+      cls: "ok", badge: "CONFORME",
+      title: "Aucune alerte sur ce périmètre",
+      det: `Réal. ${fmtDec(pctAtt)} % | Dispo ${fmtDec(pctDispo)} % | OTIF ${fmtDec(pctOTIF)} %`,
+      action: () => jumpToDetail("p2", {})
+    });
+  }
+
+  const nErr = dynAlerts.filter(a => a.cls !== "ok").length;
+  document.getElementById("p1-alert-count").textContent = `${nErr} alerte${nErr > 1 ? "s" : ""}`;
+  document.getElementById("p1-alert-count").className = `pill ${dynAlerts.some(a => a.cls === "bad") ? "bad" : (dynAlerts.some(a => a.cls === "warn") ? "warn" : "ok")}`;
+  const alertsEl = document.getElementById("p1-alerts");
+  alertsEl.innerHTML = dynAlerts.slice(0, 5).map((a, idx) =>
+    `<button type="button" class="alert-item" data-aidx="${idx}">
+      <div><strong>${a.title}</strong><span class="det">${a.det}</span></div>
+      ${pill(a.cls, a.badge)}
+    </button>`
+  ).join("");
+  alertsEl.querySelectorAll(".alert-item").forEach(btn => {
+    btn.addEventListener("click", () => dynAlerts[Number(btn.dataset.aidx)].action());
+  });
+
+  const synthParts = [];
+  if (topMach) synthParts.push(`<strong>${topMach.mid}</strong> = ${fmtDec(sumArr > 0 ? topMach.ha / sumArr * 100 : 0, 1)} % des arrêts`);
+  if (lineStats.some(l => l.att < 95)) synthParts.push(`<strong>L2</strong> sous cible (${fmtDec(lineStats.find(l => l.lid === "L2")?.att)} %)`);
+  if (worstFourn && worstFourn.otif < 90) synthParts.push(`<strong>${worstFourn.fid}</strong> OTIF ${fmtDec(worstFourn.otif)} %`);
+  document.getElementById("p1-synth").innerHTML = synthParts.length
+    ? `<strong>Priorités :</strong> ${synthParts.join(" · ")}.`
+    : `<strong>Bilan :</strong> indicateurs conformes aux cibles sur cette sélection.`;
+
+  // PAGE 2 : Production & Qualité
+  document.getElementById("p2-kpis").innerHTML =
+    kpiCard("Fabriqué", sumFab > 0 ? fmtInt(sumFab) + " pcs" : "N.D.", `${sumOF} OF`, p1ProdCls, pctAtt == null ? "N.D." : fmtDec(pctAtt) + " %") +
+    kpiCard("Cadence", prodH != null ? fmtDec(prodH, 1) + " pcs/h" : "N.D.", `${fmtDec(sumHF, 0)} h`, prodH == null ? "info" : (prodH >= 3000 ? "ok" : "warn"), topProdLine ? `Max ${topProdLine.lid}` : "N.D.") +
+    kpiCard("Rebut Ligne", pctReb != null ? fmtDec(pctReb) + " %" : "N.D.", `${fmtInt(sumReb)} pcs`, pctReb == null ? "info" : (pctReb <= 3 ? "ok" : "bad"), "<= 3,0 %") +
+    kpiCard("Inspecté", sumCtrl > 0 ? fmtInt(sumCtrl) + " pcs" : "N.D.", `${sumLots} lots`, "info", "~50 % OF") +
+    kpiCard("Conformité", pctConf != null ? fmtDec(pctConf) + " %" : "N.D.", `${fmtInt(sumDef)} déf.`, p1NcCls, ">= 97,5 %");
+
+  const lineBarsHtml = lineStats.map(l => {
+    const ok = l.att >= 95;
+    const isActive = fL === l.lid;
+    return `<div class="bar-row interactive ${isActive ? "active-bar" : ""}" data-line="${l.lid}">
+      <div class="bar-row-hd">
+        <span><strong>${l.lid}</strong> · ${l.lib.replace(/^Ligne \d+ : /, "")} (${fmtInt(l.ph)} pcs/h)</span>
+        <span class="num"><strong style="color:${ok ? "#0F766E" : "#B91C1C"}">${fmtDec(l.att)} %</strong> | Rebut ${fmtDec(l.rbp)} %</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${Math.min(l.att, 100)}%;background:${ok ? "#0F766E" : "#B91C1C"};"></div>
+        <div class="bar-target" style="left:95%;"></div>
+      </div>
+    </div>`;
   }).join("");
-  document.getElementById("table-p4-stock").innerHTML = `<table><thead><tr><th>Article</th><th>Unité</th><th class="right">Clôture</th><th class="right">Seuil</th><th class="right">Rot./an</th><th>Statut</th></tr></thead><tbody>${stRows}</tbody></table>`;
+  const p2LinesEl = document.getElementById("chart-p2-lines");
+  p2LinesEl.innerHTML = lineBarsHtml || "<p class='sub'>Aucune donnée.</p>";
+  p2LinesEl.querySelectorAll("[data-line]").forEach(row => row.addEventListener("click", () => toggleFilter("fLigne", row.dataset.line)));
 
-  document.getElementById("table-p4-fourn").innerHTML = `<table><thead><tr><th>Fournisseur (fictif)</th><th class="right">Échues</th><th class="right">Retards</th><th class="right">Part.</th><th class="right">OTIF</th><th>Statut</th></tr></thead><tbody>${
-    fStats.map(d => `<tr>
-      <td><strong>${d.fid}</strong> — ${d.nom}</td>
+  const causeTotals = {};
+  qualF.forEach(r => { if (r.def > 0) causeTotals[r.c] = (causeTotals[r.c] || 0) + r.def; });
+  const cSorted = Object.entries(causeTotals).sort((a, b) => b[1] - a[1]);
+  const paretoEl = document.getElementById("chart-p2-pareto");
+  if (!cSorted.length) {
+    paretoEl.innerHTML = "<p class='sub'>Aucun défaut.</p>";
+    document.getElementById("p2-pareto-badge").textContent = "0 défaut";
+  } else {
+    const sumC = cSorted.reduce((s, x) => s + x[1], 0) || 1;
+    const maxC = cSorted[0][1];
+    let cum = 0;
+    const top3Pct = cSorted.slice(0, 3).reduce((s, x) => s + x[1], 0) / sumC * 100;
+    document.getElementById("p2-pareto-badge").textContent = `Top 3 : ${fmtDec(top3Pct, 1)} %`;
+
+    const pBase = 175, pTop = 16, pH = pBase - pTop;
+    const xStart = 50, slotW = (540 - xStart) / cSorted.length;
+    let svgP = `<svg class="chart" viewBox="0 0 600 222" role="img" aria-label="Pareto défauts">`;
+    [0, 0.25, 0.5, 0.75, 1].forEach(f => {
+      const y = pBase - f * pH;
+      svgP += `<line x1="${xStart}" y1="${y}" x2="555" y2="${y}" stroke="rgba(19,26,36,0.08)" stroke-width="1"/>`;
+      svgP += `<text x="${xStart - 6}" y="${y + 3}" text-anchor="end" font-family="JetBrains Mono" font-size="9" fill="#6B7485">${fmtInt(f * maxC)}</text>`;
+      svgP += `<text x="560" y="${y + 3}" text-anchor="start" font-family="JetBrains Mono" font-size="9" fill="#6B7485">${Math.round(f * 100)}%</text>`;
+    });
+    const y80 = pBase - 0.8 * pH;
+    svgP += `<line x1="${xStart}" y1="${y80}" x2="555" y2="${y80}" stroke="#C2410C" stroke-width="1.3" stroke-dasharray="4,4"/>`;
+
+    const ptsP = [];
+    cSorted.forEach(([c, v], idx) => {
+      cum += v;
+      const pct = v / sumC * 100;
+      const cumPct = cum / sumC * 100;
+      const barW = Math.min(44, slotW * 0.62);
+      const bx = xStart + idx * slotW + (slotW - barW) / 2;
+      const bh = (v / maxC) * pH;
+      const cx = bx + barW / 2;
+      const cy = pBase - (cumPct / 100) * pH;
+      ptsP.push(`${cx},${cy}`);
+      const shortC = c.replace("Épaisseur irrégulière", "Épaisseur").replace("Déformation thermique", "Déf. therm.").replace("Bavure moulage", "Bavure").replace("Défaut teinte", "Teinte").replace("Non renseigné", "N.R.");
+      const ttRows = `Défauts : ${fmtInt(v)}|Part : ${fmtDec(pct, 1)} %|Cumul : ${fmtDec(cumPct, 1)} %`;
+      svgP += `<g data-tt-title="${c}" data-tt-rows="${ttRows}">
+        <rect x="${bx}" y="${pBase - bh}" width="${barW}" height="${bh}" rx="3" fill="${idx < 3 ? "#1D4ED8" : "#94A3B8"}"/>
+        <text x="${cx}" y="${pBase + 15}" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="600" fill="#4B5565">${shortC}</text>
+        <text x="${cx}" y="${pBase + 28}" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#6B7485">${fmtDec(pct, 1)}%</text>
+      </g>`;
+    });
+    svgP += `<polyline fill="none" stroke="#C2410C" stroke-width="2" points="${ptsP.join(" ")}"/>`;
+    ptsP.forEach(pt => {
+      const [cx, cy] = pt.split(",");
+      svgP += `<circle cx="${cx}" cy="${cy}" r="3.4" fill="#C2410C" stroke="#FFFFFF" stroke-width="1.2" style="pointer-events:none;"/>`;
+    });
+    svgP += `</svg>`;
+    paretoEl.innerHTML = svgP;
+    bindTooltips(paretoEl);
+  }
+
+  const prodRowsHtml = Object.entries(DB.dim_prod).map(([pid, pinfo]) => {
+    const pr = prodF.filter(r => r.p === pid);
+    const qr = qualF.filter(r => r.p === pid);
+    const pl = pr.reduce((s, r) => s + r.plan, 0), fb = pr.reduce((s, r) => s + r.fab, 0), rb = pr.reduce((s, r) => s + r.reb, 0);
+    const ct = qr.reduce((s, r) => s + r.ctrl, 0), df = qr.reduce((s, r) => s + r.def, 0);
+    if (pl === 0) return "";
+    const att = fb / pl * 100, rbp = rb / fb * 100, ncp = ct > 0 ? df / ct * 100 : null;
+    const ncTarget = Number(pinfo.SeuilQualitéCible) * 100;
+    return `<tr class="clickable-row ${fP === pid ? "selected-row" : ""}" data-prod="${pid}">
+      <td><strong>${pid}</strong> (${pinfo.LignePrincipale}) · ${pinfo.LibelléProduit}</td>
+      <td class="num right">${fmtInt(fb)}</td>
+      <td class="num right">${pill(att >= 95 ? "ok" : "bad", fmtDec(att) + "%")}</td>
+      <td class="num right">${pill(rbp <= 3 ? "ok" : "bad", fmtDec(rbp) + "%")}</td>
+      <td class="num right">${ncp == null ? "N.D." : pill(ncp <= ncTarget ? "ok" : "bad", fmtDec(ncp) + "%")}</td>
+    </tr>`;
+  }).join("");
+  const p2ProdTable = document.getElementById("table-p2-prod");
+  p2ProdTable.innerHTML = prodRowsHtml
+    ? `<table><thead><tr><th>Produit</th><th class="right">Fabriqué</th><th class="right">Réal.</th><th class="right">Rebut</th><th class="right">NC</th></tr></thead><tbody>${prodRowsHtml}</tbody></table>`
+    : `<p class="sub">Aucune donnée.</p>`;
+  p2ProdTable.querySelectorAll("[data-prod]").forEach(tr => tr.addEventListener("click", () => toggleFilter("fProd", tr.dataset.prod)));
+
+  const mqStats = mKeys.map(mk => {
+    const pr = DB.prod_agg.filter(r => r.m === mk && (fL === "ALL" || r.l === fL) && (fP === "ALL" || r.p === fP));
+    const qr = DB.qual_agg.filter(r => r.m === mk && (fL === "ALL" || r.l === fL) && (fP === "ALL" || r.p === fP));
+    const fb = pr.reduce((s, r) => s + r.fab, 0), rb = pr.reduce((s, r) => s + r.reb, 0);
+    const ct = qr.reduce((s, r) => s + r.ctrl, 0), df = qr.reduce((s, r) => s + r.def, 0);
+    return { mk, lbl: MOIS_ABBR[mk], reb: fb > 0 ? rb / fb * 100 : null, nc: ct > 0 ? df / ct * 100 : null };
+  });
+  const t2El = document.getElementById("chart-p2-trend");
+  const allVals2 = mqStats.flatMap(d => [d.reb, d.nc]).filter(v => v != null);
+  if (!allVals2.length) {
+    t2El.innerHTML = `<p class="sub">Aucune donnée.</p>`;
+  } else {
+    const minQ = Math.floor(Math.min(...allVals2, 1.5) * 2) / 2;
+    const maxQ = Math.ceil(Math.max(...allVals2, 3.2) * 2) / 2;
+    const qBase = 162, qTop = 16, qH = qBase - qTop;
+    const qy = v => qBase - ((v - minQ) / Math.max(maxQ - minQ, 0.5)) * qH;
+    let svg2 = `<svg class="chart" viewBox="0 0 600 188" role="img" aria-label="Tendance rebuts et défauts">`;
+    for (let i = 0; i <= 4; i++) {
+      const val = minQ + (i / 4) * (maxQ - minQ);
+      const y = qy(val);
+      svg2 += `<line x1="42" y1="${y}" x2="578" y2="${y}" stroke="rgba(19,26,36,0.08)" stroke-width="1"/>`;
+      svg2 += `<text x="36" y="${y + 3.5}" text-anchor="end" font-family="JetBrains Mono" font-size="9.5" fill="#6B7485">${val.toFixed(1)}%</text>`;
+    }
+    const yNC = qy(2.5);
+    if (yNC >= qTop && yNC <= qBase) {
+      svg2 += `<line x1="42" y1="${yNC}" x2="578" y2="${yNC}" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="4,4"/>`;
+    }
+    let ptsR = [], ptsN = [];
+    mqStats.forEach((d, i) => {
+      const cx = 60 + i * 46;
+      if (d.reb != null) ptsR.push({ cx, cy: qy(d.reb) });
+      if (d.nc != null) ptsN.push({ cx, cy: qy(d.nc) });
+      const active = fM === d.mk;
+      svg2 += `<g class="svg-click" data-month="${d.mk}" data-tt-title="${MOIS_NOMS[d.mk]} 2025" data-tt-rows="Rebut : ${d.reb != null ? fmtDec(d.reb) + " %" : "N.D."}|Défauts : ${d.nc != null ? fmtDec(d.nc) + " %" : "N.D."}">
+        <rect x="${cx - 18}" y="${qTop}" width="36" height="${qH + 24}" fill="transparent"/>
+        <text x="${cx}" y="180" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="${active ? "700" : "500"}" fill="${active ? "#1D4ED8" : "#4B5565"}">${d.lbl}</text>
+      </g>`;
+    });
+    svg2 += `<polyline fill="none" stroke="#C2410C" stroke-width="2.2" points="${ptsR.map(p => `${p.cx},${p.cy}`).join(" ")}"/>`;
+    svg2 += `<polyline fill="none" stroke="#1D4ED8" stroke-width="2.2" points="${ptsN.map(p => `${p.cx},${p.cy}`).join(" ")}"/>`;
+    ptsR.forEach(p => { svg2 += `<circle cx="${p.cx}" cy="${p.cy}" r="3.4" fill="#C2410C" stroke="#FFFFFF" stroke-width="1.2" style="pointer-events:none;"/>`; });
+    ptsN.forEach(p => { svg2 += `<circle cx="${p.cx}" cy="${p.cy}" r="3.4" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.2" style="pointer-events:none;"/>`; });
+    svg2 += `</svg>`;
+    t2El.innerHTML = svg2;
+    bindTooltips(t2El);
+    t2El.querySelectorAll("[data-month]").forEach(g => g.addEventListener("click", () => toggleFilter("fMois", g.dataset.month)));
+  }
+
+  // PAGE 3 : Maintenance
+  const maintDispCls = pctDispo == null ? "info" : (pctDispo >= 90 ? "ok" : "bad");
+  const mttrCls = mttr == null ? "info" : (mttr <= 4 ? "ok" : "bad");
+  document.getElementById("p3-kpis").innerHTML =
+    kpiCard("Correctives", fmtInt(corrF.length), `+ ${prevF.length} préventives`, openCorr > 0 ? "warn" : "ok", `${openCorr} en cours`) +
+    kpiCard("Arrêts Totaux", sumOuv > 0 ? fmtDec(sumArr, 1) + " h" : "N.D.", `sur ${fmtInt(sumOuv)} h`, topMach && topMach.ha > 200 ? "bad" : "ok", topMach ? `${topMach.mid} : ${fmtDec(topMach.ha, 1)} h` : "N.D.") +
+    kpiCard("Disponibilité", pctDispo != null ? fmtDec(pctDispo) + " %" : "N.D.", "Calendrier ouv.", maintDispCls, ">= 90 %") +
+    kpiCard("MTTR", mttr != null ? fmtDec(mttr) + " h" : "N.D.", `${closedCorr.length} clôturées`, mttrCls, "<= 4,0 h") +
+    kpiCard("Coût Simulé", fmtInt(coutMaint) + " TND", "Correctif + prév.", topMachCostShare > 40 ? "warn" : "info", topMach ? `${topMach.mid} : ${fmtDec(topMachCostShare, 0)} %` : "N.D.");
+
+  document.getElementById("sub-p3-mach").textContent = topMach
+    ? `Point critique : ${topMach.mid} (${fmtDec(topMach.ha, 1)} h, ${fmtDec(sumArr > 0 ? topMach.ha / sumArr * 100 : 0, 1)} %)`
+    : "";
+
+  const p3MachEl = document.getElementById("chart-p3-mach");
+  if (!machStats.length) {
+    p3MachEl.innerHTML = `<p class="sub">Aucune donnée.</p>`;
+  } else {
+    const maxH = Math.max(...machStats.map(x => x.ha), 10) * 1.12;
+    const mBase = 162, mTop = 16, mH = mBase - mTop;
+    const slotM = (580 - 46) / machStats.length;
+    let svg3m = `<svg class="chart" viewBox="0 0 600 190" role="img" aria-label="Arrêts par machine">`;
+    [0, 0.25, 0.5, 0.75, 1].forEach(f => {
+      const y = mBase - f * mH;
+      svg3m += `<line x1="44" y1="${y}" x2="582" y2="${y}" stroke="rgba(19,26,36,0.08)" stroke-width="1"/>`;
+      svg3m += `<text x="38" y="${y + 3.5}" text-anchor="end" font-family="JetBrains Mono" font-size="9.5" fill="#6B7485">${Math.round(f * maxH)}h</text>`;
+    });
+    machStats.forEach((d, i) => {
+      const bw = Math.min(40, slotM * 0.62);
+      const x0 = 50 + i * slotM + (slotM - bw) / 2;
+      const h = (d.ha / maxH) * mH;
+      const col = d.dp != null && d.dp < 90 ? "#B91C1C" : (d.ha > 100 ? "#C2410C" : "#1D4ED8");
+      const active = (fMa === "ALL" || fMa === d.mid) ? 1 : 0.35;
+      const ttRows = `${d.minfo.LibelléMachine}|Arrêts : ${fmtDec(d.ha, 1)} h (${d.nb})|Dispo : ${fmtDec(d.dp)} %`;
+      svg3m += `<g class="svg-click" data-mach="${d.mid}" data-tt-title="${d.mid}" data-tt-rows="${ttRows}" opacity="${active}">
+        <rect x="${x0}" y="${mBase - h}" width="${bw}" height="${h}" rx="3" fill="${col}"/>
+        <text x="${x0 + bw / 2}" y="${mBase + 15}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="${fMa === d.mid ? "#1D4ED8" : "#131A24"}">${d.mid}</text>
+        <text x="${x0 + bw / 2}" y="${mBase - h - 5}" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="${col}">${Math.round(d.ha)}h</text>
+      </g>`;
+    });
+    svg3m += `</svg>`;
+    p3MachEl.innerHTML = svg3m;
+    bindTooltips(p3MachEl);
+    p3MachEl.querySelectorAll("[data-mach]").forEach(g => g.addEventListener("click", () => toggleFilter("fMach", g.dataset.mach)));
+  }
+
+  const mMaint = mKeys.map(mk => {
+    const rows = DB.maint_agg.filter(r => r.m === mk && r.t === "Corrective" && (fL === "ALL" || r.l === fL) && (fMa === "ALL" || r.mid === fMa));
+    const om = DB.ouv_agg.filter(r => r.m === mk && (fL === "ALL" || r.l === fL) && (fMa === "ALL" || r.mid === fMa)).reduce((s, r) => s + r.h, 0);
+    const arr = rows.reduce((s, r) => s + r.arr, 0);
+    return { mk, lbl: MOIS_ABBR[mk], arr, disp: om > 0 ? (om - arr) / om * 100 : null };
+  });
+  const p3TrendEl = document.getElementById("chart-p3-trend");
+  if (sumOuv === 0) {
+    p3TrendEl.innerHTML = `<p class="sub">Aucune donnée.</p>`;
+  } else {
+    const maxArr = Math.max(...mMaint.map(x => x.arr), 10) * 1.15;
+    const validDisp = mMaint.map(x => x.disp).filter(v => v != null);
+    const minD = Math.floor(Math.min(...validDisp, 88) - 2);
+    const maxD = 100;
+    const tBase = 162, tTop = 16, tH = tBase - tTop;
+    const dy = v => tBase - ((v - minD) / Math.max(maxD - minD, 1)) * tH;
+
+    let svg3t = `<svg class="chart" viewBox="0 0 600 190" role="img" aria-label="Arrêts et disponibilité">`;
+    [0, 0.25, 0.5, 0.75, 1].forEach(f => {
+      const y = tBase - f * tH;
+      const vH = f * maxArr;
+      const vD = minD + f * (maxD - minD);
+      svg3t += `<line x1="42" y1="${y}" x2="554" y2="${y}" stroke="rgba(19,26,36,0.08)" stroke-width="1"/>`;
+      svg3t += `<text x="36" y="${y + 3.5}" text-anchor="end" font-family="JetBrains Mono" font-size="9" fill="#6B7485">${Math.round(vH)}h</text>`;
+      svg3t += `<text x="560" y="${y + 3.5}" text-anchor="start" font-family="JetBrains Mono" font-size="9" fill="#6B7485">${vD.toFixed(0)}%</text>`;
+    });
+    const y90 = dy(90);
+    if (y90 >= tTop && y90 <= tBase) {
+      svg3t += `<line x1="42" y1="${y90}" x2="554" y2="${y90}" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="4,4"/>`;
+    }
+    const ptsD = [];
+    mMaint.forEach((d, i) => {
+      const x0 = 48 + i * 42;
+      const h = (d.arr / maxArr) * tH;
+      const isPeak = d.arr > (fMa === "ALL" && fL === "ALL" ? 100 : maxArr * 0.55);
+      const active = (fM === "ALL" || fM === d.mk) ? 1 : 0.35;
+      const ttRows = `Arrêts : ${fmtDec(d.arr, 1)} h|Dispo : ${d.disp != null ? fmtDec(d.disp) + " %" : "N.D."}`;
+      svg3t += `<g class="svg-click" data-month="${d.mk}" data-tt-title="${MOIS_NOMS[d.mk]} 2025" data-tt-rows="${ttRows}" opacity="${active}">
+        <rect x="${x0}" y="${tBase - h}" width="26" height="${h}" rx="3" fill="${isPeak ? "#FEE2E2" : "#DBEAFE"}" stroke="${isPeak ? "#B91C1C" : "#1D4ED8"}"/>
+        <text x="${x0 + 13}" y="${tBase + 15}" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="${fM === d.mk ? "700" : "500"}" fill="${fM === d.mk ? "#1D4ED8" : "#4B5565"}">${d.lbl}</text>
+      </g>`;
+      if (d.disp != null) ptsD.push({ cx: x0 + 13, cy: dy(d.disp) });
+    });
+    svg3t += `<polyline fill="none" stroke="#0F766E" stroke-width="2.2" points="${ptsD.map(p => `${p.cx},${p.cy}`).join(" ")}"/>`;
+    ptsD.forEach(p => { svg3t += `<circle cx="${p.cx}" cy="${p.cy}" r="3.4" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.2" style="pointer-events:none;"/>`; });
+    svg3t += `</svg>`;
+    p3TrendEl.innerHTML = svg3t;
+    bindTooltips(p3TrendEl);
+    p3TrendEl.querySelectorAll("[data-month]").forEach(g => g.addEventListener("click", () => toggleFilter("fMois", g.dataset.month)));
+  }
+
+  const p3TableEl = document.getElementById("table-p3-mach");
+  p3TableEl.innerHTML = machStats.length
+    ? `<table><thead><tr><th>Machine</th><th class="right">Pannes</th><th class="right">Arrêts</th><th class="right">Dispo.</th><th class="right">MTTR</th><th class="right">Coût</th></tr></thead><tbody>${
+      machStats.map(d => `<tr class="clickable-row ${fMa === d.mid ? "selected-row" : ""}" data-mach="${d.mid}">
+        <td><strong>${d.mid}</strong> · ${d.minfo.LibelléMachine} (${d.minfo.LigneID})</td>
+        <td class="num right">${d.nb}</td>
+        <td class="num right">${fmtDec(d.ha, 1)} h</td>
+        <td class="num right">${pill(d.dp >= 90 ? "ok" : "bad", fmtDec(d.dp) + "%")}</td>
+        <td class="num right">${d.mt == null ? "N.D." : fmtDec(d.mt) + " h"}</td>
+        <td class="num right">${fmtInt(d.ct)} TND</td>
+      </tr>`).join("")
+    }</tbody></table>`
+    : `<p class="sub">Aucune donnée.</p>`;
+  p3TableEl.querySelectorAll("[data-mach]").forEach(tr => tr.addEventListener("click", () => toggleFilter("fMach", tr.dataset.mach)));
+
+  const causeArr = {};
+  corrF.forEach(r => { causeArr[r.cause] = (causeArr[r.cause] || 0) + r.arr; });
+  const caSorted = Object.entries(causeArr).sort((a, b) => b[1] - a[1]);
+  const maxCA = caSorted.length ? caSorted[0][1] : 1;
+  document.getElementById("chart-p3-causes").innerHTML = caSorted.map(([c, h]) => `<div class="bar-row">
+    <div class="bar-row-hd"><span><strong>${c}</strong></span><span class="num">${fmtDec(h, 1)} h (${fmtDec(sumArr > 0 ? h / sumArr * 100 : 0, 1)} %)</span></div>
+    <div class="bar-track"><div class="bar-fill" style="width:${Math.round(h / maxCA * 100)}%;background:#1D4ED8;"></div></div>
+  </div>`).join("") || "<p class='sub'>Aucune panne.</p>";
+
+  // PAGE 4 : Stocks & Achats
+  const monthStockVal = fM !== "ALL" ? DB.resume.stock_valeur_mensuelle_tnd[fM] : k6.val_stock_cloture_tnd;
+  const monthConsoVal = fM !== "ALL" ? DB.resume.stock_conso_mensuelle_tnd[fM] : k7.conso_tnd;
+  const stockTitle = fM !== "ALL" ? `Stock (${MOIS_ABBR[fM]})` : "Stock Clôture";
+  const stockSub = fM !== "ALL" ? `Conso. ${fmtInt(monthConsoVal)} TND` : `Moy. ${fmtInt(k7.stock_moy_tnd)} TND`;
+  const supplierArticles = fF !== "ALL" ? [...new Set(DB.cmd_agg.filter(r => r.fid === fF).map(r => r.aid))] : null;
+
+  document.getElementById("p4-kpis").innerHTML =
+    kpiCard(stockTitle, fmtInt(monthStockVal) + " TND", stockSub, monthStockVal > 700000 ? "warn" : "info", fM !== "ALL" ? MOIS_ABBR[fM] : "Surstock") +
+    kpiCard("Sous Seuil", `${k6.nb_sous_seuil} / ${k6.den} (${fmtDec(k6.valeur, 1)} %)`, supplierArticles ? supplierArticles.join(", ") : "A02, A15", "bad", "<= 10 %") +
+    kpiCard("Ruptures", `${k6.nb_rupture}`, "Au 31/12/2025", "bad", "Cible 0") +
+    kpiCard("Rotation Stock", fmtDec(k7.valeur) + " /an", "Base TND", k7.valeur >= 4 ? "ok" : "warn", "Cible 6,0") +
+    kpiCard("OTIF Achats", pctOTIF != null ? fmtDec(pctOTIF) + " %" : "N.D.", `Ponc. ${pctPonc != null ? fmtDec(pctPonc) + " %" : "N.D."}`, p1OtifCls, worstFourn ? `${worstFourn.fid} : ${fmtDec(worstFourn.otif)} %` : "N.D.");
+
+  document.getElementById("sub-p4-comp").textContent = `Qté livrée : ${compPct != null ? fmtDec(compPct) + " %" : "N.D."}`;
+
+  const covEntries = Object.entries(DB.resume.stock_par_article)
+    .filter(([aid]) => !supplierArticles || supplierArticles.includes(aid))
+    .map(([aid, a]) => ({ aid, nom: a.LibelléArticle, u: a.UnitéStock, pct: a.SeuilRéappro > 0 ? a.StockCloture / a.SeuilRéappro * 100 : 0 }))
+    .sort((a, b) => a.pct - b.pct)
+    .slice(0, 7);
+  const maxCov = Math.max(...covEntries.map(x => x.pct), 120);
+  const targetLeft = Math.min(100, Math.round(100 / maxCov * 100));
+  document.getElementById("chart-p4-cov").innerHTML = covEntries.map(x => `<div class="bar-row">
+    <div class="bar-row-hd"><span><strong>${x.aid}</strong> · ${x.nom} (${x.u})</span><span class="num" style="color:${x.pct <= 100 ? "#B91C1C" : "#0F766E"}">${fmtInt(x.pct)} %</span></div>
+    <div class="bar-track">
+      <div class="bar-fill" style="width:${Math.max(Math.round(x.pct / maxCov * 100), x.pct === 0 ? 2 : 0)}%;background:${x.pct <= 100 ? "#B91C1C" : "#0F766E"};"></div>
+      <div class="bar-target" style="left:${targetLeft}%;"></div>
+    </div>
+  </div>`).join("") || `<p class="sub">Aucun article.</p>`;
+
+  const p4OtifEl = document.getElementById("chart-p4-otif");
+  if (!fStats.length) {
+    p4OtifEl.innerHTML = `<p class="sub">Aucune commande.</p>`;
+  } else {
+    const oBase = 162, oTop = 16, oH = oBase - oTop;
+    const slotF = (580 - 46) / fStats.length;
+    let svg4o = `<svg class="chart" viewBox="0 0 600 190" role="img" aria-label="OTIF fournisseurs">`;
+    [0, 25, 50, 75, 100].forEach(pct => {
+      const y = oBase - (pct / 105) * oH;
+      svg4o += `<line x1="42" y1="${y}" x2="585" y2="${y}" stroke="rgba(19,26,36,0.08)" stroke-width="1"/>`;
+      svg4o += `<text x="36" y="${y + 3.5}" text-anchor="end" font-family="JetBrains Mono" font-size="9" fill="#6B7485">${pct}%</text>`;
+    });
+    const y90 = oBase - (90 / 105) * oH;
+    svg4o += `<line x1="42" y1="${y90}" x2="585" y2="${y90}" stroke="#1D4ED8" stroke-width="1.3" stroke-dasharray="5,4"/>`;
+    fStats.forEach((d, i) => {
+      const bw = Math.min(36, slotF * 0.62);
+      const x0 = 48 + i * slotF + (slotF - bw) / 2;
+      const v = d.otif || 0;
+      const h = (v / 105) * oH;
+      const col = v >= 90 ? "#0F766E" : (v >= 80 ? "#C2410C" : "#B91C1C");
+      const active = (fF === "ALL" || fF === d.fid) ? 1 : 0.35;
+      const ttRows = `${d.nom}|OTIF : ${d.otif != null ? fmtDec(d.otif) + " %" : "N.D."}|${d.echues} échues, ${d.retards} retards`;
+      svg4o += `<g class="svg-click" data-fourn="${d.fid}" data-tt-title="${d.fid}" data-tt-rows="${ttRows}" opacity="${active}">
+        <rect x="${x0}" y="${oBase - h}" width="${bw}" height="${h}" rx="3" fill="${col}"/>
+        <text x="${x0 + bw / 2}" y="${oBase + 15}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="${fF === d.fid ? "#1D4ED8" : "#131A24"}">${d.fid}</text>
+        <text x="${x0 + bw / 2}" y="${oBase - h - 5}" text-anchor="middle" font-family="JetBrains Mono" font-size="8.8" font-weight="700" fill="${col}">${d.otif != null ? v.toFixed(0) + "%" : "N.D."}</text>
+      </g>`;
+    });
+    svg4o += `</svg>`;
+    p4OtifEl.innerHTML = svg4o;
+    bindTooltips(p4OtifEl);
+    p4OtifEl.querySelectorAll("[data-fourn]").forEach(g => g.addEventListener("click", () => toggleFilter("fFourn", g.dataset.fourn)));
+  }
+
+  const stockM = mKeys.map(mk => ({
+    mk, lbl: MOIS_ABBR[mk],
+    conso: (DB.resume.stock_conso_mensuelle_tnd[mk] || 0) / 1000,
+    val: (DB.resume.stock_valeur_mensuelle_tnd[mk] || 0) / 1000
+  }));
+  const maxC_k = Math.max(...stockM.map(x => x.conso), 1) * 1.15;
+  const maxS_k = Math.max(...stockM.map(x => x.val), 1) * 1.1;
+  const sBase = 128, sTop = 12, sH = sBase - sTop;
+  let svg4c = `<svg class="chart" viewBox="0 0 600 150" role="img" aria-label="Consommation et stock">`;
+  [0, 0.5, 1].forEach(f => {
+    const y = sBase - f * sH;
+    svg4c += `<line x1="42" y1="${y}" x2="554" y2="${y}" stroke="rgba(19,26,36,0.08)" stroke-width="1"/>`;
+    svg4c += `<text x="36" y="${y + 3}" text-anchor="end" font-family="JetBrains Mono" font-size="8.5" fill="#6B7485">${Math.round(f * maxC_k)}k</text>`;
+    svg4c += `<text x="560" y="${y + 3}" text-anchor="start" font-family="JetBrains Mono" font-size="8.5" fill="#C2410C">${Math.round(f * maxS_k)}k</text>`;
+  });
+  const ptsS = [];
+  stockM.forEach((d, i) => {
+    const x0 = 48 + i * 42;
+    const h = (d.conso / maxC_k) * sH;
+    const cy = sBase - (d.val / maxS_k) * sH;
+    const active = (fM === "ALL" || fM === d.mk) ? 1 : 0.35;
+    ptsS.push({ cx: x0 + 13, cy });
+    svg4c += `<g class="svg-click" data-month="${d.mk}" data-tt-title="${MOIS_NOMS[d.mk]} 2025" data-tt-rows="Conso : ${fmtDec(d.conso, 1)} kTND|Stock : ${fmtDec(d.val, 1)} kTND" opacity="${active}">
+      <rect x="${x0}" y="${sBase - h}" width="26" height="${h}" rx="2.5" fill="#DBEAFE" stroke="#1D4ED8"/>
+      <text x="${x0 + 13}" y="144" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="${fM === d.mk ? "700" : "500"}" fill="${fM === d.mk ? "#1D4ED8" : "#4B5565"}">${d.lbl}</text>
+    </g>`;
+  });
+  svg4c += `<polyline fill="none" stroke="#C2410C" stroke-width="2.2" points="${ptsS.map(p => `${p.cx},${p.cy}`).join(" ")}"/>`;
+  ptsS.forEach(p => { svg4c += `<circle cx="${p.cx}" cy="${p.cy}" r="3.2" fill="#C2410C" stroke="#FFFFFF" stroke-width="1.2" style="pointer-events:none;"/>`; });
+  svg4c += `</svg>`;
+  const p4ConsoEl = document.getElementById("chart-p4-conso");
+  p4ConsoEl.innerHTML = svg4c;
+  bindTooltips(p4ConsoEl);
+  p4ConsoEl.querySelectorAll("[data-month]").forEach(g => g.addEventListener("click", () => toggleFilter("fMois", g.dataset.month)));
+
+  const stRows = Object.entries(DB.resume.stock_par_article)
+    .filter(([aid, a]) => {
+      if (supplierArticles && !supplierArticles.includes(aid)) return false;
+      if (stockStatusFilter === "RUPTURE") return a.EnRupture || a.SousSeuil;
+      if (stockStatusFilter === "SURSTOCK") return a.Surstock;
+      if (stockStatusFilter === "OK") return !a.EnRupture && !a.SousSeuil && !a.Surstock;
+      return true;
+    })
+    .map(([aid, a]) => {
+      const badge = a.EnRupture ? pill("bad", "RUPTURE") : (a.SousSeuil ? pill("warn", "Sous seuil") : (a.Surstock ? pill("info", "Surstock") : pill("ok", "OK")));
+      return `<tr><td><strong>${aid}</strong> · ${a.LibelléArticle}</td><td>${a.UnitéStock}</td><td class="num right">${fmtInt(a.StockCloture)}</td><td class="num right">${fmtInt(a.SeuilRéappro)}</td><td class="num right">${fmtDec(a.RotationAnnuelle)}</td><td>${badge}</td></tr>`;
+    }).join("");
+  document.getElementById("table-p4-stock").innerHTML = stRows
+    ? `<table><thead><tr><th>Article</th><th>Unité</th><th class="right">Clôture</th><th class="right">Seuil</th><th class="right">Rot.</th><th>Statut</th></tr></thead><tbody>${stRows}</tbody></table>`
+    : `<p class="sub">Aucun article.</p>`;
+
+  const p4FournTable = document.getElementById("table-p4-fourn");
+  p4FournTable.innerHTML = `<table><thead><tr><th>Fournisseur</th><th class="right">Échues</th><th class="right">Retards</th><th class="right">Part.</th><th class="right">OTIF</th><th>Statut</th></tr></thead><tbody>${
+    fStats.map(d => `<tr class="clickable-row ${fF === d.fid ? "selected-row" : ""}" data-fourn="${d.fid}">
+      <td><strong>${d.fid}</strong> · ${d.nom}</td>
       <td class="num right">${d.echues}</td>
       <td class="num right">${d.retards}</td>
       <td class="num right">${d.part}</td>
-      <td class="num right">${d.otif==null?"N.D.":fmtDec(d.otif)+" %"}</td>
-      <td>${d.otif>=90?pill("ok","Conforme"):(d.otif>=80?pill("warn","Vigilance"):pill("bad","Critique"))}</td>
+      <td class="num right">${d.otif == null ? "N.D." : fmtDec(d.otif) + " %"}</td>
+      <td>${d.otif == null ? "N.D." : (d.otif >= 90 ? pill("ok", "OK") : (d.otif >= 80 ? pill("warn", "Vigil.") : pill("bad", "Critique")))}</td>
     </tr>`).join("")
   }</tbody></table>`;
+  p4FournTable.querySelectorAll("[data-fourn]").forEach(tr => tr.addEventListener("click", () => toggleFilter("fFourn", tr.dataset.fourn)));
 
-  // PAGE 5 : Qualité des données
+  // PAGE 5 : Qualité Données & PDCA
   const dt = k10.detail_types;
   document.getElementById("p5-kpis").innerHTML =
-    kpiCard("Total Enregistrements", fmtInt(k10.brutes) + " brutes", `${fmtInt(k10.nettoyees)} lignes valides`, "info", "5 tables faits") +
-    kpiCard("Doublons Supprimés", String(dt.doublons), "Clés primaires exactes", "ok", "0 résiduel") +
-    kpiCard("Valeurs Manquantes", String(dt.manquantes), "Complétées « Non renseigné »", "ok", `${dt.format_casse} formats corr.`) +
-    kpiCard("Erreurs Invalides", String(dt.invalides_bloquantes), "Mises en quarantaine PQ", "bad", "Règles R01–R08") +
-    kpiCard("Validité Données (KPI10)", fmtDec(k10.qualite_avant_pct) + " %", `Rejetées avant PQ : ${dt.doublons + dt.invalides_bloquantes} (${fmtDec(k10.valeur)} %)`, "ok", "100,00 % après PQ (cible 100 %)");
+    kpiCard("Brutes", fmtInt(k10.brutes), `${fmtInt(k10.nettoyees)} valides`, "info", "5 tables") +
+    kpiCard("Doublons", String(dt.doublons), "Clés primaires", "ok", "0 résiduel") +
+    kpiCard("Formats & Vides", String(dt.manquantes + dt.format_casse), `${dt.manquantes} vides, ${dt.format_casse} formats`, "ok", "Normalisés") +
+    kpiCard("Quarantaine", String(dt.invalides_bloquantes), "Règles R01 à R08", "bad", "Isolées") +
+    kpiCard("Validité (KPI10)", fmtDec(k10.qualite_avant_pct) + " %", `Avant PQ (${fmtDec(k10.valeur)} % err.)`, "ok", "100 % après");
 
   const dqRows = DB.resume.qualite_donnees_synthese.map(x => `<tr>
     <td><strong>${x.Table}</strong></td>
@@ -1063,40 +1744,69 @@ function renderAll() {
     <td class="num right">${x.ValeursInvalides}</td>
     <td class="num right">${x.NormalisationsFormat}</td>
     <td class="num right">${fmtInt(x.LignesNettoyees)}</td>
-    <td class="num right">${pill("warn", fmtDec(x.TauxQualiteAvantPct)+" %")}</td>
-    <td class="num right">${pill("ok", "100,00 %")}</td>
+    <td class="num right">${pill("warn", fmtDec(x.TauxQualiteAvantPct) + " %")}</td>
+    <td class="num right">${pill("ok", "100 %")}</td>
   </tr>`).join("");
   document.getElementById("table-p5-dq").innerHTML = `<table>
-    <thead><tr><th>Table source</th><th class="right">Brutes</th><th class="right">Doubl.</th><th class="right">Manq.</th><th class="right">Inval.</th><th class="right">Formats</th><th class="right">Valides</th><th class="right">Qual. Avant</th><th class="right">Après PQ</th></tr></thead>
+    <thead><tr><th>Table</th><th class="right">Brutes</th><th class="right">Doubl.</th><th class="right">Manq.</th><th class="right">Inval.</th><th class="right">Form.</th><th class="right">Valides</th><th class="right">Avant</th><th class="right">Après</th></tr></thead>
     <tbody>${dqRows}
-      <tr style="font-weight:700;background:#EFF6FF;">
-        <td>TOTAL FAITS</td><td class="num right">${fmtInt(k10.brutes)}</td><td class="num right">${dt.doublons}</td><td class="num right">${dt.manquantes}</td>
+      <tr style="font-weight:700;background:#EFF4FF;">
+        <td>TOTAL</td><td class="num right">${fmtInt(k10.brutes)}</td><td class="num right">${dt.doublons}</td><td class="num right">${dt.manquantes}</td>
         <td class="num right">${dt.invalides_bloquantes}</td><td class="num right">${dt.format_casse}</td>
-        <td class="num right">${fmtInt(k10.nettoyees)}</td><td class="num right">${fmtDec(k10.qualite_avant_pct)} %</td><td class="num right">${pill("ok", "100,00 %")}</td>
+        <td class="num right">${fmtInt(k10.nettoyees)}</td><td class="num right">${fmtDec(k10.qualite_avant_pct)} %</td><td class="num right">${pill("ok", "100 %")}</td>
       </tr>
     </tbody>
   </table>`;
+
+  const pdcaFiltered = PDCA_ACTIONS.filter(a => pdcaPrioFilter === "ALL" || a.prio === pdcaPrioFilter);
+  document.getElementById("table-p5-pdca").innerHTML = `<table>
+    <thead><tr><th>Priorité</th><th>Constat</th><th>Action</th><th>Resp.</th><th>Horizon</th><th>Cible KPI</th></tr></thead>
+    <tbody>${pdcaFiltered.map(a => `<tr>
+      <td>${pill(a.badge, a.label)}</td>
+      <td class="num">${a.pb}</td>
+      <td>${a.act}</td>
+      <td>${a.resp}</td>
+      <td class="num">${a.hor}</td>
+      <td><strong>${a.kpi}</strong></td>
+    </tr>`).join("")}</tbody>
+  </table>`;
+
+  bindSpotlights(document);
 }
 
 ["fMois", "fLigne", "fProd", "fMach", "fFourn"].forEach(id => document.getElementById(id).addEventListener("change", renderAll));
 document.getElementById("btnReset").addEventListener("click", () => {
-  ["fMois", "fLigne", "fProd", "fMach", "fFourn"].forEach(id => document.getElementById(id).value = "ALL");
+  ["fMois", "fLigne", "fProd", "fMach", "fFourn"].forEach(id => { document.getElementById(id).value = "ALL"; });
   renderAll();
+});
+
+document.getElementById("stockStatusFilters").querySelectorAll(".seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    stockStatusFilter = btn.dataset.status;
+    document.getElementById("stockStatusFilters").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+    renderAll();
+  });
+});
+
+document.getElementById("pdcaPriorityFilters").querySelectorAll(".seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    pdcaPrioFilter = btn.dataset.prio;
+    document.getElementById("pdcaPriorityFilters").querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+    renderAll();
+  });
 });
 
 renderAll();
 if (location.hash) activatePage(location.hash.replace("#", ""));
+else animateActiveTab("p1");
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
-if (window.Lenis) {
-  const lenis = new Lenis({ duration: 0.9, smoothWheel: true });
+if (window.Lenis && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+  const lenis = new Lenis({ duration: 0.85, smoothWheel: true });
   function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
   requestAnimationFrame(raf);
-}
-if (window.gsap) {
-  gsap.from(".card", { y: 10, opacity: 0, duration: 0.35, stagger: 0.03, ease: "power2.out", clearProps: "all" });
 }
 </script>
 </body>
