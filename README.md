@@ -1,26 +1,25 @@
-# TunisPack Industries : Projet BI Industrielle
+# TunisPack Industries : Pilotage Décisionnel (BI)
 
-> **Cas fictif** : toutes les données (exercice 2025, `01/01/2025` au `31/12/2025`, graine `20250101`) sont synthétiques et générées à des fins pédagogiques.
+Projet académique réalisé à l'ESEN Manouba (2026-2027) dans le cadre du module *Information and Digital Systems Management* par Med Aziz Tabakh, Wissal Jaafer et Ikbel Matmati, sous l'encadrement de Mme Ibtihel Jlassi.
 
-Projet académique réalisé à l'ESEN Manouba (2026-2027) dans le cadre du module *Information and Digital Systems Management*. Audit des systèmes d'information (production, qualité, maintenance, stocks, achats/fournisseurs) et mise en place d'une solution décisionnelle Power BI (modèle en étoile, Power Query M, mesures DAX, maquette interactive 5 pages).
+L'étude porte sur l'audit des systèmes d'information de TunisPack Industries (entreprise fictive de plasturgie, exercice simulé 2025 sous graine `20250101`) et la mise en place d'une chaîne décisionnelle complète : extraction CSV UTF-8, nettoyage Power Query M, modèle dimensionnel en étoile à six tables de faits, douze mesures DAX et prototype HTML interactif à cinq pages.
 
-**Équipe** : Med Aziz Tabakh, Wissal Jaafer, Ikbel Matmati  
-**Encadrante** : Mme Ibtihel Jlassi
+## Architecture et modèle de données
 
----
+La chaîne sépare quatre couches : sources CSV brutes (`4 195` lignes), préparation et quarantaine Power Query M (`4 167` lignes conformes, `28` erreurs bloquantes isolées), modèle sémantique en étoile/flocon unidirectionnel (`1:*`) et restitution en cinq pages.
+
+![Modèle dimensionnel en étoile et flocon](01_Rapport/figures/fig06_modele_etoile.png)
 
 ## Structure du dépôt
 
 ```text
 tunisPack/
-├── 01_Rapport/          # Rapport académique LaTeX (main.tex, chapters/, figures/, references.bib) et report.pdf
-├── 02_Presentation/     # Soutenance 16 diapositives (presentation.pptx, presentation.html, assets/) avec notes orateur
-├── 03_Dashboard/        # Scripts Power Query M, mesures DAX, Modele_Donnees.png, captures PNG 5 pages et maquette HTML
-├── 04_Donnees/          # CSV bruts (Dimensions + Faits), CSV nettoyés, classeurs XLSX et JSON réconcilié
+├── 01_Rapport/          # Rapport LaTeX (main.tex, chapters/, figures/) et report.pdf (18 pages)
+├── 02_Presentation/     # Soutenance 16 diapositives (presentation.html, presentation.pptx, assets/)
+├── 03_Dashboard/        # Prototype interactif (Tableau_de_Bord_TunisPack.html), scripts M, mesures DAX et captures
+├── 04_Donnees/          # CSV sources (Dimensions + Faits), CSV nettoyés, classeurs XLSX et JSON réconcilié
 └── 05_Documentation/    # Guides PDF (Installation, Architecture), checklist XLSX et rapports de synthèse
 ```
-
----
 
 ## Indicateurs clés réconciliés (Exercice 2025)
 
@@ -37,13 +36,18 @@ tunisPack/
 | Stocks | Rotation stock (valeur) | 2,56 tours/an (`984 281,85` TND clôture) | 6,0 tours/an |
 | Fournisseurs | Ponctualité commandes | 79,90 % (`330 / 413`) | >= 95,0 % |
 | Fournisseurs | Service OTIF | 79,71 % (`330 / 414`) | >= 90,0 % |
-| Qualité données | Erreurs bloquantes avant nettoyage | 0,67 % (`4 195` brutes -> `4 167` nettoyées) | 0,0 % |
+| Qualité données | Erreurs bloquantes avant ETL | 0,67 % (`4 195` brutes -> `4 167` valides) | 0,0 % |
 
----
+## Utilisation
 
-## Utilisation rapide
+Ouvrez [02_Presentation/presentation.html](02_Presentation/presentation.html) dans un navigateur pour la soutenance (raccourcis : flèches, `N` pour les notes, `G` pour l'index des 16 diapositives, `F` pour le plein écran), ou [02_Presentation/presentation.pptx](02_Presentation/presentation.pptx) sous PowerPoint/LibreOffice.
 
-- **Soutenance orale (15 minutes, 16 diapositives)** : ouvrir `02_Presentation/presentation.pptx` (PowerPoint / LibreOffice) ou `02_Presentation/presentation.html` (navigateur).
-- **Rapport complet** : consulter `01_Rapport/report.pdf` ou compiler `01_Rapport/main.tex` (Overleaf / TeX Live).
-- **Aperçu du tableau de bord** : ouvrir `03_Dashboard/Tableau_de_Bord_TunisPack.html` dans un navigateur.
-- **Montage Power BI Desktop (Windows)** : suivre `05_Documentation/Guide_Installation.pdf` avec `03_Dashboard/Power_Query_Scripts.txt` et `03_Dashboard/DAX_Measures.txt` pointant vers `04_Donnees/CSV_Sources/`.
+Ouvrez [03_Dashboard/Tableau_de_Bord_TunisPack.html](03_Dashboard/Tableau_de_Bord_TunisPack.html) dans un navigateur pour explorer le prototype interactif à cinq pages avec filtres croisés par mois, ligne, produit, machine et fournisseur.
+
+Consultez [01_Rapport/report.pdf](01_Rapport/report.pdf) ou compilez [01_Rapport/main.tex](01_Rapport/main.tex) sous Overleaf ou TeX Live (`pdflatex`, `bibtex`, `makeglossaries`).
+
+Pour assembler le classeur Power BI Desktop sous Windows, suivez [05_Documentation/Guide_Installation.pdf](05_Documentation/Guide_Installation.pdf) avec [03_Dashboard/Power_Query_Scripts.txt](03_Dashboard/Power_Query_Scripts.txt) et [03_Dashboard/DAX_Measures.txt](03_Dashboard/DAX_Measures.txt) pointant vers [04_Donnees/CSV_Sources](04_Donnees/CSV_Sources).
+
+## Limites et périmètre
+
+Toutes les données (exercice 2025, graine `20250101`, valeurs en TND) sont synthétiques et générées à des fins pédagogiques sans aucune donnée nominative (conformité à la loi tunisienne n° 2004-63). La table des commandes suit une date de réception unique par ligne, la corrélation estivale entre les pannes de `M04` et les rebuts de `L2` reste à confirmer sur machine, et le fichier binaire `.pbix` final doit être assemblé sous Windows Power BI Desktop.

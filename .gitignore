@@ -1,6 +1,25 @@
-# Python / OS
+# Python / OS / Editors
 __pycache__/
 *.py[cod]
 .DS_Store
+Thumbs.db
 .env
+.vscode/
 /tmp/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.ist
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
