@@ -1,0 +1,82 @@
+PITCH COURT ET SIMPLE : 3 PERSONNES (7 A 8 MINUTES)
+TunisPack Industries, ESEN Manouba (16 diapos)
+
+
+====================================================================
+PERSONNE 1 : MED AZIZ TABAKH (Diapos 1 à 5, environ 2 min 30)
+====================================================================
+
+Diapo 1 : Bonjour et idée du projet
+Bonjour Madame Jlassi et membres du jury. Je suis Med Aziz Tabakh, avec Wissal Jaafer et Ikbel Matmati de l'ESEN Manouba. TunisPack est une usine fictive de plastique en 2025. L'idée est simple : les moyennes semblent bonnes, mais elles cachent de gros problèmes. Je présente l'usine, Wissal montre les données, et Ikbel montre les solutions.
+
+Diapo 2 : L'usine
+TunisPack a 80 employés, 3 lignes, 8 machines et 10 fournisseurs. L1 fait des barquettes, L2 fait des bouteilles et L3 fait des bouchons. Chaque service compte différemment, et tout est mis en dinars.
+
+Diapo 3 : Quatre problèmes de données
+On a trouvé quatre blocages au départ. Les cinq services avaient chacun leur fichier Excel séparé. Il y avait des fautes de frappe, des unités mélangées et aucune règle pour bloquer les erreurs. Pour respecter la loi 2004-63, il n'y a aucun nom d'employé.
+
+Diapo 4 : Pourquoi les moyennes trompent
+En apparence, l'usine va bien : 95,98 % de production et 96,71 % de machines qui marchent. Mais ça cache la ligne L2 à 92,75 % et la machine M04 à 86,81 %. Notre projet aide à prendre 6 décisions claires.
+
+Diapo 5 : Notre solution
+On a créé une chaîne simple en 4 étapes dans Power BI. Des fichiers CSV propres, un nettoyage dans Power Query, un modèle avec 12 formules, et 5 pages faciles à lire. Je passe la parole à Wissal.
+
+
+====================================================================
+PERSONNE 2 : WISSAL JAAFER (Diapos 6 à 10, environ 2 min 30)
+====================================================================
+
+Diapo 6 : Nettoyer les données
+Merci Med Aziz. Au début, il y a 4 195 lignes dans les fichiers. Power Query met 28 mauvaises lignes de côté et corrige 20 petites fautes. On obtient 4 167 lignes propres à 100 %.
+
+Diapo 7 : Relier les tables
+On n'a pas tout mis dans un seul tableau Excel, sinon les chiffres se comptent deux fois. On garde 6 tables séparées reliées à 6 listes communes. C'est le modèle en étoile, et les totaux restent exacts.
+
+Diapo 8 : Douze formules simples
+On a créé 12 formules en DAX avec DIVIDE pour éviter les erreurs de zéro. On met toujours deux chiffres ensemble, comme la vitesse et les défauts. Comme ça, personne ne va plus vite en cassant des pièces.
+
+Diapo 9 : Page 1, les chiffres globaux
+Sur la Page 1, la Production, la Qualité et les Machines sont en vert. Seuls les fournisseurs sont en rouge à 79,71 %. Quand on filtre par mois ou par ligne, la baisse d'été et les problèmes apparaissent vite.
+
+Diapo 10 : La ligne L2 et les défauts
+Sur la Page 2, L1 et L3 dépassent 97 %, mais L2 tombe à 92,75 % avec 3,79 % de pièces jetées. Trois défauts causent 78,9 % des problèmes : bavures, épaisseur et chaleur. Les produits P01 et P03 sur L2 dépassent la limite. Je laisse la place à Ikbel.
+
+
+====================================================================
+PERSONNE 3 : IKBEL MATMATI (Diapos 11 à 16, environ 3 min 00)
+====================================================================
+
+Diapo 11 : La machine M04
+Merci Wissal. Sur la Page 3, une seule machine, M04, fait 523 heures d'arrêt sur 1 043 heures au total. C'est la moitié de toutes les pannes de l'usine. Elle s'arrête surtout en été quand le moteur chauffe trop.
+
+Diapo 12 : Trop de stock mais des ruptures
+Sur la Page 4, l'usine a 984 282 dinars de stock et 10 articles sont en trop. Pourtant, deux pièces manquent complètement : A02 pour L2 et A15 pour M04. La faute vient de deux fournisseurs très en retard : F04 à 44,68 % et F07 à 53,33 %.
+
+Diapo 13 : Cinq actions pour réparer
+Notre plan sur 6 mois a 5 actions simples. D'abord, bloquer les erreurs dans Excel et acheter A02 et A15 chez de meilleurs fournisseurs. Ensuite, réviser M04 chaque mois, mieux régler les moules de L2 et faire un suivi mensuel.
+
+Diapo 14 : L'estimation d'argent
+Ce plan coûte 38 500 dinars au début et 6 000 dinars par an. Il peut faire économiser environ 65 500 dinars par an. L'usine récupère son argent en moins de 8 mois, avec un gain de 363,6 % sur 3 ans.
+
+Diapo 15 : Les limites
+On reste prudents sur 4 points. Les chiffres 2025 sont simulés, et il faut vérifier en vrai si M04 cause les défauts de L2. Aussi, le fichier Power BI final se monte sous Windows. Prochaine étape : un test de 3 mois sur M04 et L2.
+
+Diapo 16 : Résumé et fin
+En bref, on donne à TunisPack 4 167 lignes propres à 100 %, 12 scores fiables, et les vrais problèmes à régler sur M04, L2, F04 et F07. Merci pour votre attention. Avez-vous des questions ?
+
+
+====================================================================
+RÉPONSES RAPIDES AUX QUESTIONS
+====================================================================
+
+1. Pourquoi 6 tables au lieu d'un seul Excel ?
+Production et pannes ne se notent pas au même rythme. Tout mélanger multiplie les lignes et fausse les sommes.
+
+2. Pourquoi lier deux scores ensemble ?
+Pour éviter d'aller plus vite en créant plus de pièces cassées.
+
+3. Où est le fichier Power BI .pbix ?
+Power BI marche sur Windows et on était sur Linux. Tout le code M, DAX et la version HTML interactive sont prêts dans le dossier.
+
+4. Le gain de 363,6 % est-il sûr ?
+Non, c'est une estimation. Un test de 3 mois sur M04 et L2 va confirmer les vrais chiffres.
